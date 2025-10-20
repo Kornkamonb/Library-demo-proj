@@ -19,27 +19,47 @@ const pwaOptions: Partial<VitePWAOptions> = {
     skipWaiting: true,
   },
   manifest: {
-    name: "React-template-typescript",
-    short_name: "template-typescript",
+    name: "Smart QA Claim",
+    short_name: "Smart QA Claim",
     description: "I am a React-template-typescript",
     icons: [
-      { src: "/icon/FujiLogo.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/icon/FujiLogo.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/icon/FujiLogo.png", sizes: "180x180", type: "image/png", purpose: "any" },
-      { src: "/icon/FujiLogo.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      {
+        src: "/icon/FujiLogo.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon/FujiLogo.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon/FujiLogo.png",
+        sizes: "180x180",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon/FujiLogo.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
     ],
     theme_color: "#171717",
     background_color: "#f0e7db",
     display: "standalone",
     scope: "/template-typescript/",
-    start_url: "/template-typescript/",
+    start_url: "/smart-qa-cliam/",
     orientation: "portrait",
   },
 };
 
 export default defineConfig({
   plugins: [react(), VitePWA(pwaOptions), tailwindcss()],
-  base: "/template-typescript/",
+  base: "/smart-qa-claim/",
   build: {
     sourcemap: true,
   },
@@ -53,4 +73,3 @@ export default defineConfig({
   //   open: true,
   // },
 });
-

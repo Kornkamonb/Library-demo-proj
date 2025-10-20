@@ -1,14 +1,9 @@
 // routes/config.tsx
 import React from "react";
 
-const Home = React.lazy(() => import("@/pages/Homepage/main/Homepage.Static"));
-const HomeNAll = React.lazy(
-  () => import("@/pages/Homepage/main/Homepage.Dynamic")
-);
-const HomeAll = React.lazy(
-  () => import("@/pages/Homepage/main/Homepage.Dynamic.all")
-);
-export const BASE = "/template-typescript";
+const Joblist = React.lazy(() => import("@/pages/Dashboard/main/main"));
+
+export const BASE = "/smart-qa-claim";
 
 export type AppRoute = {
   path: string;
@@ -19,21 +14,9 @@ export type AppRoute = {
 
 export const routes: AppRoute[] = [
   {
-    path: `${BASE}/homepage-static`,
-    element: <Home />,
-    label: "Template static",
-    Title: "Template static ✅",
-  },
-  {
-    path: `${BASE}/homepage-dynamic-all`,
-    element: <HomeAll />,
-    label: "Template dynamic-all",
-    Title: "Template dynamic-all ✅",
-  },
-  {
-    path: `${BASE}/homepage-dynamic`,
-    element: <HomeNAll />,
-    label: "Template dynamic",
-    Title: "Template dynamic ✅",
+    path: `${BASE}/job-list`,
+    element: <Joblist />,
+    label: "Joblist",
+    Title: "Joblist",
   },
 ];

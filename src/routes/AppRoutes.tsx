@@ -9,10 +9,7 @@ const AppRoutes: React.FC = () => {
     <Suspense fallback={<Loading />}>
       <Routes>
         <Route path={BASE} element={<Layout />}>
-          <Route
-            index
-            element={<Navigate to={`${BASE}/homepage-static`} replace />}
-          />
+          <Route index element={<Navigate to={`${BASE}/job-list`} replace />} />
 
           {routes.map((r) => (
             <Route key={r.path} path={r.path} element={r.element} />
@@ -21,7 +18,7 @@ const AppRoutes: React.FC = () => {
           {/* ภายใน base */}
           <Route
             path="*"
-            element={<Navigate to={`${BASE}/homepage-static`} replace />}
+            element={<Navigate to={`${BASE}/job-list`} replace />}
           />
         </Route>
 
