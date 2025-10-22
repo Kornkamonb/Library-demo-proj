@@ -1,6 +1,6 @@
 import React from "react";
 import { Dialog, DialogTitle, DialogContent, Button } from "@mui/material";
-import TableMUIX from "./TableDataMUI";
+import TableMUIX from "./DynamicDataGrid";
 import dayjs from "dayjs";
 import { GridColDef } from "@mui/x-data-grid";
 
@@ -31,7 +31,7 @@ const TableDialog: React.FC<PosmItemDialogProps> = ({
   itemCode,
   tableData,
   loading = false,
-  maxWidth = "lg",
+  // maxWidth = "lg",
 }) => {
   const columns: GridColDef[] = [
     {

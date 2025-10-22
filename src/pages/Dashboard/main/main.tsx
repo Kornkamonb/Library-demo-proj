@@ -1,15 +1,25 @@
 import React, { useState } from "react";
-import TableMUIX from "../components/TableDataMUI.tsx";
+import TableMui from "../components/DynamicDataGrid.tsx";
 import dayjs from "dayjs";
 import { HandleExport } from "../hooks/HandleExport.tsx";
 import { GridColDef } from "@mui/x-data-grid";
 import DynamicAutocomplete from "../components/DynamicAutocomplete.tsx";
-import PlanJobDialog from "../components/PlanJobDialog.tsx"; // 👈 Dialog
-import { handlePlanJob } from "../funcs/HandlePlanJob.tsx"; // 👈 API utility
+
+import { handleCreate } from "../funcs/HandleCreate.tsx"; // 👈 API utility
+import { handleUpdateRc } from "../funcs/HandleUpdateRc.tsx";
 import FinishDialog from "../components/FinishDialog.tsx"; // 👈 Dialog
 import { handleFinish } from "../funcs/HandleFinish.tsx"; // 👈 API utility
+import { IconButton } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
 import TableDialog from "../components/TableDialog.tsx";
-import SummaryCountCard from "../components/SumCardUI.tsx";
+import DialogProcRC from "../components/DialogProcRC.tsx";
+import DialogProcEsc from "../components/DialogProcEsc.tsx";
+import DialogQAConfirm from "../components/DialogQAConfirm.tsx";
+import DialogQAApproval from "../components/DialogQAApprv.tsx";
+import DialogQAVerify from "../components/DialogVerify.tsx";
+
+import { Button } from "@mui/material";
+import DialogCreate from "../components/DialogCreate.tsx";
 
 const JobList = () => {
   const {
@@ -23,270 +33,364 @@ const JobList = () => {
     sumCardData,
     handleOpenTableDialog,
     handleCloseTableDialog,
+
+    handleVerify,
   } = HandleExport();
 
-  // 🔹 state สำหรับ Joblist dialog
-  const [openDialog, setOpenDialog] = useState(false);
+  const [openDialogRC, setOpenDialogRC] = useState(false);
+  const [openDialogCreate, setOpenDialogCreate] = useState(false);
+  const [openDialogESC, setOpenDialogESC] = useState(false);
+  const [openDialogConfirm, setOpenDialogConfirm] = useState(false);
+  const [openDialogApproval, setOpenDialogApproval] = useState(false);
+  const [openDialogVerify, setOpenDialogVerify] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
-  // 🔹 state สำหรับ dialog
 
-  const handleOpenDialog = (row: any) => {
+  const handleClickCreate = (row: any) => {
     setSelectedRow(row);
-    setOpenDialog(true);
+    setOpenDialogCreate(true);
   };
 
-  const handleCloseDialog = () => setOpenDialog(false);
-
-  const handleSubmitDialog = async (row: any, value: string) => {
-    await handlePlanJob(row, value); // ✅ call API
-    // 👉 สามารถ refresh tableData ได้ถ้าต้องการ เช่น fetchTableData()
+  const handleCloseDialogCreate = () => {
+    setOpenDialogCreate(false);
   };
 
-  // 🔹 state สำหรับ Finish dialog
+  const handleSubmitDialogCreate = async (data: any) => {
+    const result = await handleCreate(data);
+    if (result.success) {
+      handleCloseDialogCreate();
+    }
+  };
+
+  const handleOpenRCDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogRC(true);
+  };
+  const handleCloseRCDialog = () => {
+    setOpenDialogRC(false);
+  };
+
+  const handleSubmitProcRC = async (row: any, formData: any) => {
+    const result = await handleUpdateRc(row, formData);
+    if (result.success) {
+      setOpenDialogRC(false);
+    }
+  };
+
+  const handleOpenESCDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogESC(true);
+  };
+  const handleCloseESCDialog = () => {
+    setOpenDialogESC(false);
+  };
+
+  const handleSubmitProcESC = (data: any) => {
+    console.log("Form Data from DialogProcRC:", data);
+    // 🔸 ที่นี่สามารถ call API เพื่อ update ข้อมูลได้ เช่น axios.post("/api/update", data)
+    setOpenDialogESC(false);
+  };
+
+  const handleOpenConfirmDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogConfirm(true);
+  };
+  const handleCloseConfirmDialog = () => {
+    setOpenDialogConfirm(false);
+  };
+
+  const handleSubmitQAConfirm = (data: any) => {
+    console.log("Form Data from DialogProcRC:", data);
+    // 🔸 ที่นี่สามารถ call API เพื่อ update ข้อมูลได้ เช่น axios.post("/api/update", data)
+    setOpenDialogConfirm(false);
+  };
+
+  const handleOpenApprovalDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogApproval(true);
+  };
+  const handleCloseApprovalDialog = () => {
+    setOpenDialogApproval(false);
+  };
+
+  const handleSubmitQAApprv = (data: any) => {
+    console.log("Form Data from DialogProcRC:", data);
+    // 🔸 ที่นี่สามารถ call API เพื่อ update ข้อมูลได้ เช่น axios.post("/api/update", data)
+    setOpenDialogApproval(false);
+  };
+
+  const handleOpenVerifyDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogVerify(true);
+  };
+  const handleCloseVerifyDialog = () => {
+    setOpenDialogVerify(false);
+  };
+
+  const handleSubmitDialogVerify = async (row: any) => {
+    await handleVerify(row);
+    setOpenDialogVerify(false);
+  };
+
   const [openFinishDialog, setOpenFinishDialog] = useState(false);
-  const [selectedFinishRow, setSelectedFinishRow] = useState<any>(null);
-
-  const handleOpenFinishDialog = (row: any) => {
-    setSelectedFinishRow(row);
-    setOpenFinishDialog(true);
-  };
 
   const handleCloseFinishDialog = () => setOpenFinishDialog(false);
 
   const handleSubmitFinishDialog = async (row: any, value: string) => {
-    await handleFinish(row, value); // ✅ call API
-    // 👉 สามารถ refresh tableData ได้ถ้าต้องการ เช่น fetchTableData()
+    await handleFinish(row, value);
   };
 
-  const columns: GridColDef[] = [
+  const pqeClaimColumns: GridColDef[] = [
+    {
+      field: "pqe_job_id",
+      headerName: "PQE Job ID",
+      minWidth: 150,
+      headerAlign: "center",
+      align: "center",
+    },
+
+    {
+      field: "car_no",
+      headerName: "Car No",
+      minWidth: 150,
+      headerAlign: "center",
+      align: "center",
+    },
+
     {
       field: "product_name",
       headerName: "Product Name",
-      width: 150,
+      minWidth: 150,
       headerAlign: "center",
+      align: "center",
+    },
+
+    {
+      field: "defect_item",
+      headerName: "Defect Item",
+      minWidth: 180,
+      headerAlign: "center",
+      align: "center",
     },
     {
-      field: "lot_no",
-      headerName: "Lot No",
-      width: 120,
-      align: "center",
+      field: "area",
+      headerName: "Area",
+      minWidth: 120,
       headerAlign: "center",
+      align: "center",
+    },
+
+    {
+      field: "claim_date",
+      headerName: "Claim Date",
+      minWidth: 120,
+      headerAlign: "center",
+      align: "center",
     },
     {
-      field: "process",
-      headerName: "Process",
-      width: 100,
-      align: "center",
+      field: "sort_yn",
+      headerName: "Sort",
+      minWidth: 50,
       headerAlign: "center",
+      align: "center",
     },
-    // {
-    //   field: "proc_group",
-    //   headerName: "Proc Group",
-    //   width: 120,
-    // },
     {
-      field: "scan_date",
-      headerName: "Scan Date",
-      width: 160,
-      align: "center",
+      field: "qa_issue_date",
+      headerName: "QA Issue Date",
+      minWidth: 150,
       headerAlign: "center",
-      renderCell: (params) =>
-        params.value ? (
-          dayjs(params.value).format("YYYY-MM-DD HH:mm")
-        ) : (
-          <span style={{ color: "gray" }}>-</span>
-        ),
+      align: "center",
     },
-    // {
-    //   field: "create_date",
-    //   headerName: "Create Date",
-    //   width: 160,
-    //   renderCell: (params) =>
-    //     params.value ? (
-    //       dayjs(params.value).format("YYYY-MM-DD HH:mm")
-    //     ) : (
-    //       <span style={{ color: "gray" }}>-</span>
-    //     ),
-    // },
-    // {
-    //   field: "update_date",
-    //   headerName: "Update Date",
-    //   width: 160,
-    //   renderCell: (params) =>
-    //     params.value ? (
-    //       dayjs(params.value).format("YYYY-MM-DD HH:mm")
-    //     ) : (
-    //       <span style={{ color: "gray" }}>-</span>
-    //     ),
-    // },
     {
-      field: "sent_time_fmt",
-      headerName: "Sent Time",
-      width: 180,
-      align: "center",
+      field: "proc_rc",
+      headerName: "Proc RC",
+      minWidth: 120,
       headerAlign: "center",
+      align: "center",
       renderCell: (params) => {
         const value = params.value;
-        const formattedTime = value
-          ? dayjs(value).format("YYYY-MM-DD HH:mm")
-          : "-";
-        return (
-          <span style={{ fontWeight: 500, color: "#1e88e5" }}>
-            {formattedTime}
-          </span>
-        );
-      },
-    },
-    {
-      field: "plan_job",
-      headerName: "Block Qty",
-      width: 200,
-      align: "center",
-      headerAlign: "center",
-      renderCell: (params: any) => {
-        const row = params.row;
-        const value = params.value; // ค่าของ plan_job
-        const isDisabled = false; // เงื่อนไข disable เพิ่มเองได้
 
-        // 🔑 ถ้ามีค่าแล้ว แสดง text แทนปุ่ม
         if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
           return (
-            <div className="flex items-center justify-center w-full p-2">
-              <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 font-medium shadow-sm">
-                {value}
-              </span>
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
+          );
+        } else {
+          return (
+            <div className="p-1">
+              <IconButton
+                color="success"
+                size="small"
+                onClick={() => handleOpenRCDialog(params.row)}
+                sx={{
+                  backgroundColor: "#e8f5e9",
+                  borderRadius: "16px",
+                  "&:hover": {
+                    backgroundColor: "#c8e6c9",
+                  },
+                }}
+              >
+                <AddIcon />
+              </IconButton>
             </div>
           );
         }
-
-        return (
-          <div className="flex items-center justify-center w-full p-2">
-            <button
-              onClick={() => !isDisabled && handleOpenDialog(row)}
-              disabled={isDisabled}
-              className={`
-                flex items-center justify-center gap-2
-                px-3 py-1.5 rounded-full shadow-md transition-all duration-300
-                ${
-                  isDisabled
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-blue-200 hover:bg-blue-600 text-black hover:text-white hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
-                }
-              `}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-                className="w-5 h-5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 4.5v15m7.5-7.5h-15"
-                />
-              </svg>
-            </button>
-          </div>
-        );
       },
     },
-
     {
-      field: "plan_time",
-      headerName: "Plan Time",
-      width: 160,
-      align: "center",
+      field: "proc_esc",
+      headerName: "Proc ESC",
+      minWidth: 120,
       headerAlign: "center",
-      renderCell: (params) =>
-        params.value ? (
-          dayjs(params.value).format("YYYY-MM-DD HH:mm")
-        ) : (
-          <span style={{ color: "gray" }}>-</span>
-        ),
-    },
-    {
-      field: "finish_job",
-      headerName: "Finish Job",
       align: "center",
-      headerAlign: "center",
-      width: 200,
-      renderCell: (params: any) => {
-        const row = params.row;
+      renderCell: (params) => {
         const value = params.value;
 
-        // ถ้ามีค่า finish_job แล้ว → แสดงข้อความแทนปุ่ม
         if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
           return (
-            <div className="flex items-center justify-center w-full p-2">
-              <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 font-medium shadow-sm">
-                {value}
-              </span>
-            </div>
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
+          );
+        } else {
+          return (
+            <IconButton
+              color="success"
+              size="small"
+              onClick={() => handleOpenESCDialog(params.row)}
+              sx={{
+                backgroundColor: "#e8f5e9",
+                borderRadius: "16px",
+                "&:hover": {
+                  backgroundColor: "#c8e6c9",
+                },
+              }}
+            >
+              <AddIcon />
+            </IconButton>
           );
         }
-
-        // ถ้า plan_time ไม่มีค่า → ปุ่มจะ disable และมี tooltip
-        const isDisabled = !row.plan_time;
-        const tooltip = isDisabled
-          ? "กรุณากด Block Qty ก่อน"
-          : "เพิ่ม Finish Job";
-
-        return (
-          <div className="flex items-center justify-center w-full p-2">
-            <button
-              onClick={() => !isDisabled && handleOpenFinishDialog(row)}
-              disabled={isDisabled}
-              title={tooltip}
-              className={`
-                flex items-center justify-center gap-2
-                px-3 py-1.5 rounded-full shadow-md transition-all duration-300
-                ${
-                  isDisabled
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-blue-200 hover:bg-blue-600 text-black hover:text-white hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
-                }
-              `}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-                className="w-5 h-5"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 4.5v15m7.5-7.5h-15"
-                />
-              </svg>
-            </button>
-          </div>
-        );
       },
     },
 
-    // {
-    //   field: "finish_time",
-    //   headerName: "Finish Time",
-    //   width: 160,
-    //   renderCell: (params) =>
-    //     params.value ? (
-    //       dayjs(params.value).format("YYYY-MM-DD HH:mm")
-    //     ) : (
-    //       <span style={{ color: "gray" }}>-</span>
-    //     ),
-    // },
+    {
+      field: "qa_confirm_date",
+      headerName: "QA Confirm",
+      minWidth: 150,
+      headerAlign: "center",
+      align: "center",
+      renderCell: (params) => {
+        const value = params.value;
+
+        if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
+          return (
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
+          );
+        } else {
+          return (
+            <IconButton
+              color="success"
+              size="small"
+              onClick={() => handleOpenConfirmDialog(params.row)}
+              sx={{
+                backgroundColor: "#e8f5e9",
+                borderRadius: "16px",
+                "&:hover": {
+                  backgroundColor: "#c8e6c9",
+                },
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+          );
+        }
+      },
+    },
+
+    {
+      field: "qa_apprv_date",
+      headerName: "QA Approve",
+      minWidth: 150,
+      headerAlign: "center",
+      align: "center",
+      renderCell: (params) => {
+        const value = params.value;
+
+        if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
+          return (
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
+          );
+        } else {
+          return (
+            <IconButton
+              color="success"
+              size="small"
+              onClick={() => handleOpenApprovalDialog(params.row)}
+              sx={{
+                backgroundColor: "#e8f5e9",
+                borderRadius: "16px",
+                "&:hover": {
+                  backgroundColor: "#c8e6c9",
+                },
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+          );
+        }
+      },
+    },
+
+    {
+      field: "verify_ref_date",
+      headerName: "Verify Ref Date",
+      minWidth: 150,
+      headerAlign: "center",
+      align: "center",
+      renderCell: (params) => {
+        const value = params.value;
+
+        if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
+          return (
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
+          );
+        } else {
+          return (
+            <IconButton
+              color="success"
+              size="small"
+              onClick={() => handleOpenVerifyDialog(params.row)}
+              sx={{
+                backgroundColor: "#e8f5e9",
+                borderRadius: "16px",
+                "&:hover": {
+                  backgroundColor: "#c8e6c9",
+                },
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+          );
+        }
+      },
+    },
   ];
 
   return (
     <>
-      <div className="p-4 space-y-4">
-        <div className="grid md:grid-cols-4 lg:grid-cols-8 gap-2">
+      <div className="p-6 space-y-4">
+        {/* <div className="grid md:grid-cols-4 lg:grid-cols-8 gap-2">
           <div className="col-span-1 flex flex-col">
             <label className="text-sm font-medium text-gray-600 mb-1">
               Select Lot
@@ -312,32 +416,84 @@ const JobList = () => {
               View 1 Week Output
             </button>
           </div>
-        </div>
-
-        <TableMUIX
+        </div> */}
+        <button
+          onClick={(row) => {
+            handleClickCreate(row);
+          }}
+          className="
+            flex items-center justify-center gap-2
+            px-4 py-2
+            bg-green-400 hover:bg-green-600
+            text-black font-semibold
+            cursor-pointer
+            rounded-full shadow-md
+            transition-all duration-300
+            hover:scale-105 hover:shadow-lg hover:text-white
+            focus:outline-none focus:ring-2 focus:ring-green-300
+          "
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2}
+            stroke="currentColor"
+            className="w-5 h-5"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 4.5v15m7.5-7.5h-15"
+            />
+          </svg>
+          Create
+        </button>
+        <TableMui
           datas={tableData}
-          columns={columns}
+          columns={pqeClaimColumns}
           not_show_Count={false}
           loading={tableDataLoading}
-          heightProps={730}
+          heightProps={750}
           widthProps="100%"
         />
 
-        {/* 🔹 ใช้ Dialog */}
-        <PlanJobDialog
-          open={openDialog}
-          onClose={handleCloseDialog}
-          onSubmit={handleSubmitDialog}
-          rowData={selectedRow}
+        <DialogProcRC
+          open={openDialogRC}
+          onClose={handleCloseRCDialog}
+          onSubmit={handleSubmitProcRC}
+          defaultData={selectedRow}
         />
-
-        <FinishDialog
+        <DialogProcEsc
+          open={openDialogESC}
+          onClose={handleCloseESCDialog}
+          onSubmit={handleSubmitProcESC}
+          defaultData={selectedRow}
+        />
+        <DialogQAConfirm
+          open={openDialogConfirm}
+          onClose={handleCloseConfirmDialog}
+          onSubmit={handleSubmitQAConfirm}
+          defaultData={selectedRow}
+        />
+        <DialogQAApproval
+          open={openDialogApproval}
+          onClose={handleCloseApprovalDialog}
+          onSubmit={handleSubmitQAApprv}
+          defaultData={selectedRow}
+        />
+        <DialogCreate
+          open={openDialogCreate}
+          onClose={handleCloseDialogCreate}
+          onSubmit={handleSubmitDialogCreate}
+          defaultData={selectedRow}
+        />
+        <DialogQAVerify
           open={openFinishDialog}
-          onClose={handleCloseFinishDialog}
-          onSubmit={handleSubmitFinishDialog}
-          rowData={selectedFinishRow}
+          onClose={handleCloseVerifyDialog}
+          onSubmit={handleSubmitDialogVerify}
+          defaultData={selectedRow}
         />
-
         <TableDialog
           open={openTableDialog}
           onClose={handleCloseTableDialog}

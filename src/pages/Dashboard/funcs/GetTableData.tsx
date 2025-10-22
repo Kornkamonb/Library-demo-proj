@@ -1,7 +1,7 @@
 import axios from "axios";
 import Swal from "sweetalert2";
 
-const GetDataTable = async ({ lot_no }: { lot_no: string }) => {
+const GetDataTable = async () => {
   try {
     Swal.fire({
       title: "Loading...",
@@ -12,12 +12,10 @@ const GetDataTable = async ({ lot_no }: { lot_no: string }) => {
       },
     });
 
-    let params = { lot_no };
+    let params = {};
 
     const response = await axios.get(
-      `${
-        import.meta.env.VITE_API_NEST_IP
-      }/smart-pth-cross-section/job-list/get-table`,
+      `${import.meta.env.VITE_API_IP}/smart-qa-claim/job-list/get-data-table`,
       { params }
     );
 
