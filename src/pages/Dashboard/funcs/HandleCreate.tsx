@@ -1,20 +1,19 @@
 import axios from "axios";
 import Swal from "sweetalert2";
-import GetDataTable from "./GetTableData"; // ฟังก์ชันโหลดตารางใหม่หลังบันทึก
+import GetDataTable from "./GetTableData";
 
 export const handleCreate = async (formData: any) => {
   try {
     const url = `${
-      import.meta.env.VITE_API_NEST_IP
+      import.meta.env.VITE_API_IP
     }/smart-qa-claim/job-list/create-job`;
 
-    // ✅ ส่งข้อมูลทั้งหมดจาก dialog
     const body = {
-      fac_side: formData.fac_side,
+      fac_site: formData.fac_side,
       product_type: formData.product_type,
       car_no: formData.car_no,
       product_name: formData.product_name,
-      apn: formData.apn,
+      apn_no: formData.apn_no,
       inv_lot_claim: formData.inv_lot_claim,
       defect_item: formData.defect_item,
       area: formData.area,
@@ -40,7 +39,6 @@ export const handleCreate = async (formData: any) => {
         showConfirmButton: false,
       });
 
-      // ✅ โหลดข้อมูลใหม่หลังบันทึกเสร็จ
       const tableData = await GetDataTable();
       return { success: true, data: tableData };
     } else {

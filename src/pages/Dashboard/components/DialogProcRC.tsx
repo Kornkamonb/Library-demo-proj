@@ -1,141 +1,171 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-  TextField,
   Button,
+  TextField,
+  Grid,
 } from "@mui/material";
+import Swal from "sweetalert2";
 
-interface QAProcData {
-  product_name: string;
-  defect_item: string;
-  area: string;
-  proc_rc: string;
-  proc_rc_desc: string;
-  proc_rc_act_ca: string;
-  proc_rc_act_pa: string;
-  proc_rc_act_by: string;
-  proc_rc_act_apprv: string;
-}
-
-interface QAProcDialogProps {
+interface DialogProcRCProps {
   open: boolean;
   onClose: () => void;
-  onSubmit: (row: any, data: QAProcData) => void;
-  defaultData?: Partial<QAProcData>;
+  onSubmit: (formData: any) => void; // รับแค่ formData
+  defaultData: any;
 }
 
-const DialogProcRC: React.FC<QAProcDialogProps> = ({
+export default function DialogProcRC({
   open,
   onClose,
   onSubmit,
-  defaultData = {},
-}) => {
-  const [formData, setFormData] = useState<QAProcData>({
-    product_name: defaultData.product_name || "",
-    defect_item: defaultData.defect_item || "",
-    area: defaultData.area || "",
-    proc_rc: defaultData.proc_rc || "",
-    proc_rc_desc: defaultData.proc_rc_desc || "",
-    proc_rc_act_ca: defaultData.proc_rc_act_ca || "",
-    proc_rc_act_pa: defaultData.proc_rc_act_pa || "",
-    proc_rc_act_by: defaultData.proc_rc_act_by || "",
-    proc_rc_act_apprv: defaultData.proc_rc_act_apprv || "",
+  defaultData,
+}: DialogProcRCProps) {
+  const [formData, setFormData] = useState({
+    product_name: "",
+    defect_item: "",
+    area: "",
+    proc_rc: "",
+    proc_rc_desc: "",
+    proc_rc_act_ca: "",
+    proc_rc_act_pa: "",
+    proc_rc_act_by: "",
+    proc_rc_act_apprv: "",
   });
 
-  const handleChange =
-    (field: keyof QAProcData) =>
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      setFormData({ ...formData, [field]: event.target.value });
-    };
+  // Update form เมื่อ defaultData เปลี่ยน
+  useEffect(() => {
+    if (defaultData) {
+      setFormData({
+        product_name: defaultData.product_name || "",
+        defect_item: defaultData.defect_item || "",
+        area: defaultData.area || "",
+        proc_rc: defaultData.proc_rc || "",
+        proc_rc_desc: defaultData.proc_rc_desc || "",
+        proc_rc_act_ca: defaultData.proc_rc_act_ca || "",
+        proc_rc_act_pa: defaultData.proc_rc_act_pa || "",
+        proc_rc_act_by: defaultData.proc_rc_act_by || "",
+        proc_rc_act_apprv: defaultData.proc_rc_act_apprv || "",
+      });
+    }
+  }, [defaultData]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   const handleSubmit = () => {
-    onSubmit(defaultData, formData);
-    onClose();
+    // ✅ เช็คข้อมูลที่จำเป็น
+    if (!formData.product_name || !formData.defect_item) {
+      Swal.fire({
+        icon: "warning",
+        title: "กรุณากรอกข้อมูล",
+        text: "Product Name และ Defect Item เป็นข้อมูลที่จำเป็น",
+      });
+      return;
+    }
+
+    // ✅ ส่งแค่ formData
+    onSubmit(formData);
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>QA Process RC Information</DialogTitle>
-      <DialogContent dividers>
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Product Name"
-          value={formData.product_name}
-          onChange={handleChange("product_name")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Defect Item"
-          value={formData.defect_item}
-          onChange={handleChange("defect_item")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Area"
-          value={formData.area}
-          onChange={handleChange("area")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc RC"
-          value={formData.proc_rc}
-          onChange={handleChange("proc_rc")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          multiline
-          minRows={2}
-          label="Proc RC Description"
-          value={formData.proc_rc_desc}
-          onChange={handleChange("proc_rc_desc")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc RC Act CA"
-          value={formData.proc_rc_act_ca}
-          onChange={handleChange("proc_rc_act_ca")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc RC Act PA"
-          value={formData.proc_rc_act_pa}
-          onChange={handleChange("proc_rc_act_pa")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc RC Act By"
-          value={formData.proc_rc_act_by}
-          onChange={handleChange("proc_rc_act_by")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc RC Act Apprv"
-          value={formData.proc_rc_act_apprv}
-          onChange={handleChange("proc_rc_act_apprv")}
-        />
+    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+      <DialogTitle>Process RC</DialogTitle>
+      <DialogContent>
+        <Grid container spacing={2} sx={{ mt: 1 }}>
+          <TextField
+            fullWidth
+            label="Product Name"
+            name="product_name"
+            value={formData.product_name}
+            onChange={handleChange}
+            disabled // แสดงอย่างเดียว ไม่ให้แก้ไข
+          />
+
+          <TextField
+            fullWidth
+            label="Defect Item"
+            name="defect_item"
+            value={formData.defect_item}
+            onChange={handleChange}
+            disabled
+          />
+
+          <TextField
+            fullWidth
+            label="Area"
+            name="area"
+            value={formData.area}
+            onChange={handleChange}
+            disabled
+          />
+
+          <TextField
+            fullWidth
+            label="Proc RC"
+            name="proc_rc"
+            value={formData.proc_rc}
+            onChange={handleChange}
+          />
+
+          <TextField
+            fullWidth
+            label="Proc RC Description"
+            name="proc_rc_desc"
+            value={formData.proc_rc_desc}
+            onChange={handleChange}
+            multiline
+            rows={3}
+          />
+
+          <TextField
+            fullWidth
+            label="CA Action"
+            name="proc_rc_act_ca"
+            value={formData.proc_rc_act_ca}
+            onChange={handleChange}
+          />
+
+          <TextField
+            fullWidth
+            label="PA Action"
+            name="proc_rc_act_pa"
+            value={formData.proc_rc_act_pa}
+            onChange={handleChange}
+          />
+
+          <TextField
+            fullWidth
+            label="Action By"
+            name="proc_rc_act_by"
+            value={formData.proc_rc_act_by}
+            onChange={handleChange}
+          />
+
+          <TextField
+            fullWidth
+            label="Approved By"
+            name="proc_rc_act_apprv"
+            value={formData.proc_rc_act_apprv}
+            onChange={handleChange}
+          />
+        </Grid>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} color="inherit">
-          Cancel
+          ยกเลิก
         </Button>
         <Button onClick={handleSubmit} variant="contained" color="primary">
-          Save
+          บันทึก
         </Button>
       </DialogActions>
     </Dialog>
   );
-};
-
-export default DialogProcRC;
+}

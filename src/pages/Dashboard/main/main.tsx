@@ -7,8 +7,11 @@ import DynamicAutocomplete from "../components/DynamicAutocomplete.tsx";
 
 import { handleCreate } from "../funcs/HandleCreate.tsx"; // 👈 API utility
 import { handleUpdateRc } from "../funcs/HandleUpdateRc.tsx";
-import FinishDialog from "../components/FinishDialog.tsx"; // 👈 Dialog
-import { handleFinish } from "../funcs/HandleFinish.tsx"; // 👈 API utility
+import { handleUpdateEsc } from "../funcs/็HandleUpdateEsc.tsx";
+import { handleUpdateQAConfirm } from "../funcs/HandleUpdateQAConfirm.tsx";
+import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv.tsx";
+import { handleUpdateVerify } from "../funcs/HandleUpdateVerify.tsx";
+
 import { IconButton } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import TableDialog from "../components/TableDialog.tsx";
@@ -18,7 +21,6 @@ import DialogQAConfirm from "../components/DialogQAConfirm.tsx";
 import DialogQAApproval from "../components/DialogQAApprv.tsx";
 import DialogQAVerify from "../components/DialogVerify.tsx";
 
-import { Button } from "@mui/material";
 import DialogCreate from "../components/DialogCreate.tsx";
 
 const JobList = () => {
@@ -33,8 +35,6 @@ const JobList = () => {
     sumCardData,
     handleOpenTableDialog,
     handleCloseTableDialog,
-
-    handleVerify,
   } = HandleExport();
 
   const [openDialogRC, setOpenDialogRC] = useState(false);
@@ -69,10 +69,16 @@ const JobList = () => {
     setOpenDialogRC(false);
   };
 
-  const handleSubmitProcRC = async (row: any, formData: any) => {
-    const result = await handleUpdateRc(row, formData);
+  const handleSubmitProcRC = async (formData: any) => {
+    if (!selectedRow) {
+      console.error("No selected row");
+      return;
+    }
+
+    const result = await handleUpdateRc(selectedRow, formData);
     if (result.success) {
       setOpenDialogRC(false);
+      setSelectedRow(null);
     }
   };
 
@@ -84,9 +90,9 @@ const JobList = () => {
     setOpenDialogESC(false);
   };
 
-  const handleSubmitProcESC = (data: any) => {
-    console.log("Form Data from DialogProcRC:", data);
-    // 🔸 ที่นี่สามารถ call API เพื่อ update ข้อมูลได้ เช่น axios.post("/api/update", data)
+  const handleSubmitProcESC = async (formData: any) => {
+    console.log("Form Data from DialogQAApproval:", formData);
+    await handleUpdateEsc(selectedRow, formData);
     setOpenDialogESC(false);
   };
 
@@ -98,9 +104,9 @@ const JobList = () => {
     setOpenDialogConfirm(false);
   };
 
-  const handleSubmitQAConfirm = (data: any) => {
-    console.log("Form Data from DialogProcRC:", data);
-    // 🔸 ที่นี่สามารถ call API เพื่อ update ข้อมูลได้ เช่น axios.post("/api/update", data)
+  const handleSubmitQAConfirm = async (formData: any) => {
+    console.log("Form Data from DialogQAApproval:", formData);
+    await handleUpdateQAConfirm(selectedRow, formData);
     setOpenDialogConfirm(false);
   };
 
@@ -112,12 +118,11 @@ const JobList = () => {
     setOpenDialogApproval(false);
   };
 
-  const handleSubmitQAApprv = (data: any) => {
-    console.log("Form Data from DialogProcRC:", data);
-    // 🔸 ที่นี่สามารถ call API เพื่อ update ข้อมูลได้ เช่น axios.post("/api/update", data)
+  const handleSubmitQAApprv = async (formData: any) => {
+    console.log("Form Data from DialogQAApproval:", formData);
+    await handleUpdateQAApprove(selectedRow, formData);
     setOpenDialogApproval(false);
   };
-
   const handleOpenVerifyDialog = (row: any) => {
     setSelectedRow(row);
     setOpenDialogVerify(true);
@@ -126,22 +131,15 @@ const JobList = () => {
     setOpenDialogVerify(false);
   };
 
-  const handleSubmitDialogVerify = async (row: any) => {
-    await handleVerify(row);
+  const handleSubmitQAVerify = async (formData: any) => {
+    console.log("Form Data from DialogQAVerify:", formData);
+    await handleUpdateVerify(selectedRow, formData);
+
     setOpenDialogVerify(false);
   };
-
-  const [openFinishDialog, setOpenFinishDialog] = useState(false);
-
-  const handleCloseFinishDialog = () => setOpenFinishDialog(false);
-
-  const handleSubmitFinishDialog = async (row: any, value: string) => {
-    await handleFinish(row, value);
-  };
-
   const pqeClaimColumns: GridColDef[] = [
     {
-      field: "pqe_job_id",
+      field: "id",
       headerName: "PQE Job ID",
       minWidth: 150,
       headerAlign: "center",
@@ -185,6 +183,18 @@ const JobList = () => {
       minWidth: 120,
       headerAlign: "center",
       align: "center",
+      renderCell: (params) => {
+        const value = params.value;
+
+        if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD ");
+          return (
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
+          );
+        }
+      },
     },
     {
       field: "sort_yn",
@@ -199,6 +209,18 @@ const JobList = () => {
       minWidth: 150,
       headerAlign: "center",
       align: "center",
+      renderCell: (params) => {
+        const value = params.value;
+
+        if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD ");
+          return (
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
+          );
+        }
+      },
     },
     {
       field: "proc_rc",
@@ -210,11 +232,8 @@ const JobList = () => {
         const value = params.value;
 
         if (value) {
-          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
-              {formattedTime}
-            </span>
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>{value}</span>
           );
         } else {
           return (
@@ -248,11 +267,8 @@ const JobList = () => {
         const value = params.value;
 
         if (value) {
-          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
-              {formattedTime}
-            </span>
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>{value}</span>
           );
         } else {
           return (
@@ -457,43 +473,54 @@ const JobList = () => {
           heightProps={750}
           widthProps="100%"
         />
-
-        <DialogProcRC
-          open={openDialogRC}
-          onClose={handleCloseRCDialog}
-          onSubmit={handleSubmitProcRC}
-          defaultData={selectedRow}
-        />
-        <DialogProcEsc
-          open={openDialogESC}
-          onClose={handleCloseESCDialog}
-          onSubmit={handleSubmitProcESC}
-          defaultData={selectedRow}
-        />
-        <DialogQAConfirm
-          open={openDialogConfirm}
-          onClose={handleCloseConfirmDialog}
-          onSubmit={handleSubmitQAConfirm}
-          defaultData={selectedRow}
-        />
-        <DialogQAApproval
-          open={openDialogApproval}
-          onClose={handleCloseApprovalDialog}
-          onSubmit={handleSubmitQAApprv}
-          defaultData={selectedRow}
-        />
-        <DialogCreate
-          open={openDialogCreate}
-          onClose={handleCloseDialogCreate}
-          onSubmit={handleSubmitDialogCreate}
-          defaultData={selectedRow}
-        />
-        <DialogQAVerify
-          open={openFinishDialog}
-          onClose={handleCloseVerifyDialog}
-          onSubmit={handleSubmitDialogVerify}
-          defaultData={selectedRow}
-        />
+        {selectedRow && (
+          <DialogProcRC
+            open={openDialogRC}
+            onClose={handleCloseRCDialog}
+            onSubmit={handleSubmitProcRC}
+            defaultData={selectedRow}
+          />
+        )}
+        {selectedRow && (
+          <DialogProcEsc
+            open={openDialogESC}
+            onClose={handleCloseESCDialog}
+            onSubmit={handleSubmitProcESC}
+            defaultData={selectedRow}
+          />
+        )}
+        {selectedRow && (
+          <DialogQAConfirm
+            open={openDialogConfirm}
+            onClose={handleCloseConfirmDialog}
+            onSubmit={handleSubmitQAConfirm}
+            defaultData={selectedRow}
+          />
+        )}
+        {selectedRow && (
+          <DialogQAApproval
+            open={openDialogApproval}
+            onClose={handleCloseApprovalDialog}
+            onSubmit={handleSubmitQAApprv}
+            defaultData={selectedRow}
+          />
+        )}
+        {selectedRow && (
+          <DialogCreate
+            open={openDialogCreate}
+            onClose={handleCloseDialogCreate}
+            onSubmit={handleSubmitDialogCreate}
+            defaultData={selectedRow}
+          />
+        )}
+        {selectedRow && (
+          <DialogQAVerify
+            open={openDialogVerify}
+            onClose={handleCloseVerifyDialog}
+            onSubmit={handleSubmitQAVerify}
+            defaultData={selectedRow}
+          />
+        )}
         <TableDialog
           open={openTableDialog}
           onClose={handleCloseTableDialog}

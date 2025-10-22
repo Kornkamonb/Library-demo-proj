@@ -10,11 +10,11 @@ import {
 import Grid from "@mui/material/Grid";
 
 interface QAUpdateData {
-  fac_side: string;
+  fac_site: string;
   product_type: string;
   car_no: string;
   product_name: string;
-  apn: string;
+  apn_no: string;
   inv_lot_claim: string;
   defect_item: string;
   area: string;
@@ -43,11 +43,11 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
   defaultData = {},
 }) => {
   const [formData, setFormData] = useState<QAUpdateData>({
-    fac_side: defaultData.fac_side ?? "",
+    fac_site: defaultData.fac_site ?? "",
     product_type: defaultData.product_type ?? "",
     car_no: defaultData.car_no ?? "",
     product_name: defaultData.product_name ?? "",
-    apn: defaultData.apn ?? "",
+    apn_no: defaultData.apn_no ?? "",
     inv_lot_claim: defaultData.inv_lot_claim ?? "",
     defect_item: defaultData.defect_item ?? "",
     area: defaultData.area ?? "",
@@ -79,9 +79,9 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           <TextField
             fullWidth
             size="small"
-            label="FAC SIDE"
-            value={formData.fac_side}
-            onChange={handleChange("fac_side")}
+            label="FAC SITE"
+            value={formData.fac_site}
+            onChange={handleChange("fac_site")}
           />
 
           <TextField
@@ -112,8 +112,8 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             fullWidth
             size="small"
             label="APN"
-            value={formData.apn}
-            onChange={handleChange("apn")}
+            value={formData.apn_no}
+            onChange={handleChange("apn_no")}
           />
 
           <TextField
@@ -147,34 +147,36 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             value={formData.claim_failure}
             onChange={handleChange("claim_failure")}
           />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="CLAIM DATE"
-            value={formData.claim_date}
-            onChange={handleChange("claim_date")}
-            placeholder="YYYY-MM-DD or datetime"
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="RTV DATE"
-            value={formData.rtv_date}
-            onChange={handleChange("rtv_date")}
-            placeholder="YYYY-MM-DD or datetime"
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="PLN FINISH DATE"
-            value={formData.pln_finish_date}
-            onChange={handleChange("pln_finish_date")}
-            placeholder="YYYY-MM-DD or datetime"
-          />
-
+          <div>
+            <p>claim_date</p>
+            <TextField
+              fullWidth
+              size="small"
+              type="date"
+              value={formData.claim_date}
+              onChange={handleChange("claim_date")}
+            />
+          </div>
+          <div>
+            <p>rtv_date</p>
+            <TextField
+              fullWidth
+              size="small"
+              type="date"
+              value={formData.rtv_date}
+              onChange={handleChange("rtv_date")}
+            />
+          </div>
+          <div>
+            <p>pln_finish_date</p>
+            <TextField
+              fullWidth
+              size="small"
+              type="date"
+              value={formData.pln_finish_date}
+              onChange={handleChange("pln_finish_date")}
+            />
+          </div>
           <TextField
             fullWidth
             size="small"

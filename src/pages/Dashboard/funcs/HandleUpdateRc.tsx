@@ -5,11 +5,11 @@ import GetDataTable from "./GetTableData";
 export const handleUpdateRc = async (row: any, formData: any) => {
   try {
     const url = `${
-      import.meta.env.VITE_API_NEST_IP
+      import.meta.env.VITE_API_IP
     }/smart-qa-claim/job-list/update-proc-rc`;
 
     const body = {
-      id: row.id,
+      id: Number(row.id),
       product_name: formData.product_name,
       defect_item: formData.defect_item,
       area: formData.area,
