@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import TableMui from "../components/DynamicDataGrid.tsx";
 import dayjs from "dayjs";
-import { HandleExport } from "../hooks/HandleExport.tsx";
+import { HandleExport } from "../hooks/UseFeature.tsx";
 import { GridColDef } from "@mui/x-data-grid";
 import DynamicAutocomplete from "../components/DynamicAutocomplete.tsx";
 
@@ -20,20 +20,17 @@ import DialogProcEsc from "../components/DialogProcEsc.tsx";
 import DialogQAConfirm from "../components/DialogQAConfirm.tsx";
 import DialogQAApproval from "../components/DialogQAApprv.tsx";
 import DialogQAVerify from "../components/DialogVerify.tsx";
-
 import DialogCreate from "../components/DialogCreate.tsx";
 
 const JobList = () => {
   const {
     tableData,
     openTableDialog,
-    selectedLot,
-    setSelectedLot,
+
     tableDataLoading,
-    lotOptions,
+
     dialogData,
-    sumCardData,
-    handleOpenTableDialog,
+
     handleCloseTableDialog,
   } = HandleExport();
 
@@ -144,6 +141,18 @@ const JobList = () => {
       minWidth: 150,
       headerAlign: "center",
       align: "center",
+      renderCell: (params) => {
+        const value = params.value;
+
+        if (value) {
+          const formattedValue = <p>A1_QA_Claim_{value}</p>;
+          return (
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedValue}
+            </span>
+          );
+        }
+      },
     },
 
     {
@@ -223,7 +232,7 @@ const JobList = () => {
       },
     },
     {
-      field: "proc_rc",
+      field: "proc_rc_date",
       headerName: "Proc RC",
       minWidth: 120,
       headerAlign: "center",
@@ -232,8 +241,11 @@ const JobList = () => {
         const value = params.value;
 
         if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm ");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>{value}</span>
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
           );
         } else {
           return (
@@ -258,7 +270,7 @@ const JobList = () => {
       },
     },
     {
-      field: "proc_esc",
+      field: "proc_esc_date",
       headerName: "Proc ESC",
       minWidth: 120,
       headerAlign: "center",
@@ -267,8 +279,11 @@ const JobList = () => {
         const value = params.value;
 
         if (value) {
+          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm ");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>{value}</span>
+            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+              {formattedTime}
+            </span>
           );
         } else {
           return (

@@ -6,14 +6,17 @@ import {
   DialogActions,
   Button,
   TextField,
-  Grid,
+  Typography,
+  Box,
+  Divider,
+  Paper,
 } from "@mui/material";
 import Swal from "sweetalert2";
 
 interface DialogProcRCProps {
   open: boolean;
   onClose: () => void;
-  onSubmit: (formData: any) => void; // รับแค่ formData
+  onSubmit: (formData: any) => void;
   defaultData: any;
 }
 
@@ -35,7 +38,6 @@ export default function DialogProcRC({
     proc_rc_act_apprv: "",
   });
 
-  // Update form เมื่อ defaultData เปลี่ยน
   useEffect(() => {
     if (defaultData) {
       setFormData({
@@ -61,7 +63,6 @@ export default function DialogProcRC({
   };
 
   const handleSubmit = () => {
-    // ✅ เช็คข้อมูลที่จำเป็น
     if (!formData.product_name || !formData.defect_item) {
       Swal.fire({
         icon: "warning",
@@ -71,98 +72,204 @@ export default function DialogProcRC({
       return;
     }
 
-    // ✅ ส่งแค่ formData
     onSubmit(formData);
   };
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle>Process RC</DialogTitle>
-      <DialogContent>
-        <Grid container spacing={2} sx={{ mt: 1 }}>
-          <TextField
-            fullWidth
-            label="Product Name"
-            name="product_name"
-            value={formData.product_name}
-            onChange={handleChange}
-            disabled // แสดงอย่างเดียว ไม่ให้แก้ไข
-          />
+      <DialogTitle sx={{ pb: 1, fontWeight: 600, fontSize: "1.25rem" }}>
+        Process RC
+      </DialogTitle>
+      <Divider />
 
-          <TextField
-            fullWidth
-            label="Defect Item"
-            name="defect_item"
-            value={formData.defect_item}
-            onChange={handleChange}
-            disabled
-          />
+      <DialogContent sx={{ mt: 2 }}>
+        {/* Claim Info Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1.5,
+              color: "primary.main",
+            }}
+          >
+            Claim Information
+          </Typography>
+          <Paper
+            variant="outlined"
+            sx={{
+              p: 2,
+              backgroundColor: "grey.50",
+              borderRadius: 2,
+            }}
+          >
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: 2,
+              }}
+            >
+              <Box>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontWeight: 500 }}
+                >
+                  Product Name
+                </Typography>
+                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                  {formData.product_name || "-"}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontWeight: 500 }}
+                >
+                  Defect Item
+                </Typography>
+                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                  {formData.defect_item || "-"}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontWeight: 500 }}
+                >
+                  Area
+                </Typography>
+                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                  {formData.area || "-"}
+                </Typography>
+              </Box>
+            </Box>
+          </Paper>
+        </Box>
 
-          <TextField
-            fullWidth
-            label="Area"
-            name="area"
-            value={formData.area}
-            onChange={handleChange}
-            disabled
-          />
+        {/* Occurrence Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1.5,
+              color: "primary.main",
+            }}
+          >
+            Occurrence
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: 2,
+            }}
+          >
+            <TextField
+              fullWidth
+              label="Proc RC"
+              name="proc_rc"
+              value={formData.proc_rc}
+              onChange={handleChange}
+              size="small"
+            />
+            <TextField
+              fullWidth
+              label="Proc RC Description"
+              name="proc_rc_desc"
+              value={formData.proc_rc_desc}
+              onChange={handleChange}
+              size="small"
+            />
+          </Box>
+        </Box>
 
-          <TextField
-            fullWidth
-            label="Proc RC"
-            name="proc_rc"
-            value={formData.proc_rc}
-            onChange={handleChange}
-          />
+        {/* Action Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1.5,
+              color: "primary.main",
+            }}
+          >
+            Action
+          </Typography>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <TextField
+              fullWidth
+              label="CA Action"
+              name="proc_rc_act_ca"
+              value={formData.proc_rc_act_ca}
+              onChange={handleChange}
+              size="small"
+            />
+            <TextField
+              fullWidth
+              label="PA Action"
+              name="proc_rc_act_pa"
+              value={formData.proc_rc_act_pa}
+              onChange={handleChange}
+              size="small"
+            />
+          </Box>
+        </Box>
 
-          <TextField
-            fullWidth
-            label="Proc RC Description"
-            name="proc_rc_desc"
-            value={formData.proc_rc_desc}
-            onChange={handleChange}
-            multiline
-            rows={3}
-          />
-
-          <TextField
-            fullWidth
-            label="CA Action"
-            name="proc_rc_act_ca"
-            value={formData.proc_rc_act_ca}
-            onChange={handleChange}
-          />
-
-          <TextField
-            fullWidth
-            label="PA Action"
-            name="proc_rc_act_pa"
-            value={formData.proc_rc_act_pa}
-            onChange={handleChange}
-          />
-
-          <TextField
-            fullWidth
-            label="Action By"
-            name="proc_rc_act_by"
-            value={formData.proc_rc_act_by}
-            onChange={handleChange}
-          />
-
-          <TextField
-            fullWidth
-            label="Approved By"
-            name="proc_rc_act_apprv"
-            value={formData.proc_rc_act_apprv}
-            onChange={handleChange}
-          />
-        </Grid>
+        {/* Sign Off Section */}
+        <Box>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1.5,
+              color: "primary.main",
+            }}
+          >
+            Sign Off
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: 2,
+            }}
+          >
+            <TextField
+              fullWidth
+              label="Action By"
+              name="proc_rc_act_by"
+              value={formData.proc_rc_act_by}
+              onChange={handleChange}
+              size="small"
+            />
+            <TextField
+              fullWidth
+              label="Approved By"
+              name="proc_rc_act_apprv"
+              value={formData.proc_rc_act_apprv}
+              onChange={handleChange}
+              size="small"
+            />
+          </Box>
+        </Box>
       </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose} color="inherit">
+
+      <Divider />
+      <DialogActions sx={{ px: 3, py: 2 }}>
+        <Button onClick={onClose} color="inherit" sx={{ minWidth: 100 }}>
           ยกเลิก
         </Button>
-        <Button onClick={handleSubmit} variant="contained" color="primary">
+        <Button
+          onClick={handleSubmit}
+          variant="contained"
+          color="primary"
+          sx={{ minWidth: 100 }}
+        >
           บันทึก
         </Button>
       </DialogActions>

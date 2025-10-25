@@ -1,7 +1,6 @@
 import axios from "axios";
 import Swal from "sweetalert2";
 import GetDataTable from "./GetTableData";
-import dayjs from "dayjs";
 
 export const handleUpdateVerify = async (row: any, formData: any) => {
   try {
