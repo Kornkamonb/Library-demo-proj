@@ -10,9 +10,6 @@ export const handleUpdateEsc = async (row: any, formData: any) => {
 
     const body = {
       id: Number(row.id),
-      product_name: formData.product_name,
-      defect_item: formData.defect_item,
-      area: formData.area,
       proc_esc: formData.proc_esc,
       proc_esc_desc: formData.proc_esc_desc,
       proc_esc_act_ca: formData.proc_esc_act_ca,

@@ -27,6 +27,7 @@ export default function DialogProcRC({
   defaultData,
 }: DialogProcRCProps) {
   const [formData, setFormData] = useState({
+    id: "",
     product_name: "",
     defect_item: "",
     area: "",
@@ -41,6 +42,7 @@ export default function DialogProcRC({
   useEffect(() => {
     if (defaultData) {
       setFormData({
+        id: defaultData.id || "",
         product_name: defaultData.product_name || "",
         defect_item: defaultData.defect_item || "",
         area: defaultData.area || "",
@@ -77,12 +79,35 @@ export default function DialogProcRC({
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle sx={{ pb: 1, fontWeight: 600, fontSize: "1.25rem" }}>
-        Process RC
+      <DialogTitle
+        sx={{
+          pb: 2,
+          fontWeight: 600,
+          fontSize: "1.25rem",
+          color: "primary.main", // ใช้สี primary.main
+          position: "relative",
+          animation: "fadeIn 0.5s ease-in-out",
+          "@keyframes fadeIn": {
+            from: { opacity: 0, transform: "translateY(-5px)" },
+            to: { opacity: 1, transform: "translateY(0)" },
+          },
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            left: 0,
+            bottom: 0,
+            width: "100%",
+            height: "3px",
+            backgroundColor: "primary.main", // underline ใช้สี primary.main
+            borderRadius: "3px",
+          },
+        }}
+      >
+        Job ID : A1_QA_Claim_{formData.id || "-"}
       </DialogTitle>
       <Divider />
 
-      <DialogContent sx={{ mt: 2 }}>
+      <DialogContent>
         {/* Claim Info Section */}
         <Box sx={{ mb: 3 }}>
           <Typography

@@ -6,9 +6,13 @@ import {
   DialogActions,
   TextField,
   Button,
+  Typography,
+  Box,
+  Paper,
 } from "@mui/material";
 
 interface QAProcEscData {
+  id: string;
   product_name: string;
   defect_item: string;
   area: string;
@@ -34,6 +38,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
   defaultData = {},
 }) => {
   const [formData, setFormData] = useState<QAProcEscData>({
+    id: defaultData.id || "",
     product_name: defaultData.product_name || "",
     defect_item: defaultData.defect_item || "",
     area: defaultData.area || "",
@@ -45,11 +50,19 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
     proc_esc_act_apprv: defaultData.proc_esc_act_apprv || "",
   });
 
-  const handleChange =
-    (field: keyof QAProcEscData) =>
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      setFormData({ ...formData, [field]: event.target.value });
-    };
+  // const handleChange =
+  //   (field: keyof QAProcEscData) =>
+  //   (event: React.ChangeEvent<HTMLInputElement>) => {
+  //     setFormData({ ...formData, [field]: event.target.value });
+  //   };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   const handleSubmit = () => {
     onSubmit(formData);
@@ -57,74 +70,208 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle>QA Process ESC Information</DialogTitle>
+    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+      <DialogTitle
+        sx={{
+          pb: 2,
+          fontWeight: 600,
+          fontSize: "1.25rem",
+          color: "primary.main", // ใช้สี primary.main
+          position: "relative",
+          animation: "fadeIn 0.5s ease-in-out",
+          "@keyframes fadeIn": {
+            from: { opacity: 0, transform: "translateY(-5px)" },
+            to: { opacity: 1, transform: "translateY(0)" },
+          },
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            left: 0,
+            bottom: 0,
+            width: "100%",
+            height: "3px",
+            backgroundColor: "primary.main", // underline ใช้สี primary.main
+            borderRadius: "3px",
+          },
+        }}
+      >
+        Job ID : A1_QA_Claim_{formData.id || "-"}
+      </DialogTitle>
       <DialogContent dividers>
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Product Name"
-          value={formData.product_name}
-          onChange={handleChange("product_name")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Defect Item"
-          value={formData.defect_item}
-          onChange={handleChange("defect_item")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Area"
-          value={formData.area}
-          onChange={handleChange("area")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc ESC"
-          value={formData.proc_esc}
-          onChange={handleChange("proc_esc")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          multiline
-          minRows={2}
-          label="Proc ESC Description"
-          value={formData.proc_esc_desc}
-          onChange={handleChange("proc_esc_desc")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc ESC Act CA"
-          value={formData.proc_esc_act_ca}
-          onChange={handleChange("proc_esc_act_ca")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc ESC Act PA"
-          value={formData.proc_esc_act_pa}
-          onChange={handleChange("proc_esc_act_pa")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc ESC Act By"
-          value={formData.proc_esc_act_by}
-          onChange={handleChange("proc_esc_act_by")}
-        />
-        <TextField
-          fullWidth
-          margin="normal"
-          label="Proc ESC Act Apprv"
-          value={formData.proc_esc_act_apprv}
-          onChange={handleChange("proc_esc_act_apprv")}
-        />
+        {/* Claim Info Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1.5,
+              color: "primary.main",
+            }}
+          >
+            Claim Information
+          </Typography>
+          <Paper
+            variant="outlined"
+            sx={{
+              p: 2,
+              backgroundColor: "grey.50",
+              borderRadius: 2,
+            }}
+          >
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: 2,
+              }}
+            >
+              <Box>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontWeight: 500 }}
+                >
+                  Product Name
+                </Typography>
+                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                  {formData.product_name || "-"}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontWeight: 500 }}
+                >
+                  Defect Item
+                </Typography>
+                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                  {formData.defect_item || "-"}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontWeight: 500 }}
+                >
+                  Area
+                </Typography>
+                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                  {formData.area || "-"}
+                </Typography>
+              </Box>
+            </Box>
+          </Paper>
+        </Box>
+
+        {/* Occurrence Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1.5,
+              color: "primary.main",
+            }}
+          >
+            Occurrence
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: 2,
+            }}
+          >
+            <TextField
+              fullWidth
+              label="Proc ESC"
+              name="proc_esc"
+              value={formData.proc_esc}
+              onChange={handleChange}
+              size="small"
+            />
+            <TextField
+              fullWidth
+              label="Proc ESC Description"
+              name="proc_esc_desc"
+              value={formData.proc_esc_desc}
+              onChange={handleChange}
+              size="small"
+            />
+          </Box>
+        </Box>
+
+        {/* Action Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1.5,
+              color: "primary.main",
+            }}
+          >
+            Action
+          </Typography>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <TextField
+              fullWidth
+              label="CA Action"
+              name="proc_esc_act_ca"
+              value={formData.proc_esc_act_ca}
+              onChange={handleChange}
+              size="small"
+            />
+            <TextField
+              fullWidth
+              label="PA Action"
+              name="proc_esc_act_pa"
+              value={formData.proc_esc_act_pa}
+              onChange={handleChange}
+              size="small"
+            />
+          </Box>
+        </Box>
+
+        {/* Sign Off Section */}
+        <Box>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              fontWeight: 600,
+              mb: 1.5,
+              color: "primary.main",
+            }}
+          >
+            Sign Off
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: 2,
+            }}
+          >
+            <TextField
+              fullWidth
+              label="Action By"
+              name="proc_esc_act_by"
+              value={formData.proc_esc_act_by}
+              onChange={handleChange}
+              size="small"
+            />
+            <TextField
+              fullWidth
+              label="Approved By"
+              name="proc_esc_act_apprv"
+              value={formData.proc_esc_act_apprv}
+              onChange={handleChange}
+              size="small"
+            />
+          </Box>
+        </Box>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} color="inherit">

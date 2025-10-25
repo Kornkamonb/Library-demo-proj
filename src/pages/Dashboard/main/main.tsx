@@ -14,7 +14,6 @@ import { handleUpdateVerify } from "../funcs/HandleUpdateVerify.tsx";
 
 import { IconButton } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
-import TableDialog from "../components/TableDialog.tsx";
 import DialogProcRC from "../components/DialogProcRC.tsx";
 import DialogProcEsc from "../components/DialogProcEsc.tsx";
 import DialogQAConfirm from "../components/DialogQAConfirm.tsx";
@@ -28,8 +27,6 @@ const JobList = () => {
     openTableDialog,
 
     tableDataLoading,
-
-    dialogData,
 
     handleCloseTableDialog,
   } = HandleExport();
@@ -536,13 +533,6 @@ const JobList = () => {
             defaultData={selectedRow}
           />
         )}
-        <TableDialog
-          open={openTableDialog}
-          onClose={handleCloseTableDialog}
-          itemCode={""}
-          tableData={dialogData}
-          maxWidth="lg" // sm, md, lg, xl
-        />
       </div>
     </>
   );

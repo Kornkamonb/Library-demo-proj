@@ -10,9 +10,6 @@ export const handleUpdateRc = async (row: any, formData: any) => {
 
     const body = {
       id: Number(row.id),
-      product_name: formData.product_name,
-      defect_item: formData.defect_item,
-      area: formData.area,
       proc_rc: formData.proc_rc,
       proc_rc_desc: formData.proc_rc_desc,
       proc_rc_act_ca: formData.proc_rc_act_ca,

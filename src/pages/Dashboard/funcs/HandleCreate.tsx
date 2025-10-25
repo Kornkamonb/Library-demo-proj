@@ -9,7 +9,7 @@ export const handleCreate = async (formData: any) => {
     }/smart-qa-claim/job-list/create-job`;
 
     const body = {
-      fac_site: formData.fac_side,
+      fac_site: formData.fac_site,
       product_type: formData.product_type,
       car_no: formData.car_no,
       product_name: formData.product_name,

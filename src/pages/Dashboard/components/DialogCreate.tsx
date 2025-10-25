@@ -5,9 +5,11 @@ import {
   DialogContent,
   DialogActions,
   TextField,
+  Typography,
   Button,
+  MenuItem,
 } from "@mui/material";
-import Grid from "@mui/material/Grid";
+import HandleUpload from "../funcs/HandleUpload";
 
 interface QAUpdateData {
   fac_site: string;
@@ -64,161 +66,266 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
 
   const handleChange =
     (field: keyof QAUpdateData) => (e: React.ChangeEvent<HTMLInputElement>) =>
-      setFormData((p) => ({ ...p, [field]: e.target.value }));
+      setFormData((prev) => ({ ...prev, [field]: e.target.value }));
 
   const handleSubmit = () => onSubmit(formData);
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
-      <DialogTitle className="font-semibold text-blue-700">
-        Update QA Record (17 Fields)
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth="lg">
+      {/* Title พร้อม animation และ underline */}
+      <DialogTitle
+        sx={{
+          pb: 2,
+          fontWeight: 600,
+          fontSize: "1.25rem",
+          color: "primary.main",
+          position: "relative",
+          animation: "fadeIn 0.5s ease-in-out",
+          "@keyframes fadeIn": {
+            from: { opacity: 0, transform: "translateY(-5px)" },
+            to: { opacity: 1, transform: "translateY(0)" },
+          },
+          "&::after": {
+            content: '""',
+            position: "absolute",
+            left: 0,
+            bottom: 0,
+            width: "100%",
+            height: "3px",
+            backgroundColor: "primary.main",
+            borderRadius: "3px",
+          },
+        }}
+      >
+        Create QA Claim Record
       </DialogTitle>
 
+      {/* Content */}
       <DialogContent dividers>
-        <Grid container spacing={2}>
-          <TextField
-            fullWidth
-            size="small"
-            label="FAC SITE"
-            value={formData.fac_site}
-            onChange={handleChange("fac_site")}
-          />
+        {/** Column 1 **/}
+        <div className="grid grid-cols-7 gap-2">
+          <div className="flex items-center justify-start">
+            <Typography
+              variant="subtitle1"
+              sx={{ fontWeight: 600, color: "primary.main" }}
+            >
+              Doc Info :
+            </Typography>
+          </div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="FAC SITE"
+              value={formData.fac_site}
+              onChange={handleChange("fac_site")}
+              margin="dense"
+            />
+          </div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="PRODUCT TYPE"
+              value={formData.product_type}
+              onChange={handleChange("product_type")}
+              margin="dense"
+            />
+          </div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="CAR NO"
+              value={formData.car_no}
+              onChange={handleChange("car_no")}
+              margin="dense"
+            />
+          </div>
+        </div>
+        <div className="grid grid-cols-7 gap-2">
+          <div className="flex items-center justify-start">
+            <Typography
+              variant="subtitle1"
+              sx={{ fontWeight: 600, color: "primary.main" }}
+            >
+              Claim Info :
+            </Typography>{" "}
+          </div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="PRODUCT NAME"
+              value={formData.product_name}
+              onChange={handleChange("product_name")}
+              margin="dense"
+            />
+          </div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="APN"
+              value={formData.apn_no}
+              onChange={handleChange("apn_no")}
+              margin="dense"
+            />
+          </div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="INV LOT CLAIM"
+              value={formData.inv_lot_claim}
+              onChange={handleChange("inv_lot_claim")}
+              margin="dense"
+            />{" "}
+          </div>
+          <div className="col-span-1"></div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="DEFECT ITEM"
+              value={formData.defect_item}
+              onChange={handleChange("defect_item")}
+              margin="dense"
+            />{" "}
+          </div>
 
-          <TextField
-            fullWidth
-            size="small"
-            label="PRODUCT TYPE"
-            value={formData.product_type}
-            onChange={handleChange("product_type")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="CAR NO"
-            value={formData.car_no}
-            onChange={handleChange("car_no")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="PRODUCT NAME"
-            value={formData.product_name}
-            onChange={handleChange("product_name")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="APN"
-            value={formData.apn_no}
-            onChange={handleChange("apn_no")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="INV LOT CLAIM"
-            value={formData.inv_lot_claim}
-            onChange={handleChange("inv_lot_claim")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="DEFECT ITEM"
-            value={formData.defect_item}
-            onChange={handleChange("defect_item")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="AREA"
-            value={formData.area}
-            onChange={handleChange("area")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="CLAIM FAILURE"
-            value={formData.claim_failure}
-            onChange={handleChange("claim_failure")}
-          />
-          <div>
-            <p>claim_date</p>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="AREA"
+              value={formData.area}
+              onChange={handleChange("area")}
+              margin="dense"
+            />{" "}
+          </div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="CLAIM FAILURE"
+              value={formData.claim_failure}
+              onChange={handleChange("claim_failure")}
+              margin="dense"
+            />{" "}
+          </div>
+          <div className="col-span-1"></div>
+          <div className="col-span-2">
+            <Typography>Claim Date</Typography>
             <TextField
               fullWidth
               size="small"
               type="date"
               value={formData.claim_date}
               onChange={handleChange("claim_date")}
-            />
+              margin="dense"
+            />{" "}
           </div>
-          <div>
-            <p>rtv_date</p>
+          <div className="col-span-2">
+            <Typography>RTV Date</Typography>
             <TextField
               fullWidth
               size="small"
               type="date"
               value={formData.rtv_date}
               onChange={handleChange("rtv_date")}
-            />
+              margin="dense"
+            />{" "}
           </div>
-          <div>
-            <p>pln_finish_date</p>
+          <div className="col-span-2">
+            <Typography>Plan Finish Date</Typography>
             <TextField
               fullWidth
               size="small"
               type="date"
               value={formData.pln_finish_date}
               onChange={handleChange("pln_finish_date")}
+              margin="dense"
+            />{" "}
+          </div>
+        </div>
+        <div className="grid grid-cols-7 gap-2">
+          <div className="flex items-center justify-start col-span-1">
+            <Typography
+              variant="subtitle1"
+              sx={{ fontWeight: 600, color: "primary.main" }}
+            >
+              Optional :
+            </Typography>
+          </div>
+          <div className="col-span-2">
+            <div className="mt-4">
+              <TextField
+                fullWidth
+                size="small"
+                label="CUSTOMER"
+                value={formData.customer}
+                onChange={handleChange("customer")}
+                margin="dense"
+              />
+            </div>
+          </div>
+          <div className="col-span-2">
+            <HandleUpload
+              label="PHOTO ATT"
+              taskId={formData.apn_no || "N/A"}
+              onUploadSuccess={(fileName) =>
+                setFormData((prev) => ({ ...prev, photo_att: fileName }))
+              }
             />
           </div>
-          <TextField
-            fullWidth
-            size="small"
-            label="CUSTOMER"
-            value={formData.customer}
-            onChange={handleChange("customer")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="PHOTO ATT"
-            value={formData.photo_att}
-            onChange={handleChange("photo_att")}
-            placeholder="filename or URL"
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="SORT YN"
-            value={formData.sort_yn}
-            onChange={handleChange("sort_yn")}
-            placeholder="Y / N"
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="SORT MARK"
-            value={formData.sort_mark}
-            onChange={handleChange("sort_mark")}
-          />
-
-          <TextField
-            fullWidth
-            size="small"
-            label="QA ISSUE BY"
-            value={formData.qa_issue_by}
-            onChange={handleChange("qa_issue_by")}
-          />
-        </Grid>
+          <div className="col-span-2">
+            <div className="mt-4">
+              <TextField
+                select
+                fullWidth
+                size="small"
+                label="SORT YN"
+                value={formData.sort_yn}
+                onChange={handleChange("sort_yn")}
+                margin="dense"
+              >
+                <MenuItem value="Y">Y</MenuItem>
+                <MenuItem value="N">N</MenuItem>
+              </TextField>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-7 gap-2">
+          <div className="flex items-center justify-start col-span-1">
+            <Typography
+              variant="subtitle1"
+              sx={{ fontWeight: 600, color: "primary.main" }}
+            >
+              Containment :
+            </Typography>
+          </div>
+          <div className="col-span-2">
+            <TextField
+              fullWidth
+              size="small"
+              label="SORT MARK"
+              value={formData.sort_mark}
+              onChange={handleChange("sort_mark")}
+              margin="dense"
+            />
+          </div>
+          <div className="col-span-4">
+            <TextField
+              fullWidth
+              size="small"
+              label="QA ISSUE BY"
+              value={formData.qa_issue_by}
+              onChange={handleChange("qa_issue_by")}
+              margin="dense"
+            />
+          </div>
+        </div>
       </DialogContent>
 
       <DialogActions>
