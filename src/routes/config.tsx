@@ -1,7 +1,7 @@
 // routes/config.tsx
 import React from "react";
 
-const Joblist = React.lazy(() => import("@/pages/Dashboard/main/main"));
+const Joblist = React.lazy(() => import("@/pages/JobList/main/main"));
 
 export const BASE = "/smart-qa-claim";
 
