@@ -271,6 +271,18 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             </div>
           </div>
           <div className="col-span-2">
+            <div className="mt-4">
+              <TextField
+                fullWidth
+                size="small"
+                label="photo_att"
+                value={formData.photo_att}
+                onChange={handleChange("photo_att")}
+                margin="dense"
+              />
+            </div>
+          </div>
+          {/* <div className="col-span-2">
             <HandleUpload
               label="PHOTO ATT"
               taskId={formData.apn_no || "N/A"}
@@ -278,7 +290,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                 setFormData((prev) => ({ ...prev, photo_att: fileName }))
               }
             />
-          </div>
+          </div> */}
           <div className="col-span-2">
             <div className="mt-4">
               <TextField

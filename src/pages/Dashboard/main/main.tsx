@@ -1,16 +1,14 @@
-import React, { useState } from "react";
 import TableMui from "../components/DynamicDataGrid.tsx";
 import dayjs from "dayjs";
-import { HandleExport } from "../hooks/UseFeature.tsx";
+import { UseFeature } from "../hooks/UseFeature.tsx";
 import { GridColDef } from "@mui/x-data-grid";
-import DynamicAutocomplete from "../components/DynamicAutocomplete.tsx";
-
-import { handleCreate } from "../funcs/HandleCreate.tsx"; // 👈 API utility
-import { handleUpdateRc } from "../funcs/HandleUpdateRc.tsx";
-import { handleUpdateEsc } from "../funcs/็HandleUpdateEsc.tsx";
-import { handleUpdateQAConfirm } from "../funcs/HandleUpdateQAConfirm.tsx";
-import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv.tsx";
-import { handleUpdateVerify } from "../funcs/HandleUpdateVerify.tsx";
+// import DynamicAutocomplete from "../components/DynamicAutocomplete.tsx";
+// import { handleCreate } from "../funcs/HandleCreate.tsx";
+// import { handleUpdateRc } from "../funcs/HandleUpdateRc.tsx";
+// import { handleUpdateEsc } from "../funcs/็HandleUpdateEsc.tsx";
+// import { handleUpdateQAConfirm } from "../funcs/HandleUpdateQAConfirm.tsx";
+// import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv.tsx";
+// import { handleUpdateVerify } from "../funcs/HandleUpdateVerify.tsx";
 
 import { IconButton } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
@@ -24,113 +22,40 @@ import DialogCreate from "../components/DialogCreate.tsx";
 const JobList = () => {
   const {
     tableData,
-    openTableDialog,
-
     tableDataLoading,
+    selectedRow,
 
-    handleCloseTableDialog,
-  } = HandleExport();
+    openDialogRC,
+    handleOpenRCDialog,
+    handleCloseRCDialog,
+    handleSubmitProcRC,
 
-  const [openDialogRC, setOpenDialogRC] = useState(false);
-  const [openDialogCreate, setOpenDialogCreate] = useState(false);
-  const [openDialogESC, setOpenDialogESC] = useState(false);
-  const [openDialogConfirm, setOpenDialogConfirm] = useState(false);
-  const [openDialogApproval, setOpenDialogApproval] = useState(false);
-  const [openDialogVerify, setOpenDialogVerify] = useState(false);
-  const [selectedRow, setSelectedRow] = useState<any>(null);
+    openDialogESC,
+    handleOpenESCDialog,
+    handleCloseESCDialog,
+    handleSubmitProcESC,
 
-  const handleClickCreate = (row: any) => {
-    setSelectedRow(row);
-    setOpenDialogCreate(true);
-  };
+    openDialogConfirm,
+    handleOpenConfirmDialog,
+    handleCloseConfirmDialog,
+    handleSubmitQAConfirm,
 
-  const handleCloseDialogCreate = () => {
-    setOpenDialogCreate(false);
-  };
+    openDialogApproval,
+    handleOpenApprovalDialog,
+    handleCloseApprovalDialog,
+    handleSubmitQAApprv,
 
-  const handleSubmitDialogCreate = async (data: any) => {
-    const result = await handleCreate(data);
-    if (result.success) {
-      handleCloseDialogCreate();
-    }
-  };
+    openDialogVerify,
+    handleOpenVerifyDialog,
+    handleCloseVerifyDialog,
+    handleSubmitQAVerify,
 
-  const handleOpenRCDialog = (row: any) => {
-    setSelectedRow(row);
-    setOpenDialogRC(true);
-  };
-  const handleCloseRCDialog = () => {
-    setOpenDialogRC(false);
-  };
+    openDialogCreate,
+    handleClickCreate,
+    handleCloseDialogCreate,
+    handleSubmitDialogCreate,
+  } = UseFeature();
 
-  const handleSubmitProcRC = async (formData: any) => {
-    if (!selectedRow) {
-      console.error("No selected row");
-      return;
-    }
-
-    const result = await handleUpdateRc(selectedRow, formData);
-    if (result.success) {
-      setOpenDialogRC(false);
-      setSelectedRow(null);
-    }
-  };
-
-  const handleOpenESCDialog = (row: any) => {
-    setSelectedRow(row);
-    setOpenDialogESC(true);
-  };
-  const handleCloseESCDialog = () => {
-    setOpenDialogESC(false);
-  };
-
-  const handleSubmitProcESC = async (formData: any) => {
-    console.log("Form Data from DialogQAApproval:", formData);
-    await handleUpdateEsc(selectedRow, formData);
-    setOpenDialogESC(false);
-  };
-
-  const handleOpenConfirmDialog = (row: any) => {
-    setSelectedRow(row);
-    setOpenDialogConfirm(true);
-  };
-  const handleCloseConfirmDialog = () => {
-    setOpenDialogConfirm(false);
-  };
-
-  const handleSubmitQAConfirm = async (formData: any) => {
-    console.log("Form Data from DialogQAApproval:", formData);
-    await handleUpdateQAConfirm(selectedRow, formData);
-    setOpenDialogConfirm(false);
-  };
-
-  const handleOpenApprovalDialog = (row: any) => {
-    setSelectedRow(row);
-    setOpenDialogApproval(true);
-  };
-  const handleCloseApprovalDialog = () => {
-    setOpenDialogApproval(false);
-  };
-
-  const handleSubmitQAApprv = async (formData: any) => {
-    console.log("Form Data from DialogQAApproval:", formData);
-    await handleUpdateQAApprove(selectedRow, formData);
-    setOpenDialogApproval(false);
-  };
-  const handleOpenVerifyDialog = (row: any) => {
-    setSelectedRow(row);
-    setOpenDialogVerify(true);
-  };
-  const handleCloseVerifyDialog = () => {
-    setOpenDialogVerify(false);
-  };
-
-  const handleSubmitQAVerify = async (formData: any) => {
-    console.log("Form Data from DialogQAVerify:", formData);
-    await handleUpdateVerify(selectedRow, formData);
-
-    setOpenDialogVerify(false);
-  };
   const pqeClaimColumns: GridColDef[] = [
     {
       field: "id",
