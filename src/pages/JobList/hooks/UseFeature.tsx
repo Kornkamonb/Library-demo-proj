@@ -52,6 +52,7 @@ export const UseFeature = () => {
       console.error("Fetch failed:", err);
     } finally {
       setTableDataLoading(false);
+      setFormData(initialFormState);
     }
   };
 
@@ -62,6 +63,7 @@ export const UseFeature = () => {
   const handleClickCreate = (row: any) => {
     setSelectedRow(row);
     setOpenDialogCreate(true);
+    setFormData(initialFormState);
   };
 
   const handleCloseDialogCreate = () => {
@@ -71,9 +73,9 @@ export const UseFeature = () => {
   const handleSubmitDialogCreate = async (data: any) => {
     const result = await handleCreate(data);
     if (result.success) {
-      setFormData(initialFormState);
       await fetchTableData();
       handleCloseDialogCreate();
+      setFormData(initialFormState);
     }
   };
 
@@ -96,6 +98,7 @@ export const UseFeature = () => {
       setOpenDialogRC(false);
       setSelectedRow(null);
       await fetchTableData();
+      setFormData(initialFormState);
     }
   };
 
@@ -113,6 +116,7 @@ export const UseFeature = () => {
     setOpenDialogESC(false);
 
     await fetchTableData();
+    setFormData(initialFormState);
   };
 
   const handleOpenConfirmDialog = (row: any) => {
@@ -128,6 +132,7 @@ export const UseFeature = () => {
     await handleUpdateQAConfirm(selectedRow, formData);
     setOpenDialogConfirm(false);
     await fetchTableData();
+    setFormData(initialFormState);
   };
 
   const handleOpenApprovalDialog = (row: any) => {
@@ -143,6 +148,7 @@ export const UseFeature = () => {
     await handleUpdateQAApprove(selectedRow, formData);
     setOpenDialogApproval(false);
     await fetchTableData();
+    setFormData(initialFormState);
   };
   const handleOpenVerifyDialog = (row: any) => {
     setSelectedRow(row);
@@ -158,6 +164,7 @@ export const UseFeature = () => {
 
     setOpenDialogVerify(false);
     await fetchTableData();
+    setFormData(initialFormState);
   };
 
   const handleOpenTableDialog = () => {

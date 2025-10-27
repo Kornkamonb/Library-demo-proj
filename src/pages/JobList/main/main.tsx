@@ -54,6 +54,7 @@ const JobList = () => {
     handleClickCreate,
     handleCloseDialogCreate,
     handleSubmitDialogCreate,
+    formData,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -447,7 +448,7 @@ const JobList = () => {
             open={openDialogCreate}
             onClose={handleCloseDialogCreate}
             onSubmit={handleSubmitDialogCreate}
-            defaultData={selectedRow}
+            defaultData={formData}
           />
         )}
         {selectedRow && (

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react"; // 👈 เพิ่ม useEffect ตรงนี้
 import {
   Dialog,
   DialogTitle,
@@ -35,6 +35,16 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
     qa_8d_report_att: defaultData.qa_8d_report_att || "",
     qa_confirm_remark: defaultData.qa_confirm_remark || "",
   });
+
+  // 🧠 useEffect: อัปเดต formData ทุกครั้งที่ defaultData เปลี่ยน
+  useEffect(() => {
+    setFormData({
+      id: defaultData.id || "",
+      qa_confirm_by: defaultData.qa_confirm_by || "",
+      qa_8d_report_att: defaultData.qa_8d_report_att || "",
+      qa_confirm_remark: defaultData.qa_confirm_remark || "",
+    });
+  }, [defaultData]);
 
   const handleChange =
     (field: keyof QAConfirmData) =>

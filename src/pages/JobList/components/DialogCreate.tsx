@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -63,6 +63,30 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
     sort_mark: defaultData.sort_mark ?? "",
     qa_issue_by: defaultData.qa_issue_by ?? "",
   });
+
+  useEffect(() => {
+    if (open) {
+      setFormData({
+        fac_site: defaultData.fac_site ?? "",
+        product_type: defaultData.product_type ?? "",
+        car_no: defaultData.car_no ?? "",
+        product_name: defaultData.product_name ?? "",
+        apn_no: defaultData.apn_no ?? "",
+        inv_lot_claim: defaultData.inv_lot_claim ?? "",
+        defect_item: defaultData.defect_item ?? "",
+        area: defaultData.area ?? "",
+        claim_failure: defaultData.claim_failure ?? "",
+        claim_date: defaultData.claim_date ?? "",
+        rtv_date: defaultData.rtv_date ?? "",
+        pln_finish_date: defaultData.pln_finish_date ?? "",
+        customer: defaultData.customer ?? "",
+        photo_att: defaultData.photo_att ?? "",
+        sort_yn: defaultData.sort_yn ?? "",
+        sort_mark: defaultData.sort_mark ?? "",
+        qa_issue_by: defaultData.qa_issue_by ?? "",
+      });
+    }
+  }, [open, defaultData]);
 
   const handleChange =
     (field: keyof QAUpdateData) => (e: React.ChangeEvent<HTMLInputElement>) =>

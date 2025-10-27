@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react"; // 👈 เพิ่ม useEffect
 import {
   Dialog,
   DialogTitle,
@@ -37,6 +37,16 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
     hca_require: defaultData.hca_require || "",
     qa_apprv_remark: defaultData.qa_apprv_remark || "",
   });
+
+  // 🧠 useEffect: อัปเดต formData ทุกครั้งที่ defaultData เปลี่ยน
+  useEffect(() => {
+    setFormData({
+      id: defaultData.id || "",
+      qa_apprv_by: defaultData.qa_apprv_by || "",
+      hca_require: defaultData.hca_require || "",
+      qa_apprv_remark: defaultData.qa_apprv_remark || "",
+    });
+  }, [defaultData]);
 
   const handleChange =
     (field: keyof QAApprovalData) =>

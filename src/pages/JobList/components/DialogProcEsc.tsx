@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -50,11 +50,22 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
     proc_esc_act_apprv: defaultData.proc_esc_act_apprv || "",
   });
 
-  // const handleChange =
-  //   (field: keyof QAProcEscData) =>
-  //   (event: React.ChangeEvent<HTMLInputElement>) => {
-  //     setFormData({ ...formData, [field]: event.target.value });
-  //   };
+  // 🧠 useEffect เพื่ออัปเดต formData ทุกครั้งที่ defaultData เปลี่ยน
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      id: defaultData.id || "",
+      product_name: defaultData.product_name || "",
+      defect_item: defaultData.defect_item || "",
+      area: defaultData.area || "",
+      proc_esc: defaultData.proc_esc || "",
+      proc_esc_desc: defaultData.proc_esc_desc || "",
+      proc_esc_act_ca: defaultData.proc_esc_act_ca || "",
+      proc_esc_act_pa: defaultData.proc_esc_act_pa || "",
+      proc_esc_act_by: defaultData.proc_esc_act_by || "",
+      proc_esc_act_apprv: defaultData.proc_esc_act_apprv || "",
+    }));
+  }, [defaultData]); // 👈 trigger ทุกครั้งที่ defaultData เปลี่ยน
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -76,8 +87,9 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
           pb: 2,
           fontWeight: 600,
           fontSize: "1.25rem",
-          color: "primary.main", // ใช้สี primary.main
+          color: "primary.main",
           position: "relative",
+
           animation: "fadeIn 0.5s ease-in-out",
           "@keyframes fadeIn": {
             from: { opacity: 0, transform: "translateY(-5px)" },
@@ -97,26 +109,19 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
       >
         Job ID : A1_QA_Claim_{formData.id || "-"}
       </DialogTitle>
+
       <DialogContent dividers>
         {/* Claim Info Section */}
         <Box sx={{ mb: 3 }}>
           <Typography
             variant="subtitle1"
-            sx={{
-              fontWeight: 600,
-              mb: 1.5,
-              color: "primary.main",
-            }}
+            sx={{ fontWeight: 600, mb: 1.5, color: "primary.main" }}
           >
             Claim Information
           </Typography>
           <Paper
             variant="outlined"
-            sx={{
-              p: 2,
-              backgroundColor: "grey.50",
-              borderRadius: 2,
-            }}
+            sx={{ p: 2, backgroundColor: "grey.50", borderRadius: 2 }}
           >
             <Box
               sx={{
@@ -169,11 +174,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
         <Box sx={{ mb: 3 }}>
           <Typography
             variant="subtitle1"
-            sx={{
-              fontWeight: 600,
-              mb: 1.5,
-              color: "primary.main",
-            }}
+            sx={{ fontWeight: 600, mb: 1.5, color: "primary.main" }}
           >
             Occurrence
           </Typography>
@@ -207,11 +208,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
         <Box sx={{ mb: 3 }}>
           <Typography
             variant="subtitle1"
-            sx={{
-              fontWeight: 600,
-              mb: 1.5,
-              color: "primary.main",
-            }}
+            sx={{ fontWeight: 600, mb: 1.5, color: "primary.main" }}
           >
             Action
           </Typography>
@@ -239,11 +236,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
         <Box>
           <Typography
             variant="subtitle1"
-            sx={{
-              fontWeight: 600,
-              mb: 1.5,
-              color: "primary.main",
-            }}
+            sx={{ fontWeight: 600, mb: 1.5, color: "primary.main" }}
           >
             Sign Off
           </Typography>
@@ -273,6 +266,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
           </Box>
         </Box>
       </DialogContent>
+
       <DialogActions>
         <Button onClick={onClose} color="inherit">
           Cancel

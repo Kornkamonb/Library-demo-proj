@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -34,10 +34,19 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
     verify_remark: defaultData.verify_remark || "",
   });
 
+  // ✅ อัปเดตค่า formData ทุกครั้งที่ defaultData เปลี่ยน
+  useEffect(() => {
+    setFormData({
+      id: defaultData.id || "",
+      verify_ref_doc: defaultData.verify_ref_doc || "",
+      verify_remark: defaultData.verify_remark || "",
+    });
+  }, [defaultData]);
+
   const handleChange =
     (field: keyof QAVerifyData) =>
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      setFormData({ ...formData, [field]: event.target.value });
+      setFormData((prev) => ({ ...prev, [field]: event.target.value }));
     };
 
   const handleSubmit = () => {
@@ -52,7 +61,7 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
           pb: 2,
           fontWeight: 600,
           fontSize: "1.25rem",
-          color: "primary.main", // ใช้สี primary.main
+          color: "primary.main",
           position: "relative",
           animation: "fadeIn 0.5s ease-in-out",
           "@keyframes fadeIn": {
@@ -66,7 +75,7 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
             bottom: 0,
             width: "100%",
             height: "3px",
-            backgroundColor: "primary.main", // underline ใช้สี primary.main
+            backgroundColor: "primary.main",
             borderRadius: "3px",
           },
         }}
