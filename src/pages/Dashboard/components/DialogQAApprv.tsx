@@ -128,7 +128,7 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
           </div>
           <div className="flex items-center justify-center mt-10">
             <button
-              onClick={() => handleOpenDialog(row)}
+              // onClick={() => handleOpenDialog(row)}
               disabled={
                 formData.hca_require === "N" || formData.hca_require === ""
               }

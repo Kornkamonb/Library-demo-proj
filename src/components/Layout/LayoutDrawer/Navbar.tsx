@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { PanelLeftClose, PanelLeftOpen, Bell, LogOut } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, LogOut } from "lucide-react";
 import { routes } from "@/routes/config";
 import Buttonmode from "../../ThemeSwitcher";
 

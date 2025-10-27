@@ -9,7 +9,7 @@ import {
   Button,
   MenuItem,
 } from "@mui/material";
-import HandleUpload from "../funcs/HandleUpload";
+// import HandleUpload from "../funcs/HandleUpload";
 
 interface QAUpdateData {
   fac_site: string;

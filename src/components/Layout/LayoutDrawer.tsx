@@ -34,7 +34,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import Navbar from "./LayoutDrawer/Navbar";
 import Sidebar from "./LayoutDrawer/Sidebar";
 import { useLocalStorage } from "./LayoutDrawer/useLocalStorage";
-import Buttonmode from "../ThemeSwitcher";
+// import Buttonmode from "../ThemeSwitcher";
 
 const STORAGE_KEY = "drawerCollapsed";
 const railPxCollapsed = 72;

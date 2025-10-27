@@ -9,7 +9,7 @@ const Swal_Process_loading = (options?: {
   const {
     title = "กำลังดำเนินการ",
     message = "กรุณารอสักครู่ ระบบกำลังประมวลผลข้อมูลของคุณ",
-    showProgress = true,
+    // showProgress = true,
     icon = "⚡",
   } = options || {};
 

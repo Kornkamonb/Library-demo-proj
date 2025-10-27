@@ -39,7 +39,7 @@ const Sidebar = ({ collapsed, onLogout }: Props) => {
               <SidebarItem
                 key={r.path}
                 to={r.path}
-                label={r.label}
+                label={r.label || ""}
                 collapsed={collapsed}
               />
             ))}
