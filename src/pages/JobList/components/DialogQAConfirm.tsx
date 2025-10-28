@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react"; // 👈 เพิ่ม useEffect ตรงนี้
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -7,6 +7,9 @@ import {
   TextField,
   Typography,
   Button,
+  Box,
+  Paper,
+  Chip,
 } from "@mui/material";
 
 interface QAConfirmData {
@@ -59,103 +62,256 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
   const maxSize = "10MB";
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="md"
+      fullWidth
+      PaperProps={{
+        sx: {
+          borderRadius: 3,
+          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+        },
+      }}
+    >
       <DialogTitle
         sx={{
-          pb: 2,
-          fontWeight: 600,
+          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          color: "white",
+          py: 2.5,
           fontSize: "1.25rem",
-          color: "primary.main", // ใช้สี primary.main
-          position: "relative",
-          animation: "fadeIn 0.5s ease-in-out",
-          "@keyframes fadeIn": {
-            from: { opacity: 0, transform: "translateY(-5px)" },
-            to: { opacity: 1, transform: "translateY(0)" },
-          },
-          "&::after": {
-            content: '""',
-            position: "absolute",
-            left: 0,
-            bottom: 0,
-            width: "100%",
-            height: "3px",
-            backgroundColor: "primary.main", // underline ใช้สี primary.main
-            borderRadius: "3px",
-          },
+          fontWeight: 600,
+          letterSpacing: "0.5px",
+          display: "flex",
+          alignItems: "center",
+          gap: 1.5,
         }}
       >
+        <Box
+          component="span"
+          sx={{
+            backgroundColor: "rgba(255, 255, 255, 0.2)",
+            px: 1.5,
+            py: 0.5,
+            borderRadius: 1.5,
+            fontSize: "0.9rem",
+            fontWeight: 700,
+          }}
+        >
+          ✅
+        </Box>
         Job ID : A1_QA_Claim_{formData.id || "-"}
       </DialogTitle>
-      <DialogContent dividers>
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontWeight: 600,
-                mb: 0,
-                color: "primary.main",
-              }}
-            >
-              Confirm By :
-            </Typography>
-            <TextField
-              fullWidth
-              margin="normal"
-              label="QA Confirm By"
-              value={formData.qa_confirm_by}
-              onChange={handleChange("qa_confirm_by")}
-            />
+
+      <DialogContent
+        dividers
+        sx={{
+          px: 3,
+          py: 3,
+          backgroundColor: "#f8f9fa",
+        }}
+      >
+        <Box
+          component={Paper}
+          elevation={0}
+          sx={{
+            p: 3,
+            borderRadius: 2,
+            border: "1px solid #e0e7ff",
+            backgroundColor: "white",
+          }}
+        >
+          <div className="grid grid-cols-2 gap-4">
+            {/* Confirm By */}
+            <div>
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 700,
+                  mb: 1,
+                  color: "#667eea",
+                  fontSize: "0.95rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                }}
+              >
+                👤 Confirm By :
+              </Typography>
+              <TextField
+                fullWidth
+                margin="normal"
+                label="QA Confirm By"
+                value={formData.qa_confirm_by}
+                onChange={handleChange("qa_confirm_by")}
+                sx={{
+                  mt: 0,
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+            </div>
+
+            <div></div>
+
+            {/* 8D Report Attach */}
+            <div>
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 700,
+                  mb: 1,
+                  color: "#667eea",
+                  fontSize: "0.95rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                  flexWrap: "wrap",
+                }}
+              >
+                📎 8D report attach
+                <Chip
+                  label={`size < ${maxSize}`}
+                  size="small"
+                  sx={{
+                    backgroundColor: "#fef3c7",
+                    color: "#92400e",
+                    fontWeight: 600,
+                    fontSize: "0.7rem",
+                    height: "20px",
+                  }}
+                />
+              </Typography>
+              <TextField
+                fullWidth
+                margin="normal"
+                label="8D Report Attach"
+                value={formData.qa_8d_report_att}
+                onChange={handleChange("qa_8d_report_att")}
+                sx={{
+                  mt: 0,
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+            </div>
+
+            <div></div>
+
+            {/* Remark */}
+            <div className="col-span-2">
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 700,
+                  mb: 1,
+                  color: "#667eea",
+                  fontSize: "0.95rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                }}
+              >
+                💬 Remark :
+              </Typography>
+              <TextField
+                fullWidth
+                margin="normal"
+                multiline
+                minRows={3}
+                label="QA Confirm Remark"
+                value={formData.qa_confirm_remark}
+                onChange={handleChange("qa_confirm_remark")}
+                sx={{
+                  mt: 0,
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+            </div>
           </div>
-          <div></div>
-          <div>
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontWeight: 600,
-                mb: 0,
-                color: "primary.main",
-              }}
-            >
-              8D report attach (size &lt; {maxSize}) :
-            </Typography>
-            <TextField
-              fullWidth
-              margin="normal"
-              label="8D Report Attach"
-              value={formData.qa_8d_report_att}
-              onChange={handleChange("qa_8d_report_att")}
-            />
-          </div>
-          <div></div>
-          <div className="col-span-2">
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontWeight: 600,
-                mb: 0,
-                color: "primary.main",
-              }}
-            >
-              Remark :
-            </Typography>
-            <TextField
-              fullWidth
-              margin="normal"
-              multiline
-              minRows={2}
-              label="QA Confirm Remark"
-              value={formData.qa_confirm_remark}
-              onChange={handleChange("qa_confirm_remark")}
-            />
-          </div>
-        </div>
+        </Box>
       </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose} color="inherit">
+
+      <DialogActions
+        sx={{
+          px: 3,
+          py: 2,
+          backgroundColor: "white",
+          gap: 1.5,
+        }}
+      >
+        <Button
+          onClick={onClose}
+          sx={{
+            color: "#6b7280",
+            textTransform: "none",
+            fontSize: "1rem",
+            fontWeight: 500,
+            px: 3,
+            py: 1,
+            borderRadius: 2,
+            "&:hover": {
+              backgroundColor: "#f3f4f6",
+            },
+          }}
+        >
           Cancel
         </Button>
-        <Button onClick={handleSubmit} variant="contained" color="primary">
+        <Button
+          onClick={handleSubmit}
+          variant="contained"
+          sx={{
+            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            textTransform: "none",
+            fontSize: "1rem",
+            fontWeight: 600,
+            px: 3,
+            py: 1,
+            borderRadius: 2,
+            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
+            "&:hover": {
+              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
+              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+            },
+          }}
+        >
           Save
         </Button>
       </DialogActions>

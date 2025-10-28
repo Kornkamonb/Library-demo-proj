@@ -18,6 +18,7 @@ import DialogQAConfirm from "../components/DialogQAConfirm.tsx";
 import DialogQAApproval from "../components/DialogQAApprv.tsx";
 import DialogQAVerify from "../components/DialogVerify.tsx";
 import DialogCreate from "../components/DialogCreate.tsx";
+import DialogHCAReport from "../components/DialogHCA.tsx";
 
 const JobList = () => {
   const {
@@ -55,6 +56,9 @@ const JobList = () => {
     handleCloseDialogCreate,
     handleSubmitDialogCreate,
     formData,
+    openDialogHRC,
+    handleOpenDialogHRC,
+    handleCloseDialogHRC,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -441,6 +445,8 @@ const JobList = () => {
             onClose={handleCloseApprovalDialog}
             onSubmit={handleSubmitQAApprv}
             defaultData={selectedRow}
+            row={selectedRow}
+            handleOpenDialogHRC={handleOpenDialogHRC}
           />
         )}
         {selectedRow && (
@@ -459,6 +465,13 @@ const JobList = () => {
             defaultData={selectedRow}
           />
         )}
+
+        <DialogHCAReport
+          open={openDialogHRC}
+          onClose={handleCloseDialogHRC}
+          formData={formData} // ส่งข้อมูล QA เป็นฐานของ HCA
+          selectedRow={selectedRow} // row ที่เลือก (ใช้ใน hook handleUpdateHRC)
+        />
       </div>
     </>
   );

@@ -9,6 +9,7 @@ import {
   Typography,
   Box,
   Paper,
+  Divider,
 } from "@mui/material";
 
 interface QAProcEscData {
@@ -65,7 +66,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
       proc_esc_act_by: defaultData.proc_esc_act_by || "",
       proc_esc_act_apprv: defaultData.proc_esc_act_apprv || "",
     }));
-  }, [defaultData]); // 👈 trigger ทุกครั้งที่ defaultData เปลี่ยน
+  }, [defaultData]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -81,88 +82,160 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="md"
+      fullWidth
+      PaperProps={{
+        sx: {
+          borderRadius: 3,
+          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+        },
+      }}
+    >
       <DialogTitle
         sx={{
-          pb: 2,
-          fontWeight: 600,
+          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          color: "white",
+          py: 2.5,
           fontSize: "1.25rem",
-          color: "primary.main",
-          position: "relative",
-
-          animation: "fadeIn 0.5s ease-in-out",
-          "@keyframes fadeIn": {
-            from: { opacity: 0, transform: "translateY(-5px)" },
-            to: { opacity: 1, transform: "translateY(0)" },
-          },
-          "&::after": {
-            content: '""',
-            position: "absolute",
-            left: 0,
-            bottom: 0,
-            width: "100%",
-            height: "3px",
-            backgroundColor: "primary.main", // underline ใช้สี primary.main
-            borderRadius: "3px",
-          },
+          fontWeight: 600,
+          letterSpacing: "0.5px",
+          display: "flex",
+          alignItems: "center",
+          gap: 1.5,
         }}
       >
+        <Box
+          component="span"
+          sx={{
+            backgroundColor: "rgba(255, 255, 255, 0.2)",
+            px: 1.5,
+            py: 0.5,
+            borderRadius: 1.5,
+            fontSize: "0.9rem",
+            fontWeight: 700,
+          }}
+        >
+          🔧
+        </Box>
         Job ID : A1_QA_Claim_{formData.id || "-"}
       </DialogTitle>
 
-      <DialogContent dividers>
+      <DialogContent
+        dividers
+        sx={{
+          px: 3,
+          py: 3,
+          backgroundColor: "#f8f9fa",
+        }}
+      >
         {/* Claim Info Section */}
         <Box sx={{ mb: 3 }}>
           <Typography
             variant="subtitle1"
-            sx={{ fontWeight: 600, mb: 1.5, color: "primary.main" }}
+            sx={{
+              mb: 1.5,
+              fontWeight: 700,
+              color: "#667eea",
+              fontSize: "1.1rem",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+            }}
           >
-            Claim Information
+            📊 Claim Information
           </Typography>
+          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
           <Paper
-            variant="outlined"
-            sx={{ p: 2, backgroundColor: "grey.50", borderRadius: 2 }}
+            elevation={0}
+            sx={{
+              p: 3,
+              backgroundColor: "white",
+              borderRadius: 2,
+              border: "1px solid #e0e7ff",
+            }}
           >
             <Box
               sx={{
                 display: "grid",
                 gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 2,
+                gap: 3,
               }}
             >
               <Box>
                 <Typography
                   variant="caption"
-                  color="text.secondary"
-                  sx={{ fontWeight: 500 }}
+                  sx={{
+                    fontWeight: 600,
+                    color: "#667eea",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.5px",
+                    fontSize: "0.7rem",
+                  }}
                 >
                   Product Name
                 </Typography>
-                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    mt: 0.5,
+                    fontWeight: 600,
+                    color: "#1f2937",
+                    fontSize: "0.95rem",
+                  }}
+                >
                   {formData.product_name || "-"}
                 </Typography>
               </Box>
               <Box>
                 <Typography
                   variant="caption"
-                  color="text.secondary"
-                  sx={{ fontWeight: 500 }}
+                  sx={{
+                    fontWeight: 600,
+                    color: "#667eea",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.5px",
+                    fontSize: "0.7rem",
+                  }}
                 >
                   Defect Item
                 </Typography>
-                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    mt: 0.5,
+                    fontWeight: 600,
+                    color: "#1f2937",
+                    fontSize: "0.95rem",
+                  }}
+                >
                   {formData.defect_item || "-"}
                 </Typography>
               </Box>
               <Box>
                 <Typography
                   variant="caption"
-                  color="text.secondary"
-                  sx={{ fontWeight: 500 }}
+                  sx={{
+                    fontWeight: 600,
+                    color: "#667eea",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.5px",
+                    fontSize: "0.7rem",
+                  }}
                 >
                   Area
                 </Typography>
-                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 500 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    mt: 0.5,
+                    fontWeight: 600,
+                    color: "#1f2937",
+                    fontSize: "0.95rem",
+                  }}
+                >
                   {formData.area || "-"}
                 </Typography>
               </Box>
@@ -174,33 +247,89 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
         <Box sx={{ mb: 3 }}>
           <Typography
             variant="subtitle1"
-            sx={{ fontWeight: 600, mb: 1.5, color: "primary.main" }}
-          >
-            Occurrence
-          </Typography>
-          <Box
             sx={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, 1fr)",
-              gap: 2,
+              mb: 1.5,
+              fontWeight: 700,
+              color: "#667eea",
+              fontSize: "1.1rem",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
             }}
           >
-            <TextField
-              fullWidth
-              label="Proc ESC"
-              name="proc_esc"
-              value={formData.proc_esc}
-              onChange={handleChange}
-              size="small"
-            />
-            <TextField
-              fullWidth
-              label="Proc ESC Description"
-              name="proc_esc_desc"
-              value={formData.proc_esc_desc}
-              onChange={handleChange}
-              size="small"
-            />
+            🔍 Occurrence
+          </Typography>
+          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Box
+            component={Paper}
+            elevation={0}
+            sx={{
+              p: 3,
+              borderRadius: 2,
+              border: "1px solid #e0e7ff",
+              backgroundColor: "white",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+              },
+            }}
+          >
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: "repeat(2, 1fr)",
+                gap: 2.5,
+              }}
+            >
+              <TextField
+                fullWidth
+                label="Proc ESC"
+                name="proc_esc"
+                value={formData.proc_esc}
+                onChange={handleChange}
+                size="small"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+              <TextField
+                fullWidth
+                label="Proc ESC Description"
+                name="proc_esc_desc"
+                value={formData.proc_esc_desc}
+                onChange={handleChange}
+                size="small"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+            </Box>
           </Box>
         </Box>
 
@@ -208,27 +337,83 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
         <Box sx={{ mb: 3 }}>
           <Typography
             variant="subtitle1"
-            sx={{ fontWeight: 600, mb: 1.5, color: "primary.main" }}
+            sx={{
+              mb: 1.5,
+              fontWeight: 700,
+              color: "#667eea",
+              fontSize: "1.1rem",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+            }}
           >
-            Action
+            ⚡ Action
           </Typography>
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <TextField
-              fullWidth
-              label="CA Action"
-              name="proc_esc_act_ca"
-              value={formData.proc_esc_act_ca}
-              onChange={handleChange}
-              size="small"
-            />
-            <TextField
-              fullWidth
-              label="PA Action"
-              name="proc_esc_act_pa"
-              value={formData.proc_esc_act_pa}
-              onChange={handleChange}
-              size="small"
-            />
+          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Box
+            component={Paper}
+            elevation={0}
+            sx={{
+              p: 3,
+              borderRadius: 2,
+              border: "1px solid #e0e7ff",
+              backgroundColor: "white",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+              },
+            }}
+          >
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+              <TextField
+                fullWidth
+                label="CA Action"
+                name="proc_esc_act_ca"
+                value={formData.proc_esc_act_ca}
+                onChange={handleChange}
+                size="small"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+              <TextField
+                fullWidth
+                label="PA Action"
+                name="proc_esc_act_pa"
+                value={formData.proc_esc_act_pa}
+                onChange={handleChange}
+                size="small"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+            </Box>
           </Box>
         </Box>
 
@@ -236,42 +421,136 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
         <Box>
           <Typography
             variant="subtitle1"
-            sx={{ fontWeight: 600, mb: 1.5, color: "primary.main" }}
-          >
-            Sign Off
-          </Typography>
-          <Box
             sx={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, 1fr)",
-              gap: 2,
+              mb: 1.5,
+              fontWeight: 700,
+              color: "#667eea",
+              fontSize: "1.1rem",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
             }}
           >
-            <TextField
-              fullWidth
-              label="Action By"
-              name="proc_esc_act_by"
-              value={formData.proc_esc_act_by}
-              onChange={handleChange}
-              size="small"
-            />
-            <TextField
-              fullWidth
-              label="Approved By"
-              name="proc_esc_act_apprv"
-              value={formData.proc_esc_act_apprv}
-              onChange={handleChange}
-              size="small"
-            />
+            ✍️ Sign Off
+          </Typography>
+          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Box
+            component={Paper}
+            elevation={0}
+            sx={{
+              p: 3,
+              borderRadius: 2,
+              border: "1px solid #e0e7ff",
+              backgroundColor: "white",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+              },
+            }}
+          >
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: "repeat(2, 1fr)",
+                gap: 2.5,
+              }}
+            >
+              <TextField
+                fullWidth
+                label="Action By"
+                name="proc_esc_act_by"
+                value={formData.proc_esc_act_by}
+                onChange={handleChange}
+                size="small"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+              <TextField
+                fullWidth
+                label="Approved By"
+                name="proc_esc_act_apprv"
+                value={formData.proc_esc_act_apprv}
+                onChange={handleChange}
+                size="small"
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+            </Box>
           </Box>
         </Box>
       </DialogContent>
 
-      <DialogActions>
-        <Button onClick={onClose} color="inherit">
+      <DialogActions
+        sx={{
+          px: 3,
+          py: 2,
+          backgroundColor: "white",
+          gap: 1.5,
+        }}
+      >
+        <Button
+          onClick={onClose}
+          sx={{
+            color: "#6b7280",
+            textTransform: "none",
+            fontSize: "1rem",
+            fontWeight: 500,
+            px: 3,
+            py: 1,
+            borderRadius: 2,
+            "&:hover": {
+              backgroundColor: "#f3f4f6",
+            },
+          }}
+        >
           Cancel
         </Button>
-        <Button onClick={handleSubmit} variant="contained" color="primary">
+        <Button
+          onClick={handleSubmit}
+          variant="contained"
+          sx={{
+            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            textTransform: "none",
+            fontSize: "1rem",
+            fontWeight: 600,
+            px: 3,
+            py: 1,
+            borderRadius: 2,
+            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
+            "&:hover": {
+              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
+              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+            },
+          }}
+        >
           Save
         </Button>
       </DialogActions>

@@ -6,6 +6,8 @@ import { handleUpdateQAConfirm } from "../funcs/HandleUpdateQAConfirm";
 import { handleUpdateRc } from "../funcs/HandleUpdateRc";
 import { handleUpdateVerify } from "../funcs/HandleUpdateVerify";
 import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv";
+import { handleUpdateHRC } from "../funcs/HandleUpdateHRC";
+import { useHRC } from "../hooks/UseHRC";
 
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
@@ -17,6 +19,7 @@ export const UseFeature = () => {
   const [openDialogConfirm, setOpenDialogConfirm] = useState(false);
   const [openDialogApproval, setOpenDialogApproval] = useState(false);
   const [openDialogVerify, setOpenDialogVerify] = useState(false);
+  const [openDialogHRC, setOpenDialogHRC] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
 
   const initialFormState = {
@@ -38,8 +41,23 @@ export const UseFeature = () => {
     sort_mark: "",
     qa_issue_by: "",
   };
-
   const [formData, setFormData] = useState(initialFormState);
+  const initialFormHRC = {
+    car_no: "",
+    action_distribution: "",
+    hca_no: "",
+    distri_to: "",
+    doc_issue_date: "",
+    plan_date: "",
+    resp_dri: "",
+    finish_date: "",
+    note_result: "",
+    approve_by: "",
+    approve_date: "",
+    id: selectedRow?.id || "",
+  };
+  // const { form, setForm, PostDataHRC } = handleUpdateHRC(formData, selectedRow);
+  const { form, setForm, PostDataHRC } = useHRC(initialFormHRC);
 
   const fetchTableData = async () => {
     try {
@@ -76,6 +94,31 @@ export const UseFeature = () => {
       await fetchTableData();
       handleCloseDialogCreate();
       setFormData(initialFormState);
+    }
+  };
+
+  const handleOpenDialogHRC = (row: any) => {
+    setSelectedRow(row);
+    setForm({ ...initialFormHRC, id: row.id }); // ✅ เซ็ตค่า form ก่อนเปิด
+    setOpenDialogHRC(true);
+  };
+
+  const handleCloseDialogHRC = () => {
+    setOpenDialogHRC(false);
+  };
+
+  const handleSubmitDialogHRC = async (formData: any) => {
+    if (!selectedRow) {
+      console.error("No selected row");
+      return;
+    }
+
+    const result = await PostDataHRC();
+    if (result.success) {
+      setOpenDialogHRC(false);
+      setSelectedRow(null);
+      await fetchTableData();
+      // setFormData(initialFormState);
     }
   };
 
@@ -214,5 +257,12 @@ export const UseFeature = () => {
     handleCloseDialogCreate,
     handleSubmitDialogCreate,
     formData,
+    openDialogHRC,
+    setOpenDialogHRC,
+    handleOpenDialogHRC,
+    handleSubmitDialogHRC,
+    handleCloseDialogHRC,
+    form,
+    setForm,
   };
 };

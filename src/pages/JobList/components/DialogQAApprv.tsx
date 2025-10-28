@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react"; // 👈 เพิ่ม useEffect
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -8,8 +8,12 @@ import {
   Typography,
   Button,
   MenuItem,
+  Box,
+  Paper,
+  Chip,
 } from "@mui/material";
 import dayjs from "dayjs";
+import { UseFeature } from "../hooks/UseFeature";
 
 interface QAApprovalData {
   id: string;
@@ -23,6 +27,8 @@ interface QAApprovalDialogProps {
   onClose: () => void;
   onSubmit: (data: QAApprovalData & { update_date: string }) => void;
   defaultData?: Partial<QAApprovalData>;
+  row?: any;
+  handleOpenDialogHRC?: (row: any) => void;
 }
 
 const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
@@ -30,6 +36,8 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
   onClose,
   onSubmit,
   defaultData = {},
+  row,
+  handleOpenDialogHRC,
 }) => {
   const [formData, setFormData] = useState<QAApprovalData>({
     id: defaultData.id || "",
@@ -64,127 +72,337 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="md"
+      fullWidth
+      PaperProps={{
+        sx: {
+          borderRadius: 3,
+          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+        },
+      }}
+    >
       <DialogTitle
         sx={{
-          pb: 2,
-          fontWeight: 600,
+          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          color: "white",
+          py: 2.5,
           fontSize: "1.25rem",
-          color: "primary.main", // ใช้สี primary.main
-          position: "relative",
-          animation: "fadeIn 0.5s ease-in-out",
-          "@keyframes fadeIn": {
-            from: { opacity: 0, transform: "translateY(-5px)" },
-            to: { opacity: 1, transform: "translateY(0)" },
-          },
-          "&::after": {
-            content: '""',
-            position: "absolute",
-            left: 0,
-            bottom: 0,
-            width: "100%",
-            height: "3px",
-            backgroundColor: "primary.main", // underline ใช้สี primary.main
-            borderRadius: "3px",
-          },
+          fontWeight: 600,
+          letterSpacing: "0.5px",
+          display: "flex",
+          alignItems: "center",
+          gap: 1.5,
         }}
       >
+        <Box
+          component="span"
+          sx={{
+            backgroundColor: "rgba(255, 255, 255, 0.2)",
+            px: 1.5,
+            py: 0.5,
+            borderRadius: 1.5,
+            fontSize: "0.9rem",
+            fontWeight: 700,
+          }}
+        >
+          🔍
+        </Box>
         Job ID : A1_QA_Claim_{formData.id || "-"}
       </DialogTitle>
-      <DialogContent dividers>
-        <div className="grid grid-cols-2 gap-2">
-          <div>
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontWeight: 600,
-                mb: 0,
-                color: "primary.main",
-              }}
-            >
-              QA Approve By :
-            </Typography>
-            <TextField
-              fullWidth
-              margin="normal"
-              label="QA Approve By"
-              value={formData.qa_apprv_by}
-              onChange={handleChange("qa_apprv_by")}
-            />
-          </div>
-          <div></div>
-          <div>
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontWeight: 600,
-                mb: 0,
-                color: "primary.main",
-              }}
-            >
-              HCA Require :
-            </Typography>
-            <TextField
-              select
-              fullWidth
-              margin="normal"
-              label="HCA Require"
-              value={formData.hca_require}
-              onChange={handleChange("hca_require")}
-            >
-              <MenuItem value="Y">Y</MenuItem>
-              <MenuItem value="N">N</MenuItem>
-            </TextField>
-          </div>
-          <div className="flex items-center justify-center mt-10">
-            <button
-              // onClick={() => handleOpenDialog(row)}
-              disabled={
-                formData.hca_require === "N" || formData.hca_require === ""
-              }
-              // 👈 เพิ่มเงื่อนไขนี้
-              className={`
-      flex items-center justify-center gap-2
-    w-28 h-10 text-sm font-semibold rounded-full shadow-md transition-all duration-300
-    ${
-      formData.hca_require === "N" || formData.hca_require === ""
-        ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-        : "bg-blue-200 hover:bg-blue-600 text-black hover:text-white hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
-    }
-  `}
-            >
-              HCA
-            </button>
-          </div>
 
-          <div className="col-span-2">
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontWeight: 600,
-                mb: 0,
-                color: "primary.main",
-              }}
-            >
-              Remark :
-            </Typography>
-            <TextField
-              fullWidth
-              margin="normal"
-              multiline
-              minRows={2}
-              label="QA Approve Remark"
-              value={formData.qa_apprv_remark}
-              onChange={handleChange("qa_apprv_remark")}
-            />
+      <DialogContent
+        dividers
+        sx={{
+          px: 3,
+          py: 3,
+          backgroundColor: "#f8f9fa",
+        }}
+      >
+        <Box
+          component={Paper}
+          elevation={0}
+          sx={{
+            p: 3,
+            borderRadius: 2,
+            border: "1px solid #e0e7ff",
+            backgroundColor: "white",
+          }}
+        >
+          <div className="grid grid-cols-2 gap-4">
+            {/* QA Approve By */}
+            <div>
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 700,
+                  mb: 1,
+                  color: "#667eea",
+                  fontSize: "0.95rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                }}
+              >
+                👤 QA Approve By :
+              </Typography>
+              <TextField
+                fullWidth
+                margin="normal"
+                label="QA Approve By"
+                value={formData.qa_apprv_by}
+                onChange={handleChange("qa_apprv_by")}
+                sx={{
+                  mt: 0,
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+            </div>
+
+            <div></div>
+
+            {/* HCA Require */}
+            <div>
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 700,
+                  mb: 1,
+                  color: "#667eea",
+                  fontSize: "0.95rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                }}
+              >
+                📋 HCA Require :
+              </Typography>
+              <TextField
+                select
+                fullWidth
+                margin="normal"
+                label="HCA Require"
+                value={formData.hca_require}
+                onChange={handleChange("hca_require")}
+                sx={{
+                  mt: 0,
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              >
+                <MenuItem value="Y">
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                    <Chip
+                      label="Yes"
+                      size="small"
+                      sx={{
+                        backgroundColor: "#dcfce7",
+                        color: "#15803d",
+                        fontWeight: 600,
+                      }}
+                    />
+                  </Box>
+                </MenuItem>
+                <MenuItem value="N">
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                    <Chip
+                      label="No"
+                      size="small"
+                      sx={{
+                        backgroundColor: "#fee2e2",
+                        color: "#b91c1c",
+                        fontWeight: 600,
+                      }}
+                    />
+                  </Box>
+                </MenuItem>
+              </TextField>
+            </div>
+
+            {/* HCA Button */}
+            <div className="flex items-center justify-center mt-8">
+              <button
+                onClick={() => {
+                  if (handleOpenDialogHRC && row) {
+                    handleOpenDialogHRC(row);
+                  }
+                }}
+                disabled={
+                  formData.hca_require === "N" || formData.hca_require === ""
+                }
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "8px",
+                  width: "140px",
+                  height: "44px",
+                  fontSize: "0.95rem",
+                  fontWeight: 600,
+                  borderRadius: "12px",
+                  border: "none",
+                  cursor:
+                    formData.hca_require === "N" || formData.hca_require === ""
+                      ? "not-allowed"
+                      : "pointer",
+                  transition: "all 0.3s ease",
+                  background:
+                    formData.hca_require === "N" || formData.hca_require === ""
+                      ? "#e5e7eb"
+                      : "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                  color:
+                    formData.hca_require === "N" || formData.hca_require === ""
+                      ? "#9ca3af"
+                      : "white",
+                  boxShadow:
+                    formData.hca_require === "N" || formData.hca_require === ""
+                      ? "none"
+                      : "0 4px 12px rgba(102, 126, 234, 0.3)",
+                  transform: "scale(1)",
+                }}
+                onMouseEnter={(e) => {
+                  if (
+                    formData.hca_require !== "N" &&
+                    formData.hca_require !== ""
+                  ) {
+                    e.currentTarget.style.transform = "scale(1.05)";
+                    e.currentTarget.style.boxShadow =
+                      "0 6px 16px rgba(102, 126, 234, 0.4)";
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (
+                    formData.hca_require !== "N" &&
+                    formData.hca_require !== ""
+                  ) {
+                    e.currentTarget.style.transform = "scale(1)";
+                    e.currentTarget.style.boxShadow =
+                      "0 4px 12px rgba(102, 126, 234, 0.3)";
+                  }
+                }}
+              >
+                <span style={{ fontSize: "1.1rem" }}>📄</span>
+                Open HCA
+              </button>
+            </div>
+
+            {/* Remark */}
+            <div className="col-span-2">
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 700,
+                  mb: 1,
+                  color: "#667eea",
+                  fontSize: "0.95rem",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 0.5,
+                }}
+              >
+                💬 Remark :
+              </Typography>
+              <TextField
+                fullWidth
+                margin="normal"
+                multiline
+                minRows={3}
+                label="QA Approve Remark"
+                value={formData.qa_apprv_remark}
+                onChange={handleChange("qa_apprv_remark")}
+                sx={{
+                  mt: 0,
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: 1.5,
+                    backgroundColor: "#fafbff",
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: 2,
+                    },
+                  },
+                  "& .MuiInputLabel-root.Mui-focused": {
+                    color: "#667eea",
+                  },
+                }}
+              />
+            </div>
           </div>
-        </div>
+        </Box>
       </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose} color="inherit">
+
+      <DialogActions
+        sx={{
+          px: 3,
+          py: 2,
+          backgroundColor: "white",
+          gap: 1.5,
+        }}
+      >
+        <Button
+          onClick={onClose}
+          sx={{
+            color: "#6b7280",
+            textTransform: "none",
+            fontSize: "1rem",
+            fontWeight: 500,
+            px: 3,
+            py: 1,
+            borderRadius: 2,
+            "&:hover": {
+              backgroundColor: "#f3f4f6",
+            },
+          }}
+        >
           Cancel
         </Button>
-        <Button onClick={handleSubmit} variant="contained" color="primary">
+        <Button
+          onClick={handleSubmit}
+          variant="contained"
+          sx={{
+            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            textTransform: "none",
+            fontSize: "1rem",
+            fontWeight: 600,
+            px: 3,
+            py: 1,
+            borderRadius: 2,
+            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
+            "&:hover": {
+              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
+              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+            },
+          }}
+        >
           Save
         </Button>
       </DialogActions>
