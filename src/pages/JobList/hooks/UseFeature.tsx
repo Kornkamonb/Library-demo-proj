@@ -6,8 +6,8 @@ import { handleUpdateQAConfirm } from "../funcs/HandleUpdateQAConfirm";
 import { handleUpdateRc } from "../funcs/HandleUpdateRc";
 import { handleUpdateVerify } from "../funcs/HandleUpdateVerify";
 import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv";
-import { handleUpdateHRC } from "../funcs/HandleUpdateHRC";
-import { useHRC } from "../hooks/UseHRC";
+import { handleUpdateHCA } from "../funcs/HandleUpdateHCA";
+import { handleEditJob } from "../funcs/HandleEditJob";
 
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
@@ -23,6 +23,7 @@ export const UseFeature = () => {
   const [selectedRow, setSelectedRow] = useState<any>(null);
 
   const initialFormState = {
+    id: "",
     fac_site: "",
     product_type: "",
     car_no: "",
@@ -42,7 +43,7 @@ export const UseFeature = () => {
     qa_issue_by: "",
   };
   const [formData, setFormData] = useState(initialFormState);
-  const initialFormHRC = {
+  const initialFormHCA = {
     car_no: "",
     action_distribution: "",
     hca_no: "",
@@ -56,8 +57,8 @@ export const UseFeature = () => {
     approve_date: "",
     id: selectedRow?.id || "",
   };
-  // const { form, setForm, PostDataHRC } = handleUpdateHRC(formData, selectedRow);
-  const { form, setForm, PostDataHRC } = useHRC(initialFormHRC);
+  // const { form, setForm, PostDataHRC } = handleUpdateHCA(formData, selectedRow);
+  const { form, setForm, PostDataHRC } = handleUpdateHCA(initialFormHCA);
 
   const fetchTableData = async () => {
     try {
@@ -97,18 +98,18 @@ export const UseFeature = () => {
     }
   };
 
-  const handleOpenDialogHRC = (row: any) => {
+  const handleOpenDialogHCA = (row: any) => {
     setSelectedRow(row);
-    setForm({ ...initialFormHRC, id: row.id }); // ✅ เซ็ตค่า form ก่อนเปิด
+    setForm({ ...initialFormHCA, id: row.id }); // ✅ เซ็ตค่า form ก่อนเปิด
     setOpenDialogHRC(true);
   };
 
-  const handleCloseDialogHRC = () => {
+  const handleCloseDialogHCA = () => {
     setOpenDialogHRC(false);
   };
 
-  const handleSubmitDialogHRC = async (formData: any) => {
-    if (!selectedRow) {
+  const handleSubmitDialogHCA = async (formData: any) => {
+    if (!formData) {
       console.error("No selected row");
       return;
     }
@@ -218,6 +219,26 @@ export const UseFeature = () => {
     setOpenTableDialog(false);
   };
 
+  const handleEdit = async (formData: any) => {
+    if (!selectedRow) {
+      console.error("No selected row");
+      return;
+    }
+
+    setOpenDialogCreate(true);
+    setFormData(initialFormState);
+
+    try {
+      const result = await handleEditJob(selectedRow, formData);
+      if (result.success) {
+        setOpenDialogCreate(false);
+        setSelectedRow(null);
+      }
+    } catch (error) {
+      console.error("Edit error:", error);
+    }
+  };
+
   return {
     tableData,
     tableDataLoading,
@@ -259,10 +280,11 @@ export const UseFeature = () => {
     formData,
     openDialogHRC,
     setOpenDialogHRC,
-    handleOpenDialogHRC,
-    handleSubmitDialogHRC,
-    handleCloseDialogHRC,
+    handleOpenDialogHCA,
+    handleSubmitDialogHCA,
+    handleCloseDialogHCA,
     form,
     setForm,
+    handleEdit,
   };
 };

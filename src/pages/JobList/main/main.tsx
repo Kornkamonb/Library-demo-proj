@@ -1,5 +1,7 @@
 import TableMui from "../components/DynamicDataGrid.tsx";
 import dayjs from "dayjs";
+import { Box, Chip, IconButton, Button } from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
 import { UseFeature } from "../hooks/UseFeature.tsx";
 import { GridColDef } from "@mui/x-data-grid";
 // import DynamicAutocomplete from "../components/DynamicAutocomplete.tsx";
@@ -10,7 +12,6 @@ import { GridColDef } from "@mui/x-data-grid";
 // import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv.tsx";
 // import { handleUpdateVerify } from "../funcs/HandleUpdateVerify.tsx";
 
-import { IconButton } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DialogProcRC from "../components/DialogProcRC.tsx";
 import DialogProcEsc from "../components/DialogProcEsc.tsx";
@@ -57,8 +58,10 @@ const JobList = () => {
     handleSubmitDialogCreate,
     formData,
     openDialogHRC,
-    handleOpenDialogHRC,
-    handleCloseDialogHRC,
+    handleOpenDialogHCA,
+    handleCloseDialogHCA,
+    handleEdit,
+    form,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -142,20 +145,50 @@ const JobList = () => {
     {
       field: "qa_issue_date",
       headerName: "QA Issue Date",
-      minWidth: 150,
+      minWidth: 170,
       headerAlign: "center",
       align: "center",
       renderCell: (params) => {
         const value = params.value;
+        // ใช้เครื่องหมาย '—' หากไม่มีค่า เพื่อความสะอาดตา
+        const formattedDate = value ? dayjs(value).format("YYYY-MM-DD") : "—";
 
-        if (value) {
-          const formattedTime = dayjs(value).format("YYYY-MM-DD ");
-          return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
-              {formattedTime}
-            </span>
-          );
-        }
+        return (
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%", // ให้ Box กว้างเต็มที่เพื่อจัดองค์ประกอบตรงกลาง
+            }}
+          >
+            {/* ใช้ Chip เพื่อแสดงวันที่ในรูปแบบที่ดูเป็นข้อมูลมากกว่าปุ่ม */}
+            <Chip
+              label={formattedDate}
+              variant="outlined"
+              size="medium"
+              sx={{
+                fontWeight: 500,
+                borderRadius: "16px", // เพิ่มความโค้งมนให้ดูทันสมัย
+                px: 0.5, // เพิ่ม padding ซ้ายขวาเล็กน้อย
+                minWidth: 100, // กำหนดความกว้างขั้นต่ำ
+                color: value ? "text.primary" : "text.disabled", // สีตัวอักษรเปลี่ยนตามมี/ไม่มีค่า
+                borderColor: value ? "primary.main" : "divider", // สีขอบเปลี่ยนตามมี/ไม่มีค่า
+              }}
+            />
+            {/* ใช้ IconButton เพื่อเป็นตัวกระตุ้นการแก้ไขที่ชัดเจนและมีพื้นที่กดที่ดี */}
+            <IconButton
+              aria-label="edit"
+              size="small"
+              color="primary"
+              onClick={() => handleEdit(params.row)}
+              sx={{ ml: 1 }} // เพิ่มระยะห่างด้านซ้ายเล็กน้อย
+            >
+              {/* ใช้ Icon ของ Material-UI แทน Emoji เพื่อความสม่ำเสมอของธีม */}
+              <EditIcon fontSize="small" />
+            </IconButton>
+          </Box>
+        );
       },
     },
     {
@@ -446,7 +479,7 @@ const JobList = () => {
             onSubmit={handleSubmitQAApprv}
             defaultData={selectedRow}
             row={selectedRow}
-            handleOpenDialogHRC={handleOpenDialogHRC}
+            handleOpenDialogHRC={handleOpenDialogHCA}
           />
         )}
         {selectedRow && (
@@ -468,8 +501,8 @@ const JobList = () => {
 
         <DialogHCAReport
           open={openDialogHRC}
-          onClose={handleCloseDialogHRC}
-          formData={formData} // ส่งข้อมูล QA เป็นฐานของ HCA
+          onClose={handleCloseDialogHCA}
+          formData={form} // ส่งข้อมูล QA เป็นฐานของ HCA
           selectedRow={selectedRow} // row ที่เลือก (ใช้ใน hook handleUpdateHRC)
         />
       </div>

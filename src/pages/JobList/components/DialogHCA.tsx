@@ -12,7 +12,7 @@ import {
   Paper,
 } from "@mui/material";
 // import TelegramIcon from "@mui/icons-material/Telegram";
-import { handleUpdateHRC } from "../funcs/HandleUpdateHRC";
+import { handleUpdateHCA } from "../funcs/HandleUpdateHCA";
 
 interface HCAReportDialogProps {
   open: boolean;
@@ -25,9 +25,8 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
   open,
   onClose,
   formData,
-  selectedRow,
 }) => {
-  const { form, setForm, PostDataHRC } = handleUpdateHRC(formData, selectedRow);
+  const { form, setForm, PostDataHRC } = handleUpdateHCA(formData);
 
   const [localForm, setLocalForm] = useState(form);
 
@@ -39,7 +38,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
   const handleChange =
     (field: string) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      setLocalForm((prev) => ({ ...prev, [field]: e.target.value }));
+      setLocalForm((prev: any) => ({ ...prev, [field]: e.target.value }));
 
   const handleSave = async () => {
     // update form in hook before saving
