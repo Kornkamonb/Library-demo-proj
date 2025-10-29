@@ -17,6 +17,7 @@ interface HCAReportDialogProps {
   open: boolean;
   onClose: () => void;
   formData: any;
+  selectedRow: any;
 }
 
 const DialogHCAReport: React.FC<HCAReportDialogProps> = ({

@@ -1,6 +1,6 @@
 import TableMui from "../components/DynamicDataGrid.tsx";
 import dayjs from "dayjs";
-import { Box, Chip, IconButton, Button } from "@mui/material";
+import { Box, Chip, IconButton } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import { UseFeature } from "../hooks/UseFeature.tsx";
 import { GridColDef } from "@mui/x-data-grid";

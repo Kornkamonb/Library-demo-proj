@@ -45,7 +45,7 @@ export const UseFeature = () => {
   const [formData, setFormData] = useState(initialFormState);
 
   interface HCAForm {
-    id: any;
+    id_smart_qa_claim_header: any;
     car_no: string;
     action_distribution: string;
     hca_no: string;
@@ -60,7 +60,7 @@ export const UseFeature = () => {
   }
 
   const initialFormHCA: HCAForm = {
-    id: "",
+    id_smart_qa_claim_header: "",
     car_no: "",
     action_distribution: "",
     hca_no: "",
@@ -117,7 +117,7 @@ export const UseFeature = () => {
 
   const handleOpenDialogHCA = (row: any) => {
     setSelectedRow(row);
-    setFormHCA({ ...initialFormHCA, id: row.id }); // ใส่ค่าเริ่มต้นให้ dialog
+    setFormHCA({ ...initialFormHCA, id_smart_qa_claim_header: Number(row.id) }); // ใส่ค่าเริ่มต้นให้ dialog
     setOpenDialogHRC(true);
   };
   const handleCloseDialogHCA = () => {
