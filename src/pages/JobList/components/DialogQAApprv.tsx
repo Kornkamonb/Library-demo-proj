@@ -28,7 +28,7 @@ interface QAApprovalDialogProps {
   onSubmit: (data: QAApprovalData & { update_date: string }) => void;
   defaultData?: Partial<QAApprovalData>;
   row?: any;
-  handleOpenDialogHRC?: (row: any) => void;
+  handleOpenDialogHCA?: (row: any) => void;
 }
 
 const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
@@ -37,7 +37,7 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
   onSubmit,
   defaultData = {},
   row,
-  handleOpenDialogHRC,
+  handleOpenDialogHCA,
 }) => {
   const [formData, setFormData] = useState<QAApprovalData>({
     id: defaultData.id || "",
@@ -250,8 +250,8 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
             <div className="flex items-center justify-center mt-8">
               <button
                 onClick={() => {
-                  if (handleOpenDialogHRC && row) {
-                    handleOpenDialogHRC(row);
+                  if (handleOpenDialogHCA && row) {
+                    handleOpenDialogHCA(row);
                   }
                 }}
                 disabled={

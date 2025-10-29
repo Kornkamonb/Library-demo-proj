@@ -61,7 +61,7 @@ const JobList = () => {
     handleOpenDialogHCA,
     handleCloseDialogHCA,
     handleEdit,
-    form,
+    formHCA,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -479,7 +479,7 @@ const JobList = () => {
             onSubmit={handleSubmitQAApprv}
             defaultData={selectedRow}
             row={selectedRow}
-            handleOpenDialogHRC={handleOpenDialogHCA}
+            handleOpenDialogHCA={handleOpenDialogHCA}
           />
         )}
         {selectedRow && (
@@ -502,7 +502,7 @@ const JobList = () => {
         <DialogHCAReport
           open={openDialogHRC}
           onClose={handleCloseDialogHCA}
-          formData={form} // ส่งข้อมูล QA เป็นฐานของ HCA
+          formData={formHCA} // ส่งข้อมูล QA เป็นฐานของ HCA
           selectedRow={selectedRow} // row ที่เลือก (ใช้ใน hook handleUpdateHRC)
         />
       </div>

@@ -43,7 +43,24 @@ export const UseFeature = () => {
     qa_issue_by: "",
   };
   const [formData, setFormData] = useState(initialFormState);
-  const initialFormHCA = {
+
+  interface HCAForm {
+    id: any;
+    car_no: string;
+    action_distribution: string;
+    hca_no: string;
+    distri_to: string;
+    doc_issue_date: string;
+    plan_date: string;
+    resp_dri: string;
+    finish_date: string;
+    note_result: string;
+    approve_by: string;
+    approve_date: string;
+  }
+
+  const initialFormHCA: HCAForm = {
+    id: "",
     car_no: "",
     action_distribution: "",
     hca_no: "",
@@ -55,10 +72,10 @@ export const UseFeature = () => {
     note_result: "",
     approve_by: "",
     approve_date: "",
-    id: selectedRow?.id || "",
   };
+
+  const [formHCA, setFormHCA] = useState<HCAForm>(initialFormHCA);
   // const { form, setForm, PostDataHRC } = handleUpdateHCA(formData, selectedRow);
-  const { form, setForm, PostDataHRC } = handleUpdateHCA(initialFormHCA);
 
   const fetchTableData = async () => {
     try {
@@ -100,10 +117,9 @@ export const UseFeature = () => {
 
   const handleOpenDialogHCA = (row: any) => {
     setSelectedRow(row);
-    setForm({ ...initialFormHCA, id: row.id }); // ✅ เซ็ตค่า form ก่อนเปิด
+    setFormHCA({ ...initialFormHCA, id: row.id }); // ใส่ค่าเริ่มต้นให้ dialog
     setOpenDialogHRC(true);
   };
-
   const handleCloseDialogHCA = () => {
     setOpenDialogHRC(false);
   };
@@ -114,12 +130,12 @@ export const UseFeature = () => {
       return;
     }
 
-    const result = await PostDataHRC();
+    const result = await handleUpdateHCA(formData); // เรียกฟังก์ชันธรรมดา
     if (result.success) {
       setOpenDialogHRC(false);
       setSelectedRow(null);
       await fetchTableData();
-      // setFormData(initialFormState);
+      setFormData(initialFormState); // reset formData
     }
   };
 
@@ -283,8 +299,7 @@ export const UseFeature = () => {
     handleOpenDialogHCA,
     handleSubmitDialogHCA,
     handleCloseDialogHCA,
-    form,
-    setForm,
+    formHCA,
     handleEdit,
   };
 };

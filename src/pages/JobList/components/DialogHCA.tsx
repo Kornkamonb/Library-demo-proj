@@ -11,14 +11,12 @@ import {
   Box,
   Paper,
 } from "@mui/material";
-// import TelegramIcon from "@mui/icons-material/Telegram";
 import { handleUpdateHCA } from "../funcs/HandleUpdateHCA";
 
 interface HCAReportDialogProps {
   open: boolean;
   onClose: () => void;
   formData: any;
-  selectedRow: any;
 }
 
 const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
@@ -26,14 +24,12 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
   onClose,
   formData,
 }) => {
-  const { form, setForm, PostDataHRC } = handleUpdateHCA(formData);
+  const [localForm, setLocalForm] = useState(formData);
 
-  const [localForm, setLocalForm] = useState(form);
-
-  // 🧠 Sync form from hook whenever it changes
+  // Sync props formData เมื่อเปลี่ยน
   useEffect(() => {
-    setLocalForm(form);
-  }, [form]);
+    setLocalForm(formData);
+  }, [formData]);
 
   const handleChange =
     (field: string) =>
@@ -41,10 +37,15 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
       setLocalForm((prev: any) => ({ ...prev, [field]: e.target.value }));
 
   const handleSave = async () => {
-    // update form in hook before saving
-    setForm(localForm);
-    await PostDataHRC();
-    onClose();
+    // เรียก function handleUpdateHCA ตรง ๆ
+    try {
+      const result = await handleUpdateHCA(localForm);
+      if (result.success) {
+        onClose();
+      }
+    } catch (error) {
+      console.error("HCA update error:", error);
+    }
   };
 
   return (
@@ -54,10 +55,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
       maxWidth="lg"
       fullWidth
       PaperProps={{
-        sx: {
-          borderRadius: 3,
-          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
-        },
+        sx: { borderRadius: 3, boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)" },
       }}
     >
       <DialogTitle
@@ -73,14 +71,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
         HCA Report {formData?.id ? `- ID: ${formData.id}` : ""}
       </DialogTitle>
 
-      <DialogContent
-        dividers
-        sx={{
-          px: 3,
-          py: 3,
-          backgroundColor: "#f8f9fa",
-        }}
-      >
+      <DialogContent dividers sx={{ px: 3, py: 3, backgroundColor: "#f8f9fa" }}>
         {/* Register Section */}
         <Box sx={{ mb: 3 }}>
           <Typography
@@ -111,9 +102,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
               transition: "all 0.3s ease",
-              "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
-              },
+              "&:hover": { boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)" },
             }}
           >
             <TextField
@@ -122,66 +111,22 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("car_no")}
               fullWidth
               size="small"
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
-            <div className="col-span-2">
-              <TextField
-                label="Action Distribution"
-                value={localForm.action_distribution}
-                onChange={handleChange("action_distribution")}
-                multiline
-                rows={4}
-                fullWidth
-                size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    "&:hover fieldset": {
-                      borderColor: "#667eea",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
-                  },
-                }}
-              />
-            </div>
+            <TextField
+              label="Action Distribution"
+              value={localForm.action_distribution}
+              onChange={handleChange("action_distribution")}
+              multiline
+              rows={4}
+              fullWidth
+              size="small"
+            />
             <TextField
               label="HCA No"
               value={localForm.hca_no}
               onChange={handleChange("hca_no")}
               fullWidth
               size="small"
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
             <TextField
               label="Distribute To"
@@ -189,20 +134,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("distri_to")}
               fullWidth
               size="small"
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
             <TextField
               label="Issue Date"
@@ -212,20 +143,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               fullWidth
               size="small"
               InputLabelProps={{ shrink: true }}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
           </Box>
         </Box>
@@ -259,10 +176,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
-              transition: "all 0.3s ease",
-              "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
-              },
             }}
           >
             <TextField
@@ -273,20 +186,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               fullWidth
               size="small"
               InputLabelProps={{ shrink: true }}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
             <TextField
               label="Responsible DRI"
@@ -294,20 +193,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("resp_dri")}
               fullWidth
               size="small"
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
             <TextField
               label="Finish Date"
@@ -317,46 +202,16 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               fullWidth
               size="small"
               InputLabelProps={{ shrink: true }}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
-            <div className="col-span-2">
-              <TextField
-                label="Note Result"
-                value={localForm.note_result}
-                onChange={handleChange("note_result")}
-                multiline
-                rows={2}
-                fullWidth
-                size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    "&:hover fieldset": {
-                      borderColor: "#667eea",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
-                  },
-                }}
-              />
-            </div>
+            <TextField
+              label="Note Result"
+              value={localForm.note_result}
+              onChange={handleChange("note_result")}
+              multiline
+              rows={2}
+              fullWidth
+              size="small"
+            />
           </Box>
         </Box>
 
@@ -388,10 +243,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
-              transition: "all 0.3s ease",
-              "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
-              },
             }}
           >
             <TextField
@@ -400,20 +251,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("approve_by")}
               fullWidth
               size="small"
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
             <TextField
               label="Approve Date"
@@ -423,47 +260,15 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               fullWidth
               size="small"
               InputLabelProps={{ shrink: true }}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 1.5,
-                  "&:hover fieldset": {
-                    borderColor: "#667eea",
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: "#667eea",
-                  },
-                },
-                "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#667eea",
-                },
-              }}
             />
           </Box>
         </Box>
       </DialogContent>
 
-      <DialogActions
-        sx={{
-          px: 3,
-          py: 2,
-          backgroundColor: "white",
-          gap: 1.5,
-        }}
-      >
+      <DialogActions sx={{ px: 3, py: 2, backgroundColor: "white", gap: 1.5 }}>
         <Button
           onClick={onClose}
-          sx={{
-            color: "#6b7280",
-            textTransform: "none",
-            fontSize: "1rem",
-            fontWeight: 500,
-            px: 3,
-            py: 1,
-            borderRadius: 2,
-            "&:hover": {
-              backgroundColor: "#f3f4f6",
-            },
-          }}
+          sx={{ color: "#6b7280", textTransform: "none" }}
         >
           Close
         </Button>
@@ -473,16 +278,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
           sx={{
             background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
             textTransform: "none",
-            fontSize: "1rem",
-            fontWeight: 600,
-            px: 3,
-            py: 1,
-            borderRadius: 2,
-            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
-            "&:hover": {
-              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
-              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
-            },
           }}
         >
           Save HCA
