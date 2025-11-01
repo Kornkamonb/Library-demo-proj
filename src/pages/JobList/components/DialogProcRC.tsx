@@ -92,7 +92,7 @@ export default function DialogProcRC({
     >
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: "linear-gradient(135deg, #FFB701 0%, #F5ECA2 100%)",
           color: "white",
           py: 2.5,
           fontSize: "1.25rem",
@@ -134,7 +134,7 @@ export default function DialogProcRC({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#FFB701",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -143,7 +143,7 @@ export default function DialogProcRC({
           >
             📊 Claim Information
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }} />
           <Paper
             elevation={0}
             sx={{
@@ -165,7 +165,7 @@ export default function DialogProcRC({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#FFB701",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -190,7 +190,7 @@ export default function DialogProcRC({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#FFB701",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -215,7 +215,7 @@ export default function DialogProcRC({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#FFB701",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -246,7 +246,7 @@ export default function DialogProcRC({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#FFB701",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -255,7 +255,7 @@ export default function DialogProcRC({
           >
             🔍 Occurrence
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -289,15 +289,15 @@ export default function DialogProcRC({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#FFB701",
                   },
                 }}
               />
@@ -313,15 +313,15 @@ export default function DialogProcRC({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#FFB701",
                   },
                 }}
               />
@@ -336,7 +336,7 @@ export default function DialogProcRC({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#FFB701",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -345,7 +345,7 @@ export default function DialogProcRC({
           >
             ⚡ Action
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -367,21 +367,24 @@ export default function DialogProcRC({
                 name="proc_rc_act_ca"
                 value={formData.proc_rc_act_ca}
                 onChange={handleChange}
+                multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
+                minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
+                maxRows={6}
                 size="small"
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#FFB701",
                   },
                 }}
               />
@@ -392,20 +395,23 @@ export default function DialogProcRC({
                 value={formData.proc_rc_act_pa}
                 onChange={handleChange}
                 size="small"
+                multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
+                minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
+                maxRows={6}
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#FFB701",
                   },
                 }}
               />
@@ -420,7 +426,7 @@ export default function DialogProcRC({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#FFB701",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -429,7 +435,7 @@ export default function DialogProcRC({
           >
             ✍️ Sign Off
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -463,15 +469,15 @@ export default function DialogProcRC({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#FFB701",
                   },
                 }}
               />
@@ -487,15 +493,15 @@ export default function DialogProcRC({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#FFB701",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#FFB701",
                   },
                 }}
               />
@@ -533,7 +539,7 @@ export default function DialogProcRC({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background: "linear-gradient(135deg, #FFB701 0%, #F5ECA2 100%)",
             textTransform: "none",
             fontSize: "1rem",
             fontWeight: 600,

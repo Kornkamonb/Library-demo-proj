@@ -1,6 +1,6 @@
 import TableMui from "../components/DynamicDataGrid.tsx";
 import dayjs from "dayjs";
-import { Box, Chip, IconButton } from "@mui/material";
+import { Box, Typography, IconButton } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import { UseFeature } from "../hooks/UseFeature.tsx";
 import { GridColDef } from "@mui/x-data-grid";
@@ -20,6 +20,7 @@ import DialogQAApproval from "../components/DialogQAApprv.tsx";
 import DialogQAVerify from "../components/DialogVerify.tsx";
 import DialogCreate from "../components/DialogCreate.tsx";
 import DialogHCAReport from "../components/DialogHCA.tsx";
+import DialogEdit from "../components/DialogEdit";
 
 const JobList = () => {
   const {
@@ -52,6 +53,11 @@ const JobList = () => {
     handleCloseVerifyDialog,
     handleSubmitQAVerify,
 
+    openDialogEdit,
+    handleOpenEditDialog,
+    handleCloseEditDialog,
+    handleSubmitEdit,
+
     openDialogCreate,
     handleClickCreate,
     handleCloseDialogCreate,
@@ -60,7 +66,7 @@ const JobList = () => {
     openDialogHRC,
     handleOpenDialogHCA,
     handleCloseDialogHCA,
-    handleEdit,
+
     formHCA,
   } = UseFeature();
 
@@ -150,7 +156,6 @@ const JobList = () => {
       align: "center",
       renderCell: (params) => {
         const value = params.value;
-        // ใช้เครื่องหมาย '—' หากไม่มีค่า เพื่อความสะอาดตา
         const formattedDate = value ? dayjs(value).format("YYYY-MM-DD") : "—";
 
         return (
@@ -159,33 +164,58 @@ const JobList = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              width: "100%", // ให้ Box กว้างเต็มที่เพื่อจัดองค์ประกอบตรงกลาง
+              width: "100%",
+              gap: 1,
             }}
           >
-            {/* ใช้ Chip เพื่อแสดงวันที่ในรูปแบบที่ดูเป็นข้อมูลมากกว่าปุ่ม */}
-            <Chip
-              label={formattedDate}
-              variant="outlined"
-              size="medium"
-              sx={{
-                fontWeight: 500,
-                borderRadius: "16px", // เพิ่มความโค้งมนให้ดูทันสมัย
-                px: 0.5, // เพิ่ม padding ซ้ายขวาเล็กน้อย
-                minWidth: 100, // กำหนดความกว้างขั้นต่ำ
-                color: value ? "text.primary" : "text.disabled", // สีตัวอักษรเปลี่ยนตามมี/ไม่มีค่า
-                borderColor: value ? "primary.main" : "divider", // สีขอบเปลี่ยนตามมี/ไม่มีค่า
-              }}
-            />
-            {/* ใช้ IconButton เพื่อเป็นตัวกระตุ้นการแก้ไขที่ชัดเจนและมีพื้นที่กดที่ดี */}
+            {/* Date Display with Modern Design */}
+            <Box>
+              {/* Calendar Icon */}
+
+              {/* Date Text */}
+              <Typography
+                variant="body2"
+                sx={{
+                  fontWeight: 600,
+                  fontSize: "0.875rem",
+                  color: value ? "#1e88e5" : "text.disabled",
+                  letterSpacing: "0.3px",
+                }}
+              >
+                {formattedDate}
+              </Typography>
+            </Box>
+
+            {/* Edit Button with Modern Hover Effect */}
             <IconButton
               aria-label="edit"
               size="small"
-              color="primary"
-              onClick={() => handleEdit(params.row)}
-              sx={{ ml: 1 }} // เพิ่มระยะห่างด้านซ้ายเล็กน้อย
+              onClick={() => handleOpenEditDialog(params.row)}
+              sx={{
+                width: 32,
+                height: 32,
+                background: " rgba(255, 252, 0, 0.8) ",
+                border: " rgba(255, 252, 0, 0.8)",
+                transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                "&:hover": {
+                  background:
+                    "linear-gradient(135deg, #060270 0%, #060270 100%)",
+                  borderColor: "#060270",
+                  transform: "scale(1.1) rotate(5deg)",
+                  boxShadow: "0 4px 12px rgba(13, 0, 255, 0.8)",
+                  "& .MuiSvgIcon-root": {
+                    color: "white",
+                  },
+                },
+              }}
             >
-              {/* ใช้ Icon ของ Material-UI แทน Emoji เพื่อความสม่ำเสมอของธีม */}
-              <EditIcon fontSize="small" />
+              <EditIcon
+                fontSize="small"
+                sx={{
+                  color: "#060270",
+                  transition: "color 0.25s ease",
+                }}
+              />
             </IconButton>
           </Box>
         );
@@ -495,6 +525,15 @@ const JobList = () => {
             open={openDialogVerify}
             onClose={handleCloseVerifyDialog}
             onSubmit={handleSubmitQAVerify}
+            defaultData={selectedRow}
+          />
+        )}
+
+        {selectedRow && (
+          <DialogEdit
+            open={openDialogEdit}
+            onClose={handleCloseEditDialog}
+            onSubmit={handleSubmitEdit}
             defaultData={selectedRow}
           />
         )}

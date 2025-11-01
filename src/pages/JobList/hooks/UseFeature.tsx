@@ -19,6 +19,7 @@ export const UseFeature = () => {
   const [openDialogConfirm, setOpenDialogConfirm] = useState(false);
   const [openDialogApproval, setOpenDialogApproval] = useState(false);
   const [openDialogVerify, setOpenDialogVerify] = useState(false);
+  const [openDialogEdit, setOpenDialogEdit] = useState(false);
   const [openDialogHRC, setOpenDialogHRC] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
 
@@ -235,23 +236,26 @@ export const UseFeature = () => {
     setOpenTableDialog(false);
   };
 
-  const handleEdit = async (formData: any) => {
+  const handleOpenEditDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogEdit(true);
+  };
+  const handleCloseEditDialog = () => {
+    setOpenDialogEdit(false);
+  };
+
+  const handleSubmitEdit = async (formData: any) => {
     if (!selectedRow) {
       console.error("No selected row");
       return;
     }
 
-    setOpenDialogCreate(true);
-    setFormData(initialFormState);
-
-    try {
-      const result = await handleEditJob(selectedRow, formData);
-      if (result.success) {
-        setOpenDialogCreate(false);
-        setSelectedRow(null);
-      }
-    } catch (error) {
-      console.error("Edit error:", error);
+    const result = await handleEditJob(selectedRow, formData);
+    if (result.success) {
+      setOpenDialogEdit(false);
+      setSelectedRow(null);
+      await fetchTableData();
+      setFormData(initialFormState);
     }
   };
 
@@ -289,10 +293,16 @@ export const UseFeature = () => {
     handleCloseVerifyDialog,
     handleSubmitQAVerify,
 
+    openDialogEdit,
+    handleOpenEditDialog,
+    handleCloseEditDialog,
+    handleSubmitEdit,
+
     openDialogCreate,
     handleClickCreate,
     handleCloseDialogCreate,
     handleSubmitDialogCreate,
+
     formData,
     openDialogHRC,
     setOpenDialogHRC,
@@ -300,6 +310,5 @@ export const UseFeature = () => {
     handleSubmitDialogHCA,
     handleCloseDialogHCA,
     formHCA,
-    handleEdit,
   };
 };

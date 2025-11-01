@@ -8,8 +8,10 @@ import {
   Typography,
   Button,
   MenuItem,
+  Box,
+  Divider,
+  Paper,
 } from "@mui/material";
-// import HandleUpload from "../funcs/HandleUpload";
 
 interface QAUpdateData {
   fac_site: string;
@@ -94,282 +96,491 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
 
   const handleSubmit = () => onSubmit(formData);
 
+  const textFieldStyles = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 1.5,
+      backgroundColor: "#fafbff",
+      "&:hover fieldset": {
+        borderColor: "#2AE0AA",
+      },
+      "&.Mui-focused fieldset": {
+        borderColor: "#2AE0AA",
+        borderWidth: 2,
+      },
+    },
+    "& .MuiInputLabel-root.Mui-focused": {
+      color: "#2AE0AA",
+    },
+  };
+
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="lg">
-      {/* Title พร้อม animation และ underline */}
+    <Dialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="lg"
+      PaperProps={{
+        sx: {
+          borderRadius: 3,
+          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+        },
+      }}
+    >
+      {/* Title */}
       <DialogTitle
         sx={{
-          pb: 2,
-          fontWeight: 600,
+          background: "linear-gradient(135deg, #2AE0AA 0%, #094331 100%)",
+          color: "white",
+          py: 2.5,
           fontSize: "1.25rem",
-          color: "primary.main",
-          position: "relative",
-          animation: "fadeIn 0.5s ease-in-out",
-          "@keyframes fadeIn": {
-            from: { opacity: 0, transform: "translateY(-5px)" },
-            to: { opacity: 1, transform: "translateY(0)" },
-          },
-          "&::after": {
-            content: '""',
-            position: "absolute",
-            left: 0,
-            bottom: 0,
-            width: "100%",
-            height: "3px",
-            backgroundColor: "primary.main",
-            borderRadius: "3px",
-          },
+          fontWeight: 600,
+          letterSpacing: "0.5px",
+          display: "flex",
+          alignItems: "center",
+          gap: 1.5,
         }}
       >
+        <Box
+          component="span"
+          sx={{
+            backgroundColor: "rgba(255, 255, 255, 0.2)",
+            px: 1.5,
+            py: 0.5,
+            borderRadius: 1.5,
+            fontSize: "0.9rem",
+            fontWeight: 700,
+          }}
+        >
+          ➕
+        </Box>
         Create QA Claim Record
       </DialogTitle>
 
       {/* Content */}
-      <DialogContent dividers>
-        {/** Column 1 **/}
-        <div className="grid grid-cols-7 gap-2">
-          <div className="flex items-center justify-start">
-            <Typography
-              variant="subtitle1"
-              sx={{ fontWeight: 600, color: "primary.main" }}
-            >
-              Doc Info :
-            </Typography>
-          </div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="FAC SITE"
-              value={formData.fac_site}
-              onChange={handleChange("fac_site")}
-              margin="dense"
-            />
-          </div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="PRODUCT TYPE"
-              value={formData.product_type}
-              onChange={handleChange("product_type")}
-              margin="dense"
-            />
-          </div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="CAR NO"
-              value={formData.car_no}
-              onChange={handleChange("car_no")}
-              margin="dense"
-            />
-          </div>
-        </div>
-        <div className="grid grid-cols-7 gap-2">
-          <div className="flex items-center justify-start">
-            <Typography
-              variant="subtitle1"
-              sx={{ fontWeight: 600, color: "primary.main" }}
-            >
-              Claim Info :
-            </Typography>{" "}
-          </div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="PRODUCT NAME"
-              value={formData.product_name}
-              onChange={handleChange("product_name")}
-              margin="dense"
-            />
-          </div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="APN"
-              value={formData.apn_no}
-              onChange={handleChange("apn_no")}
-              margin="dense"
-            />
-          </div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="INV LOT CLAIM"
-              value={formData.inv_lot_claim}
-              onChange={handleChange("inv_lot_claim")}
-              margin="dense"
-            />{" "}
-          </div>
-          <div className="col-span-1"></div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="DEFECT ITEM"
-              value={formData.defect_item}
-              onChange={handleChange("defect_item")}
-              margin="dense"
-            />{" "}
-          </div>
+      <DialogContent
+        dividers
+        sx={{
+          px: 3,
+          py: 3,
+          backgroundColor: "#f8f9fa",
+        }}
+      >
+        {/* Doc Info Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              mb: 1.5,
+              fontWeight: 700,
+              color: "#2AE0AA",
+              fontSize: "1.1rem",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+            }}
+          >
+            📄 Doc Info
+          </Typography>
+          <Divider sx={{ mb: 2, borderColor: "#2AE0AA", borderWidth: 1.5 }} />
+          <Box
+            component={Paper}
+            elevation={0}
+            sx={{
+              p: 3,
+              borderRadius: 2,
+              border: "1px solid #e0e7ff",
+              backgroundColor: "white",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+              },
+            }}
+          >
+            <div className="grid grid-cols-7 gap-2">
+              <div className="col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="FAC SITE"
+                  value={formData.fac_site}
+                  onChange={handleChange("fac_site")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="PRODUCT TYPE"
+                  value={formData.product_type}
+                  onChange={handleChange("product_type")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-3">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="CAR NO"
+                  value={formData.car_no}
+                  onChange={handleChange("car_no")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+            </div>
+          </Box>
+        </Box>
 
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="AREA"
-              value={formData.area}
-              onChange={handleChange("area")}
-              margin="dense"
-            />{" "}
-          </div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="CLAIM FAILURE"
-              value={formData.claim_failure}
-              onChange={handleChange("claim_failure")}
-              margin="dense"
-            />{" "}
-          </div>
-          <div className="col-span-1"></div>
-          <div className="col-span-2">
-            <Typography>Claim Date</Typography>
-            <TextField
-              fullWidth
-              size="small"
-              type="date"
-              value={formData.claim_date}
-              onChange={handleChange("claim_date")}
-              margin="dense"
-            />{" "}
-          </div>
-          <div className="col-span-2">
-            <Typography>RTV Date</Typography>
-            <TextField
-              fullWidth
-              size="small"
-              type="date"
-              value={formData.rtv_date}
-              onChange={handleChange("rtv_date")}
-              margin="dense"
-            />{" "}
-          </div>
-          <div className="col-span-2">
-            <Typography>Plan Finish Date</Typography>
-            <TextField
-              fullWidth
-              size="small"
-              type="date"
-              value={formData.pln_finish_date}
-              onChange={handleChange("pln_finish_date")}
-              margin="dense"
-            />{" "}
-          </div>
-        </div>
-        <div className="grid grid-cols-7 gap-2">
-          <div className="flex items-center justify-start col-span-1">
-            <Typography
-              variant="subtitle1"
-              sx={{ fontWeight: 600, color: "primary.main" }}
-            >
-              Optional :
-            </Typography>
-          </div>
-          <div className="col-span-2">
-            <div className="mt-4">
-              <TextField
-                fullWidth
-                size="small"
-                label="CUSTOMER"
-                value={formData.customer}
-                onChange={handleChange("customer")}
-                margin="dense"
-              />
+        {/* Claim Info Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              mb: 1.5,
+              fontWeight: 700,
+              color: "#2AE0AA",
+              fontSize: "1.1rem",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+            }}
+          >
+            📊 Claim Info
+          </Typography>
+          <Divider sx={{ mb: 2, borderColor: "#2AE0AA", borderWidth: 1.5 }} />
+          <Box
+            component={Paper}
+            elevation={0}
+            sx={{
+              p: 3,
+              borderRadius: 2,
+              border: "1px solid #e0e7ff",
+              backgroundColor: "white",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+              },
+            }}
+          >
+            <div className="grid grid-cols-7 gap-2">
+              <div className="col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="PRODUCT NAME"
+                  value={formData.product_name}
+                  onChange={handleChange("product_name")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="APN"
+                  value={formData.apn_no}
+                  onChange={handleChange("apn_no")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-3">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="INV LOT CLAIM"
+                  value={formData.inv_lot_claim}
+                  onChange={handleChange("inv_lot_claim")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="DEFECT ITEM"
+                  value={formData.defect_item}
+                  onChange={handleChange("defect_item")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="AREA"
+                  value={formData.area}
+                  onChange={handleChange("area")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-3">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="CLAIM FAILURE"
+                  value={formData.claim_failure}
+                  onChange={handleChange("claim_failure")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-2">
+                <Typography
+                  variant="caption"
+                  sx={{
+                    fontWeight: 600,
+                    color: "#2AE0AA",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.5px",
+                    fontSize: "0.7rem",
+                  }}
+                >
+                  Claim Date
+                </Typography>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="date"
+                  value={formData.claim_date}
+                  onChange={handleChange("claim_date")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-2">
+                <Typography
+                  variant="caption"
+                  sx={{
+                    fontWeight: 600,
+                    color: "#2AE0AA",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.5px",
+                    fontSize: "0.7rem",
+                  }}
+                >
+                  RTV Date
+                </Typography>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="date"
+                  value={formData.rtv_date}
+                  onChange={handleChange("rtv_date")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-3">
+                <Typography
+                  variant="caption"
+                  sx={{
+                    fontWeight: 600,
+                    color: "#2AE0AA",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.5px",
+                    fontSize: "0.7rem",
+                  }}
+                >
+                  Plan Finish Date
+                </Typography>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="date"
+                  value={formData.pln_finish_date}
+                  onChange={handleChange("pln_finish_date")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
             </div>
-          </div>
-          <div className="col-span-2">
-            <div className="mt-4">
-              <TextField
-                fullWidth
-                size="small"
-                label="photo_att"
-                value={formData.photo_att}
-                onChange={handleChange("photo_att")}
-                margin="dense"
-              />
+          </Box>
+        </Box>
+
+        {/* Optional Section */}
+        <Box sx={{ mb: 3 }}>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              mb: 1.5,
+              fontWeight: 700,
+              color: "#2AE0AA",
+              fontSize: "1.1rem",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+            }}
+          >
+            🔧 Optional
+          </Typography>
+          <Divider sx={{ mb: 2, borderColor: "#2AE0AA", borderWidth: 1.5 }} />
+          <Box
+            component={Paper}
+            elevation={0}
+            sx={{
+              p: 3,
+              borderRadius: 2,
+              border: "1px solid #e0e7ff",
+              backgroundColor: "white",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+              },
+            }}
+          >
+            <div className="grid grid-cols-7 gap-2">
+              <div className="col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="CUSTOMER"
+                  value={formData.customer}
+                  onChange={handleChange("customer")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-3">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="PHOTO ATT"
+                  value={formData.photo_att}
+                  onChange={handleChange("photo_att")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-2">
+                <TextField
+                  select
+                  fullWidth
+                  size="small"
+                  label="SORT YN"
+                  value={formData.sort_yn}
+                  onChange={handleChange("sort_yn")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                >
+                  <MenuItem value="Y">Y</MenuItem>
+                  <MenuItem value="N">N</MenuItem>
+                </TextField>
+              </div>
             </div>
-          </div>
-          {/* <div className="col-span-2">
-            <HandleUpload
-              label="PHOTO ATT"
-              taskId={formData.apn_no || "N/A"}
-              onUploadSuccess={(fileName) =>
-                setFormData((prev) => ({ ...prev, photo_att: fileName }))
-              }
-            />
-          </div> */}
-          <div className="col-span-2">
-            <div className="mt-4">
-              <TextField
-                select
-                fullWidth
-                size="small"
-                label="SORT YN"
-                value={formData.sort_yn}
-                onChange={handleChange("sort_yn")}
-                margin="dense"
-              >
-                <MenuItem value="Y">Y</MenuItem>
-                <MenuItem value="N">N</MenuItem>
-              </TextField>
+          </Box>
+        </Box>
+
+        {/* Containment Section */}
+        <Box>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              mb: 1.5,
+              fontWeight: 700,
+              color: "#2AE0AA",
+              fontSize: "1.1rem",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+            }}
+          >
+            🛡️ Containment
+          </Typography>
+          <Divider sx={{ mb: 2, borderColor: "#2AE0AA", borderWidth: 1.5 }} />
+          <Box
+            component={Paper}
+            elevation={0}
+            sx={{
+              p: 3,
+              borderRadius: 2,
+              border: "1px solid #e0e7ff",
+              backgroundColor: "white",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+              },
+            }}
+          >
+            <div className="grid grid-cols-7 gap-2">
+              <div className="col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="SORT MARK"
+                  value={formData.sort_mark}
+                  onChange={handleChange("sort_mark")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="col-span-5">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="QA ISSUE BY"
+                  value={formData.qa_issue_by}
+                  onChange={handleChange("qa_issue_by")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
             </div>
-          </div>
-        </div>
-        <div className="grid grid-cols-7 gap-2">
-          <div className="flex items-center justify-start col-span-1">
-            <Typography
-              variant="subtitle1"
-              sx={{ fontWeight: 600, color: "primary.main" }}
-            >
-              Containment :
-            </Typography>
-          </div>
-          <div className="col-span-2">
-            <TextField
-              fullWidth
-              size="small"
-              label="SORT MARK"
-              value={formData.sort_mark}
-              onChange={handleChange("sort_mark")}
-              margin="dense"
-            />
-          </div>
-          <div className="col-span-4">
-            <TextField
-              fullWidth
-              size="small"
-              label="QA ISSUE BY"
-              value={formData.qa_issue_by}
-              onChange={handleChange("qa_issue_by")}
-              margin="dense"
-            />
-          </div>
-        </div>
+          </Box>
+        </Box>
       </DialogContent>
 
-      <DialogActions>
-        <Button variant="outlined" onClick={onClose}>
+      <DialogActions
+        sx={{
+          px: 3,
+          py: 2,
+          backgroundColor: "white",
+          gap: 1.5,
+        }}
+      >
+        <Button
+          onClick={onClose}
+          sx={{
+            color: "#6b7280",
+            textTransform: "none",
+            fontSize: "1rem",
+            fontWeight: 500,
+            px: 3,
+            py: 1,
+            borderRadius: 2,
+            "&:hover": {
+              backgroundColor: "#f3f4f6",
+            },
+          }}
+        >
           Cancel
         </Button>
-        <Button variant="contained" onClick={handleSubmit} color="primary">
-          Save Changes
+        <Button
+          onClick={handleSubmit}
+          variant="contained"
+          sx={{
+            background: "linear-gradient(135deg, #2AE0AA 0%, #094331 100%)",
+            textTransform: "none",
+            fontSize: "1rem",
+            fontWeight: 600,
+            px: 3,
+            py: 1,
+            borderRadius: 2,
+            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
+            "&:hover": {
+              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
+              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+            },
+          }}
+        >
+          Create Record
         </Button>
       </DialogActions>
     </Dialog>

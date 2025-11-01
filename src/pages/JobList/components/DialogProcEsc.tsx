@@ -96,7 +96,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
     >
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: "linear-gradient(135deg, #25CDE6 0%, #C0ECF3 100%)",
           color: "white",
           py: 2.5,
           fontSize: "1.25rem",
@@ -138,7 +138,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#25CDE6",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -147,7 +147,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
           >
             📊 Claim Information
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#25CDE6", borderWidth: 1.5 }} />
           <Paper
             elevation={0}
             sx={{
@@ -169,7 +169,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#25CDE6",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -194,7 +194,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#25CDE6",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -219,7 +219,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#25CDE6",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -250,7 +250,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#25CDE6",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -259,7 +259,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
           >
             🔍 Occurrence
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#25CDE6", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -293,15 +293,15 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#25CDE6",
                   },
                 }}
               />
@@ -317,15 +317,15 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#25CDE6",
                   },
                 }}
               />
@@ -340,7 +340,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#25CDE6",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -349,7 +349,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
           >
             ⚡ Action
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#25CDE6", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -370,6 +370,9 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 label="CA Action"
                 name="proc_esc_act_ca"
                 value={formData.proc_esc_act_ca}
+                multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
+                minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
+                maxRows={6}
                 onChange={handleChange}
                 size="small"
                 sx={{
@@ -377,15 +380,15 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#25CDE6",
                   },
                 }}
               />
@@ -395,21 +398,24 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 name="proc_esc_act_pa"
                 value={formData.proc_esc_act_pa}
                 onChange={handleChange}
+                multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
+                minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
+                maxRows={6}
                 size="small"
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#25CDE6",
                   },
                 }}
               />
@@ -424,7 +430,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#25CDE6",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -433,7 +439,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
           >
             ✍️ Sign Off
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#25CDE6", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -467,15 +473,15 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#25CDE6",
                   },
                 }}
               />
@@ -491,15 +497,15 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                     borderRadius: 1.5,
                     backgroundColor: "#fafbff",
                     "&:hover fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                     },
                     "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
+                      borderColor: "#25CDE6",
                       borderWidth: 2,
                     },
                   },
                   "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
+                    color: "#25CDE6",
                   },
                 }}
               />
@@ -537,7 +543,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background: "linear-gradient(135deg, #25CDE6 0%, #C0ECF3 100%)",
             textTransform: "none",
             fontSize: "1rem",
             fontWeight: 600,
