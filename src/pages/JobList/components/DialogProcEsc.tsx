@@ -85,13 +85,13 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
       borderRadius: 1.5,
       backgroundColor: "#fafbff", // สีพื้นหลัง
       "& .MuiOutlinedInput-input": {
-        color: "#487D4D", // สีข้อความ
+        color: "#949393", // สีข้อความ
       },
       "&:hover fieldset": {
-        borderColor: "#487D4D",
+        borderColor: "#949393",
       },
       "&.Mui-focused fieldset": {
-        borderColor: "#487D4D",
+        borderColor: "#949393",
         borderWidth: 2,
       },
     },
@@ -99,7 +99,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
       color: "#69746A", // สี label ปกติ
     },
     "& .MuiInputLabel-root.Mui-focused": {
-      color: "#487D4D", // สี label เวลาสนใจ (focused)
+      color: "#949393", // สี label เวลาสนใจ (focused)
     },
   };
 
