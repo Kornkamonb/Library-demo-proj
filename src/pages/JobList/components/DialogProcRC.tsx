@@ -106,10 +106,20 @@ export default function DialogProcRC({
       onClose={onClose}
       maxWidth="lg"
       fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: 3,
-          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: "36px", // 👈 มุมโค้งใหญ่ชัดเจน
+            overflow: "hidden", // 👈 บังคับให้เนื้อหาข้างในไม่ล้นมุม
+            backgroundColor: "#fff",
+            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+          },
+        },
+        backdrop: {
+          sx: {
+            backgroundColor: "rgba(0, 0, 0, 0.45)",
+            backdropFilter: "blur(3px)",
+          },
         },
       }}
     >
@@ -481,7 +491,7 @@ export default function DialogProcRC({
             borderRadius: 2,
             boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
             "&:hover": {
-              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
+              background: "linear-gradient(135deg, #FFB701 0%, #FFB701 100%)",
               boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
             },
           }}

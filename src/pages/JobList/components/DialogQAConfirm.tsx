@@ -89,16 +89,26 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
       onClose={onClose}
       maxWidth="md"
       fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: 3,
-          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: "36px", // 👈 มุมโค้งใหญ่ชัดเจน
+            overflow: "hidden", // 👈 บังคับให้เนื้อหาข้างในไม่ล้นมุม
+            backgroundColor: "#fff",
+            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+          },
+        },
+        backdrop: {
+          sx: {
+            backgroundColor: "rgba(0, 0, 0, 0.45)",
+            backdropFilter: "blur(3px)",
+          },
         },
       }}
     >
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: "linear-gradient(60deg, #6D1112 0%, #F8B7B8 100%)",
           color: "white",
           py: 2.5,
           fontSize: "1.25rem",
@@ -151,7 +161,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                 sx={{
                   fontWeight: 700,
                   mb: 1,
-                  color: "#667eea",
+                  color: "#6D1112",
                   fontSize: "0.95rem",
                   display: "flex",
                   alignItems: "center",
@@ -179,7 +189,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                 sx={{
                   fontWeight: 700,
                   mb: 1,
-                  color: "#667eea",
+                  color: "#6D1112",
                   fontSize: "0.95rem",
                   display: "flex",
                   alignItems: "center",
@@ -219,7 +229,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                 sx={{
                   fontWeight: 700,
                   mb: 1,
-                  color: "#667eea",
+                  color: "#6D1112",
                   fontSize: "0.95rem",
                   display: "flex",
                   alignItems: "center",
@@ -272,7 +282,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background: "linear-gradient(60deg, #6D1112 0%, #F8B7B8 100%)",
             textTransform: "none",
             fontSize: "1rem",
             fontWeight: 600,
@@ -281,7 +291,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
             borderRadius: 2,
             boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
             "&:hover": {
-              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
+              background: "linear-gradient(60deg, #6D1112 0%, #6D1112 100%)",
               boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
             },
           }}

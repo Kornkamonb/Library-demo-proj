@@ -83,7 +83,7 @@ const JobList = () => {
         if (value) {
           const formattedValue = <p>A1_QA_Claim_{value}</p>;
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+            <span style={{ fontWeight: 500, color: "#0734FF" }}>
               {formattedValue}
             </span>
           );
@@ -134,7 +134,7 @@ const JobList = () => {
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD ");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+            <span style={{ fontWeight: 500, color: "#0734FF" }}>
               {formattedTime}
             </span>
           );
@@ -178,7 +178,7 @@ const JobList = () => {
                 sx={{
                   fontWeight: 600,
                   fontSize: "0.875rem",
-                  color: value ? "#1e88e5" : "text.disabled",
+                  color: value ? "#0734FF" : "text.disabled",
                   letterSpacing: "0.3px",
                 }}
               >
@@ -233,7 +233,7 @@ const JobList = () => {
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm ");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+            <span style={{ fontWeight: 500, color: "#0734FF" }}>
               {formattedTime}
             </span>
           );
@@ -245,10 +245,10 @@ const JobList = () => {
                 size="small"
                 onClick={() => handleOpenRCDialog(params.row)}
                 sx={{
-                  backgroundColor: "#e8f5e9",
+                  backgroundColor: "#E2E2E2",
                   borderRadius: "16px",
                   "&:hover": {
-                    backgroundColor: "#c8e6c9",
+                    backgroundColor: "#BDBDBD",
                   },
                 }}
               >
@@ -271,7 +271,7 @@ const JobList = () => {
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm ");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+            <span style={{ fontWeight: 500, color: "#0734FF" }}>
               {formattedTime}
             </span>
           );
@@ -282,10 +282,10 @@ const JobList = () => {
               size="small"
               onClick={() => handleOpenESCDialog(params.row)}
               sx={{
-                backgroundColor: "#e8f5e9",
+                backgroundColor: "#E2E2E2",
                 borderRadius: "16px",
                 "&:hover": {
-                  backgroundColor: "#c8e6c9",
+                  backgroundColor: "#BDBDBD",
                 },
               }}
             >
@@ -308,7 +308,7 @@ const JobList = () => {
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+            <span style={{ fontWeight: 500, color: "#0734FF" }}>
               {formattedTime}
             </span>
           );
@@ -319,10 +319,10 @@ const JobList = () => {
               size="small"
               onClick={() => handleOpenConfirmDialog(params.row)}
               sx={{
-                backgroundColor: "#e8f5e9",
+                backgroundColor: "#E2E2E2",
                 borderRadius: "16px",
                 "&:hover": {
-                  backgroundColor: "#c8e6c9",
+                  backgroundColor: "#BDBDBD",
                 },
               }}
             >
@@ -345,7 +345,7 @@ const JobList = () => {
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+            <span style={{ fontWeight: 500, color: "#0734FF" }}>
               {formattedTime}
             </span>
           );
@@ -356,10 +356,10 @@ const JobList = () => {
               size="small"
               onClick={() => handleOpenApprovalDialog(params.row)}
               sx={{
-                backgroundColor: "#e8f5e9",
+                backgroundColor: "#E2E2E2",
                 borderRadius: "16px",
                 "&:hover": {
-                  backgroundColor: "#c8e6c9",
+                  backgroundColor: "#BDBDBD",
                 },
               }}
             >
@@ -382,7 +382,7 @@ const JobList = () => {
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
           return (
-            <span style={{ fontWeight: 500, color: "#1e88e5" }}>
+            <span style={{ fontWeight: 500, color: "#0734FF" }}>
               {formattedTime}
             </span>
           );
@@ -393,10 +393,10 @@ const JobList = () => {
               size="small"
               onClick={() => handleOpenVerifyDialog(params.row)}
               sx={{
-                backgroundColor: "#e8f5e9",
+                backgroundColor: "#E2E2E2",
                 borderRadius: "16px",
                 "&:hover": {
-                  backgroundColor: "#c8e6c9",
+                  backgroundColor: "#BDBDBD",
                 },
               }}
             >

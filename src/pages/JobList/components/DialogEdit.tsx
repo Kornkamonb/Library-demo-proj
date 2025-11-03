@@ -117,13 +117,13 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
       borderRadius: 1.5,
       backgroundColor: "#fafbff", // สีพื้นหลัง
       "& .MuiOutlinedInput-input": {
-        color: "#487D4D", // สีข้อความ
+        color: "#1D4165", // สีข้อความ
       },
       "&:hover fieldset": {
-        borderColor: "#487D4D",
+        borderColor: "#1D4165",
       },
       "&.Mui-focused fieldset": {
-        borderColor: "#487D4D",
+        borderColor: "#1D4165",
         borderWidth: 2,
       },
     },
@@ -131,7 +131,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
       color: "#69746A", // สี label ปกติ
     },
     "& .MuiInputLabel-root.Mui-focused": {
-      color: "#487D4D", // สี label เวลาสนใจ (focused)
+      color: "#1D4165", // สี label เวลาสนใจ (focused)
     },
   };
 
@@ -141,17 +141,27 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
       onClose={onClose}
       fullWidth
       maxWidth="lg"
-      PaperProps={{
-        sx: {
-          borderRadius: 3,
-          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: "36px", // 👈 มุมโค้งใหญ่ชัดเจน
+            overflow: "hidden", // 👈 บังคับให้เนื้อหาข้างในไม่ล้นมุม
+            backgroundColor: "#fff",
+            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+          },
+        },
+        backdrop: {
+          sx: {
+            backgroundColor: "rgba(0, 0, 0, 0.45)",
+            backdropFilter: "blur(3px)",
+          },
         },
       }}
     >
       {/* Title */}
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: "linear-gradient(135deg, #21558A 0%, #C3D5E7 100%)",
           color: "white",
           py: 2.5,
           fontSize: "1.25rem",
@@ -194,7 +204,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#21558A",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -203,7 +213,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           >
             📄 Doc Info
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#21558A", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -263,7 +273,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#21558A",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -272,7 +282,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           >
             📊 Claim Info
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#21558A", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -359,7 +369,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#21558A",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -382,7 +392,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#21558A",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -405,7 +415,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#667eea",
+                    color: "#21558A",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -434,7 +444,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#21558A",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -443,7 +453,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           >
             🔧 Optional
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#21558A", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -507,7 +517,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#667eea",
+              color: "#21558A",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -516,7 +526,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           >
             🛡️ Containment
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#667eea", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#21558A", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
@@ -588,7 +598,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            background: "linear-gradient(135deg, #508DC9 0%, #C3D5E7 100%)",
             textTransform: "none",
             fontSize: "1rem",
             fontWeight: 600,
@@ -597,7 +607,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
             borderRadius: 2,
             boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
             "&:hover": {
-              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
+              background: "linear-gradient(135deg, #21558A 0%, #21558A 100%)",
               boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
             },
           }}
