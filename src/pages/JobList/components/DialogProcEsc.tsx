@@ -107,7 +107,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
     <Dialog
       open={open}
       onClose={onClose}
-      maxWidth="md"
+      maxWidth="lg"
       fullWidth
       PaperProps={{
         sx: {
