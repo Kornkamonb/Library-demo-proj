@@ -80,6 +80,28 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
     onSubmit(formData);
     onClose();
   };
+  const textFieldStyles = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 1.5,
+      backgroundColor: "#fafbff", // สีพื้นหลัง
+      "& .MuiOutlinedInput-input": {
+        color: "#487D4D", // สีข้อความ
+      },
+      "&:hover fieldset": {
+        borderColor: "#487D4D",
+      },
+      "&.Mui-focused fieldset": {
+        borderColor: "#487D4D",
+        borderWidth: 2,
+      },
+    },
+    "& .MuiInputLabel-root": {
+      color: "#69746A", // สี label ปกติ
+    },
+    "& .MuiInputLabel-root.Mui-focused": {
+      color: "#487D4D", // สี label เวลาสนใจ (focused)
+    },
+  };
 
   return (
     <Dialog
@@ -288,22 +310,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 value={formData.proc_esc}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#25CDE6",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#25CDE6",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#25CDE6",
-                  },
-                }}
+                sx={textFieldStyles}
               />
               <TextField
                 fullWidth
@@ -312,22 +319,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 value={formData.proc_esc_desc}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#25CDE6",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#25CDE6",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#25CDE6",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </Box>
           </Box>
@@ -375,22 +367,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 maxRows={6}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#25CDE6",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#25CDE6",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#25CDE6",
-                  },
-                }}
+                sx={textFieldStyles}
               />
               <TextField
                 fullWidth
@@ -402,22 +379,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
                 maxRows={6}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#25CDE6",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#25CDE6",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#25CDE6",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </Box>
           </Box>
@@ -468,22 +430,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 value={formData.proc_esc_act_by}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#25CDE6",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#25CDE6",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#25CDE6",
-                  },
-                }}
+                sx={textFieldStyles}
               />
               <TextField
                 fullWidth
@@ -492,22 +439,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 value={formData.proc_esc_act_apprv}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#25CDE6",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#25CDE6",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#25CDE6",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </Box>
           </Box>

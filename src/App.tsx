@@ -42,7 +42,7 @@ function App() {
       MuiPaper: {
         styleOverrides: {
           root: {
-            border: `1px solid ${themeColors["base-300"] || "#e5e7eb"}`,
+            border: `0px solid ${themeColors["base-300"] || "#e5e7eb"}`,
           },
         },
       },

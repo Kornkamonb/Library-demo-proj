@@ -49,6 +49,29 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
     }
   };
 
+  const textFieldStyles = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 1.5,
+      backgroundColor: "#fafbff", // สีพื้นหลัง
+      "& .MuiOutlinedInput-input": {
+        color: "#487D4D", // สีข้อความ
+      },
+      "&:hover fieldset": {
+        borderColor: "#487D4D",
+      },
+      "&.Mui-focused fieldset": {
+        borderColor: "#487D4D",
+        borderWidth: 2,
+      },
+    },
+    "& .MuiInputLabel-root": {
+      color: "#69746A", // สี label ปกติ
+    },
+    "& .MuiInputLabel-root.Mui-focused": {
+      color: "#487D4D", // สี label เวลาสนใจ (focused)
+    },
+  };
+
   return (
     <Dialog
       open={open}
@@ -112,22 +135,27 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("car_no")}
               fullWidth
               size="small"
+              sx={textFieldStyles}
             />
-            <TextField
-              label="Action Distribution"
-              value={localForm.action_distribution}
-              onChange={handleChange("action_distribution")}
-              multiline
-              rows={4}
-              fullWidth
-              size="small"
-            />
+            <div className="col-span-2">
+              <TextField
+                label="Action Distribution"
+                value={localForm.action_distribution}
+                onChange={handleChange("action_distribution")}
+                multiline
+                rows={4}
+                fullWidth
+                size="small"
+                sx={textFieldStyles}
+              />
+            </div>
             <TextField
               label="HCA No"
               value={localForm.hca_no}
               onChange={handleChange("hca_no")}
               fullWidth
               size="small"
+              sx={textFieldStyles}
             />
             <TextField
               label="Distribute To"
@@ -135,6 +163,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("distri_to")}
               fullWidth
               size="small"
+              sx={textFieldStyles}
             />
             <TextField
               label="Issue Date"
@@ -144,6 +173,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               fullWidth
               size="small"
               InputLabelProps={{ shrink: true }}
+              sx={textFieldStyles}
             />
           </Box>
         </Box>
@@ -187,6 +217,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               fullWidth
               size="small"
               InputLabelProps={{ shrink: true }}
+              sx={textFieldStyles}
             />
             <TextField
               label="Responsible DRI"
@@ -194,6 +225,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("resp_dri")}
               fullWidth
               size="small"
+              sx={textFieldStyles}
             />
             <TextField
               label="Finish Date"
@@ -203,6 +235,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               fullWidth
               size="small"
               InputLabelProps={{ shrink: true }}
+              sx={textFieldStyles}
             />
             <TextField
               label="Note Result"
@@ -212,6 +245,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               rows={2}
               fullWidth
               size="small"
+              sx={textFieldStyles}
             />
           </Box>
         </Box>
@@ -251,6 +285,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               value={localForm.approve_by}
               onChange={handleChange("approve_by")}
               fullWidth
+              sx={textFieldStyles}
               size="small"
             />
             <TextField
@@ -261,6 +296,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               fullWidth
               size="small"
               InputLabelProps={{ shrink: true }}
+              sx={textFieldStyles}
             />
           </Box>
         </Box>

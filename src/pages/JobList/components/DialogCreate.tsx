@@ -99,17 +99,23 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
   const textFieldStyles = {
     "& .MuiOutlinedInput-root": {
       borderRadius: 1.5,
-      backgroundColor: "#fafbff",
+      backgroundColor: "#fafbff", // สีพื้นหลัง
+      "& .MuiOutlinedInput-input": {
+        color: "#487D4D", // สีข้อความ
+      },
       "&:hover fieldset": {
-        borderColor: "#2AE0AA",
+        borderColor: "#487D4D",
       },
       "&.Mui-focused fieldset": {
-        borderColor: "#2AE0AA",
+        borderColor: "#487D4D",
         borderWidth: 2,
       },
     },
+    "& .MuiInputLabel-root": {
+      color: "#69746A", // สี label ปกติ
+    },
     "& .MuiInputLabel-root.Mui-focused": {
-      color: "#2AE0AA",
+      color: "#487D4D", // สี label เวลาสนใจ (focused)
     },
   };
 
@@ -119,17 +125,27 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
       onClose={onClose}
       fullWidth
       maxWidth="lg"
-      PaperProps={{
-        sx: {
-          borderRadius: 3,
-          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: "36px", // 👈 มุมโค้งใหญ่ชัดเจน
+            overflow: "hidden", // 👈 บังคับให้เนื้อหาข้างในไม่ล้นมุม
+            backgroundColor: "#fff",
+            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+          },
+        },
+        backdrop: {
+          sx: {
+            backgroundColor: "rgba(0, 0, 0, 0.45)",
+            backdropFilter: "blur(3px)",
+          },
         },
       }}
     >
       {/* Title */}
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #2AE0AA 0%, #094331 100%)",
+          background: "linear-gradient(135deg, #487D4D 0%, #A8D4AC 100%)",
           color: "white",
           py: 2.5,
           fontSize: "1.25rem",
@@ -145,13 +161,28 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           sx={{
             backgroundColor: "rgba(255, 255, 255, 0.2)",
             px: 1.5,
-            py: 0.5,
+            py: 1.5,
+            color: "#ffffff",
+
             borderRadius: 1.5,
             fontSize: "0.9rem",
             fontWeight: 700,
           }}
         >
-          ➕
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
         </Box>
         Create QA Claim Record
       </DialogTitle>
@@ -172,7 +203,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#2AE0AA",
+              color: "#487D4D",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -181,14 +212,14 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           >
             📄 Doc Info
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#2AE0AA", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
             sx={{
               p: 3,
               borderRadius: 2,
-              border: "1px solid #e0e7ff",
+              border: "1px solid #487D4D",
               backgroundColor: "white",
               transition: "all 0.3s ease",
               "&:hover": {
@@ -241,7 +272,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#2AE0AA",
+              color: "#487D4D",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -250,14 +281,14 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           >
             📊 Claim Info
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#2AE0AA", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
             sx={{
               p: 3,
               borderRadius: 2,
-              border: "1px solid #e0e7ff",
+              border: "1px solid #487D4D",
               backgroundColor: "white",
               transition: "all 0.3s ease",
               "&:hover": {
@@ -337,7 +368,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#2AE0AA",
+                    color: "#487D4D",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -360,7 +391,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#2AE0AA",
+                    color: "#487D4D",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -383,7 +414,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#2AE0AA",
+                    color: "#487D4D",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -412,7 +443,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#2AE0AA",
+              color: "#487D4D",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -421,14 +452,14 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           >
             🔧 Optional
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#2AE0AA", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
             sx={{
               p: 3,
               borderRadius: 2,
-              border: "1px solid #e0e7ff",
+              border: "1px solid #487D4D",
               backgroundColor: "white",
               transition: "all 0.3s ease",
               "&:hover": {
@@ -485,7 +516,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#2AE0AA",
+              color: "#487D4D",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -494,18 +525,18 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           >
             🛡️ Containment
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#2AE0AA", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
             sx={{
               p: 3,
               borderRadius: 2,
-              border: "1px solid #e0e7ff",
+              border: "1px solid #487D4D",
               backgroundColor: "white",
               transition: "all 0.3s ease",
               "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+                boxShadow: "0 4px 12px rgb(168, 212, 172)",
               },
             }}
           >
@@ -566,17 +597,17 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #2AE0AA 0%, #094331 100%)",
+            background: "linear-gradient(135deg, #487D4D 0%, #A8D4AC 100%)",
             textTransform: "none",
             fontSize: "1rem",
             fontWeight: 600,
             px: 3,
             py: 1,
             borderRadius: 2,
-            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
+            boxShadow: "0 4px 12px rgb(250, 252, 251)",
             "&:hover": {
-              background: "linear-gradient(135deg, #5568d3 0%, #63408a 100%)",
-              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+              background: "linear-gradient(135deg, #FAFEFA 0%, #FAFEFA 100%)",
+              boxShadow: "0 6px 16px rgb(250, 252, 251)",
             },
           }}
         >

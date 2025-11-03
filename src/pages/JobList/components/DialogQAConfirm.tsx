@@ -60,6 +60,28 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
     onClose();
   };
   const maxSize = "10MB";
+  const textFieldStyles = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 1.5,
+      backgroundColor: "#fafbff", // สีพื้นหลัง
+      "& .MuiOutlinedInput-input": {
+        color: "#487D4D", // สีข้อความ
+      },
+      "&:hover fieldset": {
+        borderColor: "#487D4D",
+      },
+      "&.Mui-focused fieldset": {
+        borderColor: "#487D4D",
+        borderWidth: 2,
+      },
+    },
+    "& .MuiInputLabel-root": {
+      color: "#69746A", // สี label ปกติ
+    },
+    "& .MuiInputLabel-root.Mui-focused": {
+      color: "#487D4D", // สี label เวลาสนใจ (focused)
+    },
+  };
 
   return (
     <Dialog
@@ -144,23 +166,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                 label="QA Confirm By"
                 value={formData.qa_confirm_by}
                 onChange={handleChange("qa_confirm_by")}
-                sx={{
-                  mt: 0,
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#667eea",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </div>
 
@@ -200,23 +206,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                 label="8D Report Attach"
                 value={formData.qa_8d_report_att}
                 onChange={handleChange("qa_8d_report_att")}
-                sx={{
-                  mt: 0,
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#667eea",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </div>
 
@@ -246,23 +236,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                 label="QA Confirm Remark"
                 value={formData.qa_confirm_remark}
                 onChange={handleChange("qa_confirm_remark")}
-                sx={{
-                  mt: 0,
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#667eea",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </div>
           </div>

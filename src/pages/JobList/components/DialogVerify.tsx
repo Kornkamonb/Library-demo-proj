@@ -56,6 +56,29 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
     onClose();
   };
 
+  const textFieldStyles = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 1.5,
+      backgroundColor: "#fafbff", // สีพื้นหลัง
+      "& .MuiOutlinedInput-input": {
+        color: "#487D4D", // สีข้อความ
+      },
+      "&:hover fieldset": {
+        borderColor: "#487D4D",
+      },
+      "&.Mui-focused fieldset": {
+        borderColor: "#487D4D",
+        borderWidth: 2,
+      },
+    },
+    "& .MuiInputLabel-root": {
+      color: "#69746A", // สี label ปกติ
+    },
+    "& .MuiInputLabel-root.Mui-focused": {
+      color: "#487D4D", // สี label เวลาสนใจ (focused)
+    },
+  };
+
   return (
     <Dialog
       open={open}
@@ -139,23 +162,7 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
                 label="Verify Reference Document"
                 value={formData.verify_ref_doc}
                 onChange={handleChange("verify_ref_doc")}
-                sx={{
-                  mt: 0,
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#667eea",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </div>
 
@@ -185,23 +192,7 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
                 label="Verify Remark"
                 value={formData.verify_remark}
                 onChange={handleChange("verify_remark")}
-                sx={{
-                  mt: 0,
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#667eea",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#667eea",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#667eea",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </div>
           </div>

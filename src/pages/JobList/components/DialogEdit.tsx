@@ -115,17 +115,23 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
   const textFieldStyles = {
     "& .MuiOutlinedInput-root": {
       borderRadius: 1.5,
-      backgroundColor: "#fafbff",
+      backgroundColor: "#fafbff", // สีพื้นหลัง
+      "& .MuiOutlinedInput-input": {
+        color: "#487D4D", // สีข้อความ
+      },
       "&:hover fieldset": {
-        borderColor: "#667eea",
+        borderColor: "#487D4D",
       },
       "&.Mui-focused fieldset": {
-        borderColor: "#667eea",
+        borderColor: "#487D4D",
         borderWidth: 2,
       },
     },
+    "& .MuiInputLabel-root": {
+      color: "#69746A", // สี label ปกติ
+    },
     "& .MuiInputLabel-root.Mui-focused": {
-      color: "#667eea",
+      color: "#487D4D", // สี label เวลาสนใจ (focused)
     },
   };
 

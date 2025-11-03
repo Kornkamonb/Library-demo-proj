@@ -77,6 +77,29 @@ export default function DialogProcRC({
     onSubmit(formData);
   };
 
+  const textFieldStyles = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 1.5,
+      backgroundColor: "#fafbff", // สีพื้นหลัง
+      "& .MuiOutlinedInput-input": {
+        color: "#487D4D", // สีข้อความ
+      },
+      "&:hover fieldset": {
+        borderColor: "#487D4D",
+      },
+      "&.Mui-focused fieldset": {
+        borderColor: "#487D4D",
+        borderWidth: 2,
+      },
+    },
+    "& .MuiInputLabel-root": {
+      color: "#69746A", // สี label ปกติ
+    },
+    "& .MuiInputLabel-root.Mui-focused": {
+      color: "#487D4D", // สี label เวลาสนใจ (focused)
+    },
+  };
+
   return (
     <Dialog
       open={open}
@@ -284,22 +307,7 @@ export default function DialogProcRC({
                 value={formData.proc_rc}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#FFB701",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#FFB701",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#FFB701",
-                  },
-                }}
+                sx={textFieldStyles}
               />
               <TextField
                 fullWidth
@@ -308,22 +316,7 @@ export default function DialogProcRC({
                 value={formData.proc_rc_desc}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#FFB701",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#FFB701",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#FFB701",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </Box>
           </Box>
@@ -371,22 +364,7 @@ export default function DialogProcRC({
                 minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
                 maxRows={6}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#FFB701",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#FFB701",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#FFB701",
-                  },
-                }}
+                sx={textFieldStyles}
               />
               <TextField
                 fullWidth
@@ -398,22 +376,7 @@ export default function DialogProcRC({
                 multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
                 minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
                 maxRows={6}
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#FFB701",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#FFB701",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#FFB701",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </Box>
           </Box>
@@ -464,22 +427,7 @@ export default function DialogProcRC({
                 value={formData.proc_rc_act_by}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#FFB701",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#FFB701",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#FFB701",
-                  },
-                }}
+                sx={textFieldStyles}
               />
               <TextField
                 fullWidth
@@ -488,22 +436,7 @@ export default function DialogProcRC({
                 value={formData.proc_rc_act_apprv}
                 onChange={handleChange}
                 size="small"
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 1.5,
-                    backgroundColor: "#fafbff",
-                    "&:hover fieldset": {
-                      borderColor: "#FFB701",
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: "#FFB701",
-                      borderWidth: 2,
-                    },
-                  },
-                  "& .MuiInputLabel-root.Mui-focused": {
-                    color: "#FFB701",
-                  },
-                }}
+                sx={textFieldStyles}
               />
             </Box>
           </Box>
