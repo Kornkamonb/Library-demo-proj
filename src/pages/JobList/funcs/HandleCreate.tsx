@@ -39,8 +39,14 @@ export const handleCreate = async (formData: any) => {
         showConfirmButton: false,
       });
 
+      const newId = response.data.data.id; // <-- id ที่ API ส่งมา
       const tableData = await GetDataTable();
-      return { success: true, data: tableData };
+
+      return {
+        success: true,
+        data: tableData,
+        id: newId,
+      };
     } else {
       Swal.fire({
         icon: "error",

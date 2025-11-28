@@ -8,6 +8,7 @@ import { handleUpdateVerify } from "../funcs/HandleUpdateVerify";
 import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv";
 import { handleUpdateHCA } from "../funcs/HandleUpdateHCA";
 import { handleEditJob } from "../funcs/HandleEditJob";
+import { uploadFile } from "../funcs/HandleUpload";
 
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
@@ -107,14 +108,14 @@ export const UseFeature = () => {
     setOpenDialogCreate(false);
   };
 
-  const handleSubmitDialogCreate = async (data: any) => {
-    const result = await handleCreate(data);
-    if (result.success) {
-      await fetchTableData();
-      handleCloseDialogCreate();
-      setFormData(initialFormState);
-    }
-  };
+  // const handleSubmitDialogCreate = async (data: any) => {
+  //   const result = await handleCreate(data);
+  //   if (result.success) {
+  //     await fetchTableData();
+  //     handleCloseDialogCreate();
+  //     setFormData(initialFormState);
+  //   }
+  // };
 
   const handleOpenDialogHCA = (row: any) => {
     setSelectedRow(row);
@@ -259,6 +260,37 @@ export const UseFeature = () => {
     }
   };
 
+  const handleUpload = async (id: string, file: File) => {
+    const result = await uploadFile(id, file);
+    console.log("Upload result:", result);
+  };
+
+  const handleSubmitDialogCreate = async (data: any) => {
+    const response = await handleCreate(data);
+    if (response.success && response.id) {
+      await fetchTableData();
+      handleCloseDialogCreate();
+      setFormData(initialFormState);
+
+      return response.id; // ใช้ id ที่ส่งกลับมา
+    }
+
+    return null;
+  };
+
+  const handleCreateAndUpload = async (formData: any, file: File | null) => {
+    const newId = await handleSubmitDialogCreate(formData);
+
+    if (!newId) {
+      console.log("Create failed");
+      return;
+    }
+
+    if (file) {
+      await handleUpload(newId, file);
+    }
+  };
+
   return {
     tableData,
     tableDataLoading,
@@ -310,5 +342,7 @@ export const UseFeature = () => {
     handleSubmitDialogHCA,
     handleCloseDialogHCA,
     formHCA,
+    handleUpload,
+    handleCreateAndUpload,
   };
 };

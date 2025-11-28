@@ -36,7 +36,7 @@ interface QAUpdateData {
 interface QAUpdateDialogProps {
   open: boolean;
   onClose: () => void;
-  onSubmit: (data: QAUpdateData) => void;
+  onSubmit: (formData: any, file: File | null) => void;
   defaultData?: Partial<QAUpdateData>;
 }
 
@@ -94,7 +94,12 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
     (field: keyof QAUpdateData) => (e: React.ChangeEvent<HTMLInputElement>) =>
       setFormData((prev) => ({ ...prev, [field]: e.target.value }));
 
-  const handleSubmit = () => onSubmit(formData);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const handleSubmit = () => onSubmit(formData, selectedFile);
+
+  const handleRemoveFile = () => {
+    setSelectedFile(null);
+  };
 
   const textFieldStyles = {
     "& .MuiOutlinedInput-root": {
@@ -142,7 +147,6 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
         },
       }}
     >
-      {/* Title */}
       <DialogTitle
         sx={{
           background: "linear-gradient(135deg, #487D4D 0%, #A8D4AC 100%)",
@@ -187,7 +191,6 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
         Create QA Claim Record
       </DialogTitle>
 
-      {/* Content */}
       <DialogContent
         dividers
         sx={{
@@ -489,6 +492,78 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                   margin="dense"
                   sx={textFieldStyles}
                 />
+
+                {/* FILE UPLOAD COMPONENT */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-semibold text-[#487D4D]">
+                    Upload Attachment
+                  </label>
+
+                  {/* Input Hidden */}
+                  <input
+                    id="fileUpload"
+                    type="file"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0] ?? null;
+                      setSelectedFile(file);
+                    }}
+                  />
+
+                  {/* Stylish Select Button */}
+                  <label
+                    htmlFor="fileUpload"
+                    className="cursor-pointer px-4 py-2 bg-[#487D4D] text-white rounded-lg hover:bg-[#3a6c40] w-fit transition-all"
+                  >
+                    Choose File
+                  </label>
+
+                  {/* File Preview */}
+                  {selectedFile && (
+                    <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
+                      <div className="flex items-center gap-2">
+                        {/* File Icon */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          stroke="#487D4D"
+                          strokeWidth="2"
+                          className="flex-shrink-0"
+                        >
+                          <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-4-4z" />
+                          <polyline points="14 2 14 8 20 8" />
+                        </svg>
+
+                        <span className="text-sm text-gray-700 truncate max-w-[180px]">
+                          {selectedFile.name}
+                        </span>
+                      </div>
+
+                      {/* Delete Button */}
+                      <button
+                        onClick={handleRemoveFile}
+                        className="p-1 rounded-full hover:bg-red-200 transition"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="red"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <line x1="18" y1="6" x2="6" y2="18" />
+                          <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
               <div className="col-span-2">
                 <TextField
@@ -597,17 +672,20 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #487D4D 0%, #A8D4AC 100%)",
+            background: "linear-gradient(135deg, #A8D4AC 0%, #A8D4AC 100%)",
             textTransform: "none",
             fontSize: "1rem",
             fontWeight: 600,
+            color: "#487D4D",
             px: 3,
             py: 1,
             borderRadius: 2,
             boxShadow: "0 4px 12px rgb(250, 252, 251)",
             "&:hover": {
-              background: "linear-gradient(135deg, #FAFEFA 0%, #FAFEFA 100%)",
+              background: "linear-gradient(135deg, #487D4D 0%, #487D4D 100%)",
               boxShadow: "0 6px 16px rgb(250, 252, 251)",
+
+              color: "#FFFF",
             },
           }}
         >

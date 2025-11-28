@@ -66,7 +66,8 @@ const JobList = () => {
     openDialogHRC,
     handleOpenDialogHCA,
     handleCloseDialogHCA,
-
+    handleUpload,
+    handleCreateAndUpload,
     formHCA,
   } = UseFeature();
 
@@ -168,11 +169,7 @@ const JobList = () => {
               gap: 1,
             }}
           >
-            {/* Date Display with Modern Design */}
             <Box>
-              {/* Calendar Icon */}
-
-              {/* Date Text */}
               <Typography
                 variant="body2"
                 sx={{
@@ -186,7 +183,6 @@ const JobList = () => {
               </Typography>
             </Box>
 
-            {/* Edit Button with Modern Hover Effect */}
             <IconButton
               aria-label="edit"
               size="small"
@@ -224,7 +220,7 @@ const JobList = () => {
     {
       field: "proc_rc_date",
       headerName: "Proc RC",
-      minWidth: 120,
+      minWidth: 130,
       headerAlign: "center",
       align: "center",
       renderCell: (params) => {
@@ -516,7 +512,7 @@ const JobList = () => {
           <DialogCreate
             open={openDialogCreate}
             onClose={handleCloseDialogCreate}
-            onSubmit={handleSubmitDialogCreate}
+            onSubmit={handleCreateAndUpload}
             defaultData={formData}
           />
         )}
@@ -541,8 +537,8 @@ const JobList = () => {
         <DialogHCAReport
           open={openDialogHRC}
           onClose={handleCloseDialogHCA}
-          formData={formHCA} // ส่งข้อมูล QA เป็นฐานของ HCA
-          selectedRow={selectedRow} // row ที่เลือก (ใช้ใน hook handleUpdateHRC)
+          formData={formHCA}
+          selectedRow={selectedRow}
         />
       </div>
     </>
