@@ -11,7 +11,6 @@ export const handleUpdateQAConfirm = async (row: any, formData: any) => {
     const body = {
       id: Number(row.id),
       qa_confirm_by: formData.qa_confirm_by,
-      qa_8d_report_att: formData.qa_8d_report_att,
       qa_confirm_remark: formData.qa_confirm_remark,
     };
 
