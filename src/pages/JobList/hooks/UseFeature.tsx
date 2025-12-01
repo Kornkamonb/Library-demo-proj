@@ -39,7 +39,6 @@ export const UseFeature = () => {
     rtv_date: "",
     pln_finish_date: "",
     customer: "",
-    photo_att: "",
     sort_yn: "",
     sort_mark: "",
     qa_issue_by: "",

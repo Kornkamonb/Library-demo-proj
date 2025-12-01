@@ -167,9 +167,9 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
       {/* Title */}
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #21558A 0%, #C3D5E7 100%)",
+          background: "linear-gradient(135deg, #80d8ff 0%,#03a9f4 100%)",
           color: "white",
-          py: 2.5,
+          py: 1.5,
           fontSize: "1.25rem",
           fontWeight: 600,
           letterSpacing: "0.5px",
@@ -198,19 +198,19 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
       <DialogContent
         dividers
         sx={{
-          px: 3,
-          py: 3,
+          px: 2,
+          py: 2,
           backgroundColor: "#f8f9fa",
         }}
       >
         {/* Doc Info Section */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 2 }}>
           <Typography
             variant="subtitle1"
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#21558A",
+              color: "#03a9f4",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -219,23 +219,23 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           >
             📄 Doc Info
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#21558A", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 1,
               borderRadius: 2,
-              border: "1px solid #e0e7ff",
+              border: "1px solid #80d8ff",
               backgroundColor: "white",
               transition: "all 0.3s ease",
               "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+                boxShadow: "0 4px 12px rgba(3, 169, 244, 1)",
               },
             }}
           >
-            <div className="grid grid-cols-7 gap-2">
-              <div className="col-span-2">
+            <div className="grid grid-cols-1 md:grid-cols-6  gap-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -246,7 +246,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -257,7 +257,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-3">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -273,13 +273,13 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
         </Box>
 
         {/* Claim Info Section */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 2 }}>
           <Typography
             variant="subtitle1"
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#21558A",
+              color: "#03a9f4",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -288,23 +288,23 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           >
             📊 Claim Info
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#21558A", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 1,
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
               transition: "all 0.3s ease",
               "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+                boxShadow: "0 4px 12px rgba(3, 169, 244, 1)",
               },
             }}
           >
-            <div className="grid grid-cols-7 gap-2">
-              <div className="col-span-2">
+            <div className="grid md:grid-cols-6  gap-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -315,7 +315,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -326,7 +326,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-3">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -337,7 +337,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -348,7 +348,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -359,7 +359,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-3">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -370,12 +370,12 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <Typography
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#21558A",
+                    color: "#03a9f4",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -393,12 +393,12 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <Typography
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#21558A",
+                    color: "#03a9f4",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -416,12 +416,12 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-3">
+              <div className="md: col-span-3 lg:col-span-2">
                 <Typography
                   variant="caption"
                   sx={{
                     fontWeight: 600,
-                    color: "#21558A",
+                    color: "#03a9f4",
                     textTransform: "uppercase",
                     letterSpacing: "0.5px",
                     fontSize: "0.7rem",
@@ -444,13 +444,13 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
         </Box>
 
         {/* Optional Section */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 2 }}>
           <Typography
             variant="subtitle1"
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#21558A",
+              color: "#03a9f4",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -459,23 +459,23 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           >
             🔧 Optional
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#21558A", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 1,
               borderRadius: 2,
-              border: "1px solid #e0e7ff",
+              border: "1px solid #03a9f4",
               backgroundColor: "white",
-              transition: "all 0.3s ease",
+              transition: "all 0.5s ease",
               "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+                boxShadow: "0 4px 12px rgba(3, 169, 244, 1)",
               },
             }}
           >
-            <div className="grid grid-cols-7 gap-2">
-              <div className="col-span-2">
+            <div className="grid grid-cols-1 md:grid-cols-6  gap-2">
+              <div className="md:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -486,93 +486,90 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="col-span-3">
-                <TextField
-                  fullWidth
-                  size="small"
-                  label="PHOTO ATT"
-                  value={formData.photo_att}
-                  onChange={handleChange("photo_att")}
-                  margin="dense"
-                  sx={textFieldStyles}
-                />
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-semibold text-[#487D4D]">
-                    Upload Attachment
-                  </label>
-
-                  {/* Input Hidden */}
-                  <input
-                    id="fileUpload"
-                    type="file"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0] ?? null;
-                      setSelectedFile(file);
-                    }}
-                  />
-
-                  {/* Stylish Select Button */}
-                  <label
-                    htmlFor="fileUpload"
-                    className="cursor-pointer px-4 py-2 bg-[#487D4D] text-white rounded-lg hover:bg-[#3a6c40] w-fit transition-all"
-                  >
-                    Choose File
-                  </label>
+              <div className="col-span-1 md:col-span-4">
+                <div className="grid md:grid-cols-4 lg:grid-cols-3 gap-2 mt-2">
+                  <div className="flex justify-end gap-2">
+                    <input
+                      id="fileUpload"
+                      type="file"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0] ?? null;
+                        setSelectedFile(file);
+                      }}
+                    />
+                    <label
+                      htmlFor="fileUpload"
+                      className="flex items-center justify-center gap-2
+                       px-3 py-1
+                       bg-gradient-to-r
+                       from-sky-500 to-sky-500
+                       hover:from-sky-300 hover:to-sky-300
+                       text-white font-semibold
+                       cursor-pointer
+                       rounded-lg shadow-md
+                       transition-all duration-300
+                       hover:scale-105 hover:shadow-lg hover:text-black
+                       focus:outline-none focus:ring-2 focus:ring-sky-900 "
+                    >
+                      Choose File
+                    </label>
+                  </div>
 
                   {/* File Preview */}
-                  {selectedFile && (
-                    <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
-                      <div className="flex items-center gap-2">
-                        {/* File Icon */}
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="18"
-                          height="18"
-                          fill="none"
-                          stroke="#487D4D"
-                          strokeWidth="2"
-                          className="flex-shrink-0"
-                        >
-                          <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-4-4z" />
-                          <polyline points="14 2 14 8 20 8" />
-                        </svg>
+                  <div className="md:col-span-3 lg:col-span-2">
+                    {selectedFile && (
+                      <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
+                        <div className="flex items-center gap-2 flex-1 min-w-0">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="18"
+                            fill="none"
+                            stroke="#03a9f4"
+                            strokeWidth="2"
+                            className="flex-shrink-0"
+                          >
+                            <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-4-4z" />
+                            <polyline points="14 2 14 8 20 8" />
+                          </svg>
 
-                        <span className="text-sm text-gray-700 truncate max-w-[180px]">
-                          {selectedFile.name}
-                        </span>
+                          <span className="text-sm text-gray-700 truncate flex-1 min-w-0">
+                            {selectedFile.name}
+                          </span>
+                        </div>
+
+                        {/* Delete Button */}
+                        <button
+                          onClick={handleRemoveFile}
+                          className="p-1 rounded-full hover:bg-red-200 transition"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="red"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                          </svg>
+                        </button>
                       </div>
-
-                      {/* Delete Button */}
-                      <button
-                        onClick={handleRemoveFile}
-                        className="p-1 rounded-full hover:bg-red-200 transition"
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="red"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <line x1="18" y1="6" x2="6" y2="18" />
-                          <line x1="6" y1="6" x2="18" y2="18" />
-                        </svg>
-                      </button>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </div>
-              <div className="col-span-2">
+              <div className="md:col-span-2 lg:col-span-1 ">
                 <TextField
                   select
                   fullWidth
                   size="small"
-                  label="SORT YN"
+                  label="SORT"
                   value={formData.sort_yn}
                   onChange={handleChange("sort_yn")}
                   margin="dense"
@@ -593,7 +590,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#21558A",
+              color: "#03a9f4",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -602,23 +599,23 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           >
             🛡️ Containment
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#21558A", borderWidth: 1.5 }} />
+          <Divider sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }} />
           <Box
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 1,
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
               transition: "all 0.3s ease",
               "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+                boxShadow: "0 4px 12px rgba(3, 169, 244, 1)",
               },
             }}
           >
-            <div className="grid grid-cols-7 gap-2">
-              <div className="col-span-2">
+            <div className="grid md:grid-cols-6  gap-2">
+              <div className="md: col-span-3 lg:col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -663,8 +660,10 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
             px: 3,
             py: 1,
             borderRadius: 2,
+            transition: "all 0.5s ease",
             "&:hover": {
               backgroundColor: "#f3f4f6",
+              transform: "scale(1.05)",
             },
           }}
         >
@@ -674,17 +673,28 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #508DC9 0%, #C3D5E7 100%)",
-            textTransform: "none",
-            fontSize: "1rem",
-            fontWeight: 600,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 2,
             px: 3,
             py: 1,
-            borderRadius: 2,
-            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
+            background: "linear-gradient(to right, #03a9f4, #03a9f4)", // lime-600
+            color: "#fff",
+            fontWeight: 600,
+            cursor: "pointer",
+            borderRadius: "8px",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+            transition: "all 0.5s ease",
             "&:hover": {
-              background: "linear-gradient(135deg, #21558A 0%, #21558A 100%)",
-              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+              background: "linear-gradient(to right, #80d8ff,#80d8ff)", // lime-300
+              transform: "scale(1.05)",
+              boxShadow: "0 6px 16px rgba(0,0,0,0.2)",
+              color: "#000",
+            },
+            "&:focus": {
+              outline: "none",
+              boxShadow: "0 0 0 2px #80d8ff", // lime-900
             },
           }}
         >

@@ -23,7 +23,6 @@ export const handleEditJob = async (row: any, formData: any) => {
       rtv_date: formData.rtv_date,
       pln_finish_date: formData.pln_finish_date,
       customer: formData.customer,
-      photo_att: formData.photo_att,
       sort_yn: formData.sort_yn,
       sort_mark: formData.sort_mark,
       qa_issue_by: formData.qa_issue_by,
