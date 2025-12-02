@@ -22,7 +22,6 @@ const DynamicAutocomplete = ({
 }: AutocompleteProps) => {
   const safeOptions = Array.isArray(options) ? options : [];
 
-  // ✅ ให้ selectedOption รองรับทั้ง string และ object
   const selectedOption =
     safeOptions.find((opt) => {
       if (typeof opt === "string") return opt === value;

@@ -55,6 +55,12 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
       setFormData({ ...formData, [field]: event.target.value });
     };
 
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
+  const handleRemoveFile = () => {
+    setSelectedFile(null);
+  };
+
   const handleSubmit = () => {
     onSubmit(formData);
     onClose();
@@ -138,8 +144,8 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
       <DialogContent
         dividers
         sx={{
-          px: 3,
-          py: 3,
+          px: 2,
+          py: 2,
           backgroundColor: "#f8f9fa",
         }}
       >
@@ -147,20 +153,19 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
           component={Paper}
           elevation={0}
           sx={{
-            p: 3,
+            p: 2,
             borderRadius: 2,
             border: "1px solid #e0e7ff",
             backgroundColor: "white",
           }}
         >
-          <div className="grid grid-cols-2 gap-4">
-            {/* Confirm By */}
-            <div>
+          <div className="grid grid-cols-2 ">
+            <div className="col-span-2">
               <Typography
                 variant="subtitle1"
                 sx={{
                   fontWeight: 700,
-                  mb: 1,
+
                   color: "#6D1112",
                   fontSize: "0.95rem",
                   display: "flex",
@@ -180,10 +185,8 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
               />
             </div>
 
-            <div></div>
-
             {/* 8D Report Attach */}
-            <div>
+            <div className="col-span-2">
               <Typography
                 variant="subtitle1"
                 sx={{
@@ -195,6 +198,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                   alignItems: "center",
                   gap: 0.5,
                   flexWrap: "wrap",
+                  mt: 2,
                 }}
               >
                 📎 8D report attach
@@ -210,17 +214,95 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                   }}
                 />
               </Typography>
-              <TextField
+              {/* <TextField
                 fullWidth
                 margin="normal"
                 label="8D Report Attach"
                 value={formData.qa_8d_report_att}
                 onChange={handleChange("qa_8d_report_att")}
                 sx={textFieldStyles}
-              />
-            </div>
+              /> */}
+              <div className="grid grid-cols-1  gap-2">
+                <div className="col-span-1 ">
+                  <div className=" gap-2">
+                    <div className="flex justify-start gap-2 ">
+                      <input
+                        id="fileUpload"
+                        type="file"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0] ?? null;
+                          setSelectedFile(file);
+                        }}
+                      />
+                      <label
+                        htmlFor="fileUpload"
+                        className="flex items-center justify-center gap-2
+                              px-3 py-1
+                              bg-gradient-to-r
+                              from-red-600 to-red-600
+                              hover:from-red-300 hover:to-red-300
+                              text-white font-semibold
+                              cursor-pointer
+                              rounded-lg shadow-md
+                              transition-all duration-300
+                              hover:scale-105 hover:shadow-lg hover:text-black
+                              focus:outline-none focus:ring-2 focus:ring-red-900 mb-2 "
+                      >
+                        Choose File
+                      </label>
+                    </div>
 
-            <div></div>
+                    {/* File Preview */}
+                    <div className="md:col-span-3 lg:col-span-2">
+                      {selectedFile && (
+                        <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
+                          <div className="flex items-center gap-2 flex-1 min-w-0">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="18"
+                              height="18"
+                              fill="none"
+                              stroke="#487D4D"
+                              strokeWidth="2"
+                              className="flex-shrink-0"
+                            >
+                              <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-4-4z" />
+                              <polyline points="14 2 14 8 20 8" />
+                            </svg>
+
+                            <span className="text-sm text-gray-700 truncate flex-1 min-w-0">
+                              {selectedFile.name}
+                            </span>
+                          </div>
+
+                          {/* Delete Button */}
+                          <button
+                            onClick={handleRemoveFile}
+                            className="p-1 rounded-full hover:bg-red-200 transition"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="red"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <line x1="18" y1="6" x2="6" y2="18" />
+                              <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             {/* Remark */}
             <div className="col-span-2">
@@ -228,12 +310,13 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                 variant="subtitle1"
                 sx={{
                   fontWeight: 700,
-                  mb: 1,
+
                   color: "#6D1112",
                   fontSize: "0.95rem",
                   display: "flex",
                   alignItems: "center",
                   gap: 0.5,
+                  mt: 2,
                 }}
               >
                 💬 Remark :

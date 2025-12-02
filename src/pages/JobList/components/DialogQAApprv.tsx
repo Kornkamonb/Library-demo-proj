@@ -148,8 +148,8 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
       <DialogContent
         dividers
         sx={{
-          px: 3,
-          py: 3,
+          px: 2,
+          py: 2,
           backgroundColor: "#f8f9fa",
         }}
       >
@@ -157,7 +157,7 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
           component={Paper}
           elevation={0}
           sx={{
-            p: 3,
+            p: 2,
             borderRadius: 2,
             border: "1px solid #e0e7ff",
             backgroundColor: "white",

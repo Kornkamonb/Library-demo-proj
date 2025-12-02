@@ -107,15 +107,6 @@ export const UseFeature = () => {
     setOpenDialogCreate(false);
   };
 
-  // const handleSubmitDialogCreate = async (data: any) => {
-  //   const result = await handleCreate(data);
-  //   if (result.success) {
-  //     await fetchTableData();
-  //     handleCloseDialogCreate();
-  //     setFormData(initialFormState);
-  //   }
-  // };
-
   const handleOpenDialogHCA = (row: any) => {
     setSelectedRow(row);
     setFormHCA({ ...initialFormHCA, id_smart_qa_claim_header: Number(row.id) }); // ใส่ค่าเริ่มต้นให้ dialog
@@ -270,10 +261,8 @@ export const UseFeature = () => {
       await fetchTableData();
       handleCloseDialogCreate();
       setFormData(initialFormState);
-
-      return response.id; // ใช้ id ที่ส่งกลับมา
+      return response.id;
     }
-
     return null;
   };
 

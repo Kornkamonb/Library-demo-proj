@@ -78,15 +78,28 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
       onClose={onClose}
       maxWidth="lg"
       fullWidth
-      PaperProps={{
-        sx: { borderRadius: 3, boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)" },
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: "36px", // 👈 มุมโค้งใหญ่ชัดเจน
+            overflow: "hidden", // 👈 บังคับให้เนื้อหาข้างในไม่ล้นมุม
+            backgroundColor: "#fff",
+            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+          },
+        },
+        backdrop: {
+          sx: {
+            backgroundColor: "rgba(0, 0, 0, 0.45)",
+            backdropFilter: "blur(3px)",
+          },
+        },
       }}
     >
       <DialogTitle
         sx={{
           background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
           color: "white",
-          py: 2.5,
+          py: 2,
           fontSize: "1.25rem",
           fontWeight: 600,
           letterSpacing: "0.5px",
@@ -95,9 +108,9 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
         HCA Report {formData?.id ? `- ID: ${formData.id}` : ""}
       </DialogTitle>
 
-      <DialogContent dividers sx={{ px: 3, py: 3, backgroundColor: "#f8f9fa" }}>
+      <DialogContent dividers sx={{ px: 2, py: 2, backgroundColor: "#f8f9fa" }}>
         {/* Register Section */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 2 }}>
           <Typography
             variant="subtitle1"
             sx={{
@@ -179,7 +192,7 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
         </Box>
 
         {/* Response Section */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 2 }}>
           <Typography
             variant="subtitle1"
             sx={{
@@ -234,7 +247,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("finish_date")}
               fullWidth
               size="small"
-              InputLabelProps={{ shrink: true }}
               sx={textFieldStyles}
             />
             <TextField
@@ -295,7 +307,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
               onChange={handleChange("approve_date")}
               fullWidth
               size="small"
-              InputLabelProps={{ shrink: true }}
               sx={textFieldStyles}
             />
           </Box>
