@@ -118,7 +118,7 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
     >
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #413C86 0%, #B7B6C7 100%)",
+          background: "linear-gradient(135deg, #916FFF 20%,#440BFD 80%)",
           color: "white",
           py: 2.5,
           fontSize: "1.25rem",
@@ -362,7 +362,9 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
             px: 3,
             py: 1,
             borderRadius: 2,
+            transition: "all 0.3s ease",
             "&:hover": {
+              transform: "scale(1.2)",
               backgroundColor: "#f3f4f6",
             },
           }}
@@ -373,16 +375,18 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #413C86 0%, #B7B6C7 100%)",
+            background: "linear-gradient(135deg, #916FFF 0%, #916FFF 100%)",
             textTransform: "none",
             fontSize: "1rem",
             fontWeight: 600,
             px: 3,
             py: 1,
-            borderRadius: 2,
+            borderRadius: 3,
+            transition: "all 0.3s ease",
             boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
             "&:hover": {
-              background: "linear-gradient(135deg, #413C86 0%, #413C86 100%)",
+              background: "linear-gradient(135deg, #440BFD 0%, #440BFD 100%)",
+              transform: "scale(1.2)",
               boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
             },
           }}

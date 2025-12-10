@@ -104,7 +104,7 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
     >
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #65376E 0%, #E4D3E6 100%)",
+          background: "linear-gradient(135deg, #E18BF8 20%,#CD34F8 80%)",
           color: "white",
           py: 2.5,
           fontSize: "1.25rem",
@@ -134,8 +134,8 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
       <DialogContent
         dividers
         sx={{
-          px: 3,
-          py: 3,
+          px: 2,
+          py: 2,
           backgroundColor: "#f8f9fa",
         }}
       >
@@ -143,13 +143,13 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
           component={Paper}
           elevation={0}
           sx={{
-            p: 3,
+            p: 2,
             borderRadius: 2,
             border: "1px solid #e0e7ff",
             backgroundColor: "white",
           }}
         >
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2  gap-4">
             {/* Verify Reference Document */}
             <div>
               <Typography
@@ -226,8 +226,10 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
             fontWeight: 500,
             px: 3,
             py: 1,
+            transition: "all 0.3s ease",
             borderRadius: 2,
             "&:hover": {
+              transform: "scale(1.2)",
               backgroundColor: "#f3f4f6",
             },
           }}
@@ -238,16 +240,18 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #65376E 0%, #E4D3E6 100%)",
+            background: "linear-gradient(135deg,  #E18BF8 0%,  #E18BF8 100%)",
             textTransform: "none",
             fontSize: "1rem",
             fontWeight: 600,
             px: 3,
             py: 1,
             borderRadius: 2,
+            transition: "all 0.3s ease",
             boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
             "&:hover": {
-              background: "linear-gradient(135deg, #65376E 0%, #65376E 100%)",
+              background: "linear-gradient(135deg, #CD34F8 0%, #CD34F8 100%)",
+              transform: "scale(1.2)",
               boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
             },
           }}
