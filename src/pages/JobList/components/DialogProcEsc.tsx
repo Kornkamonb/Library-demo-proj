@@ -183,19 +183,13 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
           <Paper
             elevation={0}
             sx={{
-              p: 3,
+              p: 2,
               backgroundColor: "white",
               borderRadius: 2,
               border: "1px solid #e0e7ff",
             }}
           >
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 3,
-              }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-3">
               <Box>
                 <Typography
                   variant="caption"
@@ -271,7 +265,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                   {formData.area || "-"}
                 </Typography>
               </Box>
-            </Box>
+            </div>
           </Paper>
         </Box>
 
@@ -296,7 +290,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 2,
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
@@ -306,13 +300,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
               },
             }}
           >
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
-                gap: 2.5,
-              }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 space-y-2">
               <TextField
                 fullWidth
                 label="Proc ESC"
@@ -331,7 +319,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 size="small"
                 sx={textFieldStyles}
               />
-            </Box>
+            </div>
           </Box>
         </Box>
 
@@ -356,7 +344,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 2,
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
@@ -416,7 +404,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 2,
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
@@ -426,13 +414,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
               },
             }}
           >
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
-                gap: 2.5,
-              }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 space-y-2">
               <TextField
                 fullWidth
                 label="Action By"
@@ -451,7 +433,7 @@ const DialogProcEsc: React.FC<QAProcEscDialogProps> = ({
                 size="small"
                 sx={textFieldStyles}
               />
-            </Box>
+            </div>
           </Box>
         </Box>
       </DialogContent>

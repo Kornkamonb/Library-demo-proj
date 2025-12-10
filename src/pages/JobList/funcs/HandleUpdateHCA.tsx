@@ -13,7 +13,7 @@ export const handleUpdateHCA = async (formData: any) => {
       id_smart_qa_claim_header: Number(formData.id_smart_qa_claim_header), // ✅ บังคับเป็น number
     };
 
-    const response = await axios.post(url, payload);
+    const response = await axios.patch(url, payload);
 
     if (response.status === 200 || response.status === 201) {
       Swal.fire({

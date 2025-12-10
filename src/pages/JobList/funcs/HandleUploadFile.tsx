@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export async function uploadFile(id: string, file: File) {
+export async function uploadConfirm(id: string, file: File) {
   try {
     const formData = new FormData();
     formData.append("id", id);

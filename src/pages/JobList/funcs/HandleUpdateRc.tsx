@@ -18,7 +18,7 @@ export const handleUpdateRc = async (row: any, formData: any) => {
       proc_rc_act_apprv: formData.proc_rc_act_apprv,
     };
 
-    const response = await axios.put(url, body);
+    const response = await axios.patch(url, body);
 
     if (response.status === 200 && response.data?.status === "OK") {
       Swal.fire({

@@ -16,7 +16,7 @@ export const handleUpdateQAApprove = async (row: any, formData: any) => {
       qa_apprv_remark: formData.qa_apprv_remark,
     };
 
-    const response = await axios.put(url, body);
+    const response = await axios.patch(url, body);
 
     if (response.status === 200 && response.data?.status === "OK") {
       Swal.fire({

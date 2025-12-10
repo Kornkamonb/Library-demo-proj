@@ -8,7 +8,8 @@ import { handleUpdateVerify } from "../funcs/HandleUpdateVerify";
 import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv";
 import { handleUpdateHCA } from "../funcs/HandleUpdateHCA";
 import { handleEditJob } from "../funcs/HandleEditJob";
-import { uploadFile } from "../funcs/HandleUpload";
+import { uploadCreate } from "../funcs/HandleUpload";
+import { uploadConfirm } from "../funcs/HandleUploadFile";
 
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
@@ -179,14 +180,6 @@ export const UseFeature = () => {
     setOpenDialogConfirm(false);
   };
 
-  const handleSubmitQAConfirm = async (formData: any) => {
-    console.log("Form Data from DialogQAApproval:", formData);
-    await handleUpdateQAConfirm(selectedRow, formData);
-    setOpenDialogConfirm(false);
-    await fetchTableData();
-    setFormData(initialFormState);
-  };
-
   const handleOpenApprovalDialog = (row: any) => {
     setSelectedRow(row);
     setOpenDialogApproval(true);
@@ -250,8 +243,13 @@ export const UseFeature = () => {
     }
   };
 
-  const handleUpload = async (id: string, file: File) => {
-    const result = await uploadFile(id, file);
+  const handleUploadCreate = async (id: string, file: File) => {
+    const result = await uploadCreate(id, file);
+    console.log("Upload result:", result);
+  };
+
+  const handleUploadConfirm = async (id: string, file: File) => {
+    const result = await uploadConfirm(id, file);
     console.log("Upload result:", result);
   };
 
@@ -275,8 +273,38 @@ export const UseFeature = () => {
     }
 
     if (file) {
-      await handleUpload(newId, file);
+      await handleUploadCreate(newId, file);
     }
+  };
+
+  const handleSubmitQAConfirm = async (formData: any) => {
+    const response = await handleUpdateQAConfirm(selectedRow, formData);
+    if (response.success) {
+      setOpenDialogConfirm(false);
+
+      await fetchTableData();
+      setFormData(initialFormState);
+      return response.id;
+    }
+    return null;
+  };
+
+  const handleSubmitQAConfirmAndUpload = async (
+    formData: any,
+    file: File | null
+  ) => {
+    const newId = await handleSubmitQAConfirm(formData);
+    console.log(">>> newId:", newId);
+
+    if (!newId) {
+      console.log("Create failed");
+      return;
+    }
+
+    if (file) {
+      await handleUploadConfirm(newId, file);
+    }
+    return;
   };
 
   return {
@@ -330,7 +358,8 @@ export const UseFeature = () => {
     handleSubmitDialogHCA,
     handleCloseDialogHCA,
     formHCA,
-    handleUpload,
+    // handleUpload,
     handleCreateAndUpload,
+    handleSubmitQAConfirmAndUpload,
   };
 };

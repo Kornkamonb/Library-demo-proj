@@ -22,7 +22,8 @@ interface QAConfirmData {
 interface QAConfirmDialogProps {
   open: boolean;
   onClose: () => void;
-  onSubmit: (data: QAConfirmData) => void;
+  onSubmit: (data: QAConfirmData, file: File | null) => void;
+
   defaultData?: Partial<QAConfirmData>;
 }
 
@@ -62,7 +63,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
   };
 
   const handleSubmit = () => {
-    onSubmit(formData);
+    onSubmit(formData, selectedFile);
     onClose();
   };
   const maxSize = "10MB";

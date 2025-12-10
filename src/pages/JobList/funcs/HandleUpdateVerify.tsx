@@ -15,7 +15,7 @@ export const handleUpdateVerify = async (row: any, formData: any) => {
       verify_remark: formData.verify_remark,
     };
 
-    const response = await axios.put(url, body);
+    const response = await axios.patch(url, body);
 
     // ✅ ตรวจสอบผลลัพธ์จาก backend
     if (response.status === 200 && response.data?.status === "OK") {

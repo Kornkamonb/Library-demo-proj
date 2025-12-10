@@ -41,7 +41,7 @@ const JobList = () => {
     openDialogConfirm,
     handleOpenConfirmDialog,
     handleCloseConfirmDialog,
-    handleSubmitQAConfirm,
+    handleSubmitQAConfirmAndUpload,
 
     openDialogApproval,
     handleOpenApprovalDialog,
@@ -61,12 +61,12 @@ const JobList = () => {
     openDialogCreate,
     handleClickCreate,
     handleCloseDialogCreate,
-    handleSubmitDialogCreate,
+    // handleSubmitDialogCreate,
     formData,
     openDialogHRC,
     handleOpenDialogHCA,
     handleCloseDialogHCA,
-    handleUpload,
+    // handleUpload,
     handleCreateAndUpload,
     formHCA,
   } = UseFeature();
@@ -368,7 +368,7 @@ const JobList = () => {
 
     {
       field: "verify_ref_date",
-      headerName: "Verify Ref Date",
+      headerName: "Verify Ref",
       minWidth: 150,
       headerAlign: "center",
       align: "center",
@@ -494,7 +494,7 @@ const JobList = () => {
           <DialogQAConfirm
             open={openDialogConfirm}
             onClose={handleCloseConfirmDialog}
-            onSubmit={handleSubmitQAConfirm}
+            onSubmit={handleSubmitQAConfirmAndUpload}
             defaultData={selectedRow}
           />
         )}

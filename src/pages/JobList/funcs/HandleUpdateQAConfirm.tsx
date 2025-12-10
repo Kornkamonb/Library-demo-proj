@@ -14,7 +14,7 @@ export const handleUpdateQAConfirm = async (row: any, formData: any) => {
       qa_confirm_remark: formData.qa_confirm_remark,
     };
 
-    const response = await axios.put(url, body);
+    const response = await axios.patch(url, body);
 
     if (response.status === 200 && response.data?.status === "OK") {
       Swal.fire({
@@ -26,7 +26,8 @@ export const handleUpdateQAConfirm = async (row: any, formData: any) => {
       });
 
       const tableData = await GetDataTable();
-      return { success: true, data: tableData };
+      const newId = response.data.data[0].id;
+      return { success: true, data: tableData, id: newId };
     }
 
     Swal.fire({

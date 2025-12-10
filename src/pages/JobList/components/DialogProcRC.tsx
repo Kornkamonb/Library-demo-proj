@@ -155,8 +155,8 @@ export default function DialogProcRC({
       <DialogContent
         dividers
         sx={{
-          px: 3,
-          py: 3,
+          px: 2,
+          py: 2,
           backgroundColor: "#f8f9fa",
         }}
       >
@@ -176,23 +176,17 @@ export default function DialogProcRC({
           >
             📊 Claim Information
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }} />
+
           <Paper
             elevation={0}
             sx={{
-              p: 3,
+              p: 2,
               backgroundColor: "white",
               borderRadius: 2,
               border: "1px solid #e0e7ff",
             }}
           >
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 3,
-              }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-3">
               <Box>
                 <Typography
                   variant="caption"
@@ -268,12 +262,11 @@ export default function DialogProcRC({
                   {formData.area || "-"}
                 </Typography>
               </Box>
-            </Box>
+            </div>
           </Paper>
         </Box>
 
-        {/* Occurrence Section */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 2 }}>
           <Typography
             variant="subtitle1"
             sx={{
@@ -293,7 +286,7 @@ export default function DialogProcRC({
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 2,
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
@@ -303,13 +296,7 @@ export default function DialogProcRC({
               },
             }}
           >
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
-                gap: 2.5,
-              }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 space-y-2">
               <TextField
                 fullWidth
                 label="Proc RC"
@@ -328,12 +315,11 @@ export default function DialogProcRC({
                 size="small"
                 sx={textFieldStyles}
               />
-            </Box>
+            </div>
           </Box>
         </Box>
 
-        {/* Action Section */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 2 }}>
           <Typography
             variant="subtitle1"
             sx={{
@@ -353,7 +339,7 @@ export default function DialogProcRC({
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 2,
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
@@ -413,7 +399,7 @@ export default function DialogProcRC({
             component={Paper}
             elevation={0}
             sx={{
-              p: 3,
+              p: 2,
               borderRadius: 2,
               border: "1px solid #e0e7ff",
               backgroundColor: "white",
