@@ -240,7 +240,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
             }}
           >
             <div className="grid grid-cols-1 md:grid-cols-6  gap-2">
-              <div className="md: col-span-3 lg:col-span-2">
+              <div className="md: col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -251,7 +251,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="md: col-span-3 lg:col-span-2">
+              <div className="md: col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -262,7 +262,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   sx={textFieldStyles}
                 />
               </div>
-              <div className="md: col-span-3 lg:col-span-2">
+              <div className="md: col-span-2">
                 <TextField
                   fullWidth
                   size="small"
@@ -310,158 +310,144 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
               <Divider
                 sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }}
               />
-              <Box
-                component={Paper}
-                elevation={0}
-                sx={{
-                  p: 1,
-                  borderRadius: 2,
-                  border: "1px solid #e0e7ff",
-                  backgroundColor: "white",
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    boxShadow: "0 4px 12px rgba(3, 169, 244, 1)",
-                  },
-                }}
-              >
-                <div className="grid md:grid-cols-6  gap-2">
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="PRODUCT NAME"
-                      value={formData.product_name}
-                      onChange={handleChange("product_name")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="APN"
-                      value={formData.apn_no}
-                      onChange={handleChange("apn_no")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="INV LOT CLAIM"
-                      value={formData.inv_lot_claim}
-                      onChange={handleChange("inv_lot_claim")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="DEFECT ITEM"
-                      value={formData.defect_item}
-                      onChange={handleChange("defect_item")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="AREA"
-                      value={formData.area}
-                      onChange={handleChange("area")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="CLAIM FAILURE"
-                      value={formData.claim_failure}
-                      onChange={handleChange("claim_failure")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        fontWeight: 600,
-                        color: "#03a9f4",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.5px",
-                        fontSize: "0.7rem",
-                      }}
-                    >
-                      Claim Date
-                    </Typography>
-                    <TextField
-                      fullWidth
-                      size="small"
-                      type="date"
-                      value={formData.claim_date}
-                      onChange={handleChange("claim_date")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        fontWeight: 600,
-                        color: "#03a9f4",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.5px",
-                        fontSize: "0.7rem",
-                      }}
-                    >
-                      RTV Date
-                    </Typography>
-                    <TextField
-                      fullWidth
-                      size="small"
-                      type="date"
-                      value={formData.rtv_date}
-                      onChange={handleChange("rtv_date")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        fontWeight: 600,
-                        color: "#03a9f4",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.5px",
-                        fontSize: "0.7rem",
-                      }}
-                    >
-                      Plan Finish Date
-                    </Typography>
-                    <TextField
-                      fullWidth
-                      size="small"
-                      type="date"
-                      value={formData.pln_finish_date}
-                      onChange={handleChange("pln_finish_date")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
+
+              <div className="grid md:grid-cols-6  gap-2">
+                <div className="md: col-span-3 lg:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="PRODUCT NAME"
+                    value={formData.product_name}
+                    onChange={handleChange("product_name")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
                 </div>
-              </Box>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="APN"
+                    value={formData.apn_no}
+                    onChange={handleChange("apn_no")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="INV LOT CLAIM"
+                    value={formData.inv_lot_claim}
+                    onChange={handleChange("inv_lot_claim")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="DEFECT ITEM"
+                    value={formData.defect_item}
+                    onChange={handleChange("defect_item")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="AREA"
+                    value={formData.area}
+                    onChange={handleChange("area")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="CLAIM FAILURE"
+                    value={formData.claim_failure}
+                    onChange={handleChange("claim_failure")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      fontWeight: 600,
+                      color: "#03a9f4",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.5px",
+                      fontSize: "0.7rem",
+                    }}
+                  >
+                    Claim Date
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    type="date"
+                    value={formData.claim_date}
+                    onChange={handleChange("claim_date")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      fontWeight: 600,
+                      color: "#03a9f4",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.5px",
+                      fontSize: "0.7rem",
+                    }}
+                  >
+                    RTV Date
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    type="date"
+                    value={formData.rtv_date}
+                    onChange={handleChange("rtv_date")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      fontWeight: 600,
+                      color: "#03a9f4",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.5px",
+                      fontSize: "0.7rem",
+                    }}
+                  >
+                    Plan Finish Date
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    type="date"
+                    value={formData.pln_finish_date}
+                    onChange={handleChange("pln_finish_date")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+              </div>
             </Box>
           </AccordionDetails>
         </Accordion>
@@ -499,47 +485,34 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
               <Divider
                 sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }}
               />
-              <Box
-                component={Paper}
-                elevation={0}
-                sx={{
-                  p: 1,
-                  borderRadius: 2,
-                  border: "1px solid #03a9f4",
-                  backgroundColor: "white",
-                  transition: "all 0.5s ease",
-                  "&:hover": {
-                    boxShadow: "0 4px 12px rgba(3, 169, 244, 1)",
-                  },
-                }}
-              >
-                <div className="grid grid-cols-1 md:grid-cols-6  gap-2">
-                  <div className="md:col-span-2">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="CUSTOMER"
-                      value={formData.customer}
-                      onChange={handleChange("customer")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="col-span-1 md:col-span-4">
-                    <div className="grid md:grid-cols-4 lg:grid-cols-3 gap-2 mt-2">
-                      <div className="flex justify-end gap-2">
-                        <input
-                          id="fileUpload"
-                          type="file"
-                          className="hidden"
-                          onChange={(e) => {
-                            const file = e.target.files?.[0] ?? null;
-                            setSelectedFile(file);
-                          }}
-                        />
-                        <label
-                          htmlFor="fileUpload"
-                          className="flex items-center justify-center gap-2
+
+              <div className="grid grid-cols-1 md:grid-cols-6  gap-2">
+                <div className="md:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="CUSTOMER"
+                    value={formData.customer}
+                    onChange={handleChange("customer")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+                <div className="col-span-1 md:col-span-4">
+                  <div className="grid md:grid-cols-4 lg:grid-cols-3 gap-2 mt-2">
+                    <div className="flex justify-end gap-2">
+                      <input
+                        id="fileUpload"
+                        type="file"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0] ?? null;
+                          setSelectedFile(file);
+                        }}
+                      />
+                      <label
+                        htmlFor="fileUpload"
+                        className="flex items-center justify-center gap-2
                        px-3 py-1
                        bg-gradient-to-r
                        from-sky-500 to-sky-500
@@ -550,76 +523,75 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                        transition-all duration-300
                        hover:scale-105 hover:shadow-lg hover:text-black
                        focus:outline-none focus:ring-2 focus:ring-sky-900 "
-                        >
-                          Choose File
-                        </label>
-                      </div>
+                      >
+                        Choose File
+                      </label>
+                    </div>
 
-                      {/* File Preview */}
-                      <div className="md:col-span-3 lg:col-span-2">
-                        {selectedFile && (
-                          <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
-                            <div className="flex items-center gap-2 flex-1 min-w-0">
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="18"
-                                height="18"
-                                fill="none"
-                                stroke="#03a9f4"
-                                strokeWidth="2"
-                                className="flex-shrink-0"
-                              >
-                                <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-4-4z" />
-                                <polyline points="14 2 14 8 20 8" />
-                              </svg>
-
-                              <span className="text-sm text-gray-700 truncate flex-1 min-w-0">
-                                {selectedFile.name}
-                              </span>
-                            </div>
-
-                            {/* Delete Button */}
-                            <button
-                              onClick={handleRemoveFile}
-                              className="p-1 rounded-full hover:bg-red-200 transition"
+                    {/* File Preview */}
+                    <div className="md:col-span-3 lg:col-span-2">
+                      {selectedFile && (
+                        <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
+                          <div className="flex items-center gap-2 flex-1 min-w-0">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="18"
+                              height="18"
+                              fill="none"
+                              stroke="#03a9f4"
+                              strokeWidth="2"
+                              className="flex-shrink-0"
                             >
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="14"
-                                height="14"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="red"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <line x1="18" y1="6" x2="6" y2="18" />
-                                <line x1="6" y1="6" x2="18" y2="18" />
-                              </svg>
-                            </button>
+                              <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-4-4z" />
+                              <polyline points="14 2 14 8 20 8" />
+                            </svg>
+
+                            <span className="text-sm text-gray-700 truncate flex-1 min-w-0">
+                              {selectedFile.name}
+                            </span>
                           </div>
-                        )}
-                      </div>
+
+                          {/* Delete Button */}
+                          <button
+                            onClick={handleRemoveFile}
+                            className="p-1 rounded-full hover:bg-red-200 transition"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="red"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <line x1="18" y1="6" x2="6" y2="18" />
+                              <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
-                  <div className="md:col-span-2 lg:col-span-1 ">
-                    <TextField
-                      select
-                      fullWidth
-                      size="small"
-                      label="SORT"
-                      value={formData.sort_yn}
-                      onChange={handleChange("sort_yn")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    >
-                      <MenuItem value="Y">Y</MenuItem>
-                      <MenuItem value="N">N</MenuItem>
-                    </TextField>
-                  </div>
                 </div>
-              </Box>
+                <div className="md:col-span-2 lg:col-span-1 ">
+                  <TextField
+                    select
+                    fullWidth
+                    size="small"
+                    label="SORT"
+                    value={formData.sort_yn}
+                    onChange={handleChange("sort_yn")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  >
+                    <MenuItem value="Y">Y</MenuItem>
+                    <MenuItem value="N">N</MenuItem>
+                  </TextField>
+                </div>
+              </div>
             </Box>
           </AccordionDetails>
         </Accordion>
@@ -656,45 +628,31 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
               <Divider
                 sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }}
               />
-              <Box
-                component={Paper}
-                elevation={0}
-                sx={{
-                  p: 1,
-                  borderRadius: 2,
-                  border: "1px solid #e0e7ff",
-                  backgroundColor: "white",
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    boxShadow: "0 4px 12px rgba(3, 169, 244, 1)",
-                  },
-                }}
-              >
-                <div className="grid md:grid-cols-6  gap-2">
-                  <div className="md: col-span-3 lg:col-span-2">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="SORT MARK"
-                      value={formData.sort_mark}
-                      onChange={handleChange("sort_mark")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
-                  <div className="col-span-5">
-                    <TextField
-                      fullWidth
-                      size="small"
-                      label="QA ISSUE BY"
-                      value={formData.qa_issue_by}
-                      onChange={handleChange("qa_issue_by")}
-                      margin="dense"
-                      sx={textFieldStyles}
-                    />
-                  </div>
+
+              <div className="grid md:grid-cols-6  gap-2">
+                <div className="md: col-span-3 lg:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="SORT MARK"
+                    value={formData.sort_mark}
+                    onChange={handleChange("sort_mark")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
                 </div>
-              </Box>
+                <div className="md: col-span-3 lg:col-span-2">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="QA ISSUE BY"
+                    value={formData.qa_issue_by}
+                    onChange={handleChange("qa_issue_by")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  />
+                </div>
+              </div>
             </Box>
           </AccordionDetails>
         </Accordion>
