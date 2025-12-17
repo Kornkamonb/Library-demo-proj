@@ -26,6 +26,7 @@ export const handleEditJob = async (row: any, formData: any) => {
       sort_yn: formData.sort_yn,
       sort_mark: formData.sort_mark,
       qa_issue_by: formData.qa_issue_by,
+      hide_yn: formData.hide_yn,
     };
 
     const response = await axios.patch(url, body);

@@ -43,6 +43,7 @@ export const UseFeature = () => {
     sort_yn: "",
     sort_mark: "",
     qa_issue_by: "",
+    hide_yn: "",
   };
   const [formData, setFormData] = useState(initialFormState);
 

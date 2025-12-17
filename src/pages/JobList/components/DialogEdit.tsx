@@ -12,7 +12,11 @@ import {
   Box,
   Divider,
   Paper,
+  Checkbox,
 } from "@mui/material";
+import { FormControlLabel } from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -38,6 +42,7 @@ interface QAUpdateData {
   sort_yn: string;
   sort_mark: string;
   qa_issue_by: string;
+  hide_yn: string;
 }
 
 interface QAUpdateDialogProps {
@@ -78,7 +83,15 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
     sort_yn: defaultData.sort_yn ?? "",
     sort_mark: defaultData.sort_mark ?? "",
     qa_issue_by: defaultData.qa_issue_by ?? "",
+    hide_yn: defaultData.hide_yn ?? "N",
   });
+
+  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({
+      ...prev,
+      hide_yn: event.target.checked ? "Y" : "N",
+    }));
+  };
 
   useEffect(() => {
     if (open) {
@@ -107,6 +120,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
         sort_yn: defaultData.sort_yn ?? "",
         sort_mark: defaultData.sort_mark ?? "",
         qa_issue_by: defaultData.qa_issue_by ?? "",
+        hide_yn: defaultData.hide_yn ?? "N",
       });
     }
   }, [open, defaultData]);
@@ -197,6 +211,32 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
           ✏️
         </Box>
         Edit QA Claim Record Job ID : A1_QA_Claim_{formData.id || "-"}
+        <FormControlLabel
+          label=""
+          sx={{
+            ".MuiFormControlLabel-label": {
+              fontWeight: 600,
+              color: "#03a9f4", // เขียวเข้ม
+            },
+          }}
+          control={
+            <Checkbox
+              checked={formData.hide_yn === "Y"}
+              onChange={handleCheckboxChange}
+              icon={<RadioButtonUncheckedIcon />}
+              checkedIcon={<CheckCircleIcon />}
+              sx={{
+                color: "#80d8ff", // สีตอนยังไม่ติ๊ก
+                "&.Mui-checked": {
+                  color: "#03a9f4", // สีตอนติ๊ก
+                },
+                "& .MuiSvgIcon-root": {
+                  color: "inherit", // บังคับให้ icon ใช้สีเดียวกับ checkbox
+                },
+              }}
+            />
+          }
+        />
       </DialogTitle>
 
       {/* Content */}

@@ -9,10 +9,12 @@ import {
   Button,
   MenuItem,
   Box,
+  Checkbox,
   Divider,
-  Paper,
 } from "@mui/material";
-
+import { FormControlLabel } from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
@@ -36,6 +38,7 @@ interface QAUpdateData {
   sort_yn: string;
   sort_mark: string;
   qa_issue_by: string;
+  hide_yn: string;
 }
 
 interface QAUpdateDialogProps {
@@ -69,7 +72,15 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
     sort_yn: defaultData.sort_yn ?? "",
     sort_mark: defaultData.sort_mark ?? "",
     qa_issue_by: defaultData.qa_issue_by ?? "",
+    hide_yn: defaultData.hide_yn ?? "N",
   });
+
+  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({
+      ...prev,
+      hide_yn: event.target.checked ? "Y" : "N",
+    }));
+  };
 
   useEffect(() => {
     if (open) {
@@ -91,6 +102,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
         sort_yn: defaultData.sort_yn ?? "",
         sort_mark: defaultData.sort_mark ?? "",
         qa_issue_by: defaultData.qa_issue_by ?? "",
+        hide_yn: defaultData.hide_yn ?? "N",
       });
     }
   }, [open, defaultData]);
@@ -193,7 +205,33 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             <line x1="5" y1="12" x2="19" y2="12" />
           </svg>
         </Box>
-        Create QA Claim Record
+        Create QA Claim Record{" "}
+        <FormControlLabel
+          label=""
+          sx={{
+            ".MuiFormControlLabel-label": {
+              fontWeight: 600,
+              color: "#2e7d32", // เขียวเข้ม
+            },
+          }}
+          control={
+            <Checkbox
+              checked={formData.hide_yn === "Y"}
+              onChange={handleCheckboxChange}
+              icon={<RadioButtonUncheckedIcon />}
+              checkedIcon={<CheckCircleIcon />}
+              sx={{
+                color: "#4caf50", // สีตอนยังไม่ติ๊ก
+                "&.Mui-checked": {
+                  color: "#2e7d32", // สีตอนติ๊ก
+                },
+                "& .MuiSvgIcon-root": {
+                  color: "inherit", // บังคับให้ icon ใช้สีเดียวกับ checkbox
+                },
+              }}
+            />
+          }
+        />
       </DialogTitle>
 
       <DialogContent
@@ -256,6 +294,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                 sx={textFieldStyles}
               />
             </div>
+            <div></div>
           </div>
         </Box>
 
