@@ -279,7 +279,13 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
 
         {/* Claim Info Section */}
 
-        <Accordion className="mb-3">
+        <Accordion
+          className="mb-3"
+          sx={{
+            borderRadius: 3, // ปรับความโค้ง (0–24)
+            overflow: "hidden", // สำคัญมาก ไม่งั้นจะไม่โค้ง
+          }}
+        >
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}
             aria-controls="panel1-content"
@@ -462,7 +468,13 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
 
         {/* Optional Section */}
 
-        <Accordion className="mb-3">
+        <Accordion
+          className="mb-3"
+          sx={{
+            borderRadius: 3, // ปรับความโค้ง (0–24)
+            overflow: "hidden", // สำคัญมาก ไม่งั้นจะไม่โค้ง
+          }}
+        >
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}
             aria-controls="panel1-content"
@@ -613,7 +625,13 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
         </Accordion>
 
         {/* Containment Section */}
-        <Accordion className="mb-3">
+        <Accordion
+          className="mb-3"
+          sx={{
+            borderRadius: 3, // ปรับความโค้ง (0–24)
+            overflow: "hidden", // สำคัญมาก ไม่งั้นจะไม่โค้ง
+          }}
+        >
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}
             aria-controls="panel1-content"

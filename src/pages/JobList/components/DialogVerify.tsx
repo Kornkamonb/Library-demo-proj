@@ -247,12 +247,14 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
             px: 3,
             py: 1,
             borderRadius: 2,
+            color: "#000",
             transition: "all 0.3s ease",
             boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
             "&:hover": {
               background: "linear-gradient(135deg, #CD34F8 0%, #CD34F8 100%)",
               transform: "scale(1.2)",
               boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+              color: "#FFFF",
             },
           }}
         >

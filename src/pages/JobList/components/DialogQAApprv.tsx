@@ -268,6 +268,7 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
                   fontWeight: 600,
                   borderRadius: "12px",
                   border: "none",
+
                   cursor:
                     formData.hca_require === "N" || formData.hca_require === ""
                       ? "not-allowed"
@@ -276,7 +277,7 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
                   background:
                     formData.hca_require === "N" || formData.hca_require === ""
                       ? "#e5e7eb"
-                      : "linear-gradient(135deg, #413C86 0%, #B7B6C7 100%)",
+                      : "linear-gradient(135deg, #413C86 0%,   #413C86 100%)",
                   color:
                     formData.hca_require === "N" || formData.hca_require === ""
                       ? "#9ca3af"
@@ -292,9 +293,9 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
                     formData.hca_require !== "N" &&
                     formData.hca_require !== ""
                   ) {
-                    e.currentTarget.style.transform = "scale(1.05)";
+                    e.currentTarget.style.transform = "scale(1.08)";
                     e.currentTarget.style.boxShadow =
-                      "0 6px 16px rgba(102, 126, 234, 0.4)";
+                      "0 6px 16px rgb(196, 123, 228)";
                   }
                 }}
                 onMouseLeave={(e) => {

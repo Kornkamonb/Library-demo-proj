@@ -13,6 +13,11 @@ import {
 } from "@mui/material";
 import Swal from "sweetalert2";
 
+import Accordion from "@mui/material/Accordion";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+
 interface DialogProcRCProps {
   open: boolean;
   onClose: () => void;
@@ -127,7 +132,7 @@ export default function DialogProcRC({
         sx={{
           background: "linear-gradient(135deg, #FFB701 0%, #F5ECA2 100%)",
           color: "white",
-          py: 2.5,
+
           fontSize: "1.25rem",
           fontWeight: 600,
           letterSpacing: "0.5px",
@@ -161,7 +166,7 @@ export default function DialogProcRC({
         }}
       >
         {/* Claim Info Section */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 1.5 }}>
           <Typography
             variant="subtitle1"
             sx={{
@@ -266,177 +271,231 @@ export default function DialogProcRC({
           </Paper>
         </Box>
 
-        <Box sx={{ mb: 2 }}>
-          <Typography
-            variant="subtitle1"
-            sx={{
-              mb: 1.5,
-              fontWeight: 700,
-              color: "#FFB701",
-              fontSize: "1.1rem",
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
-            }}
+        <Accordion
+          className="mb-3"
+          sx={{
+            borderRadius: 3, // ปรับความโค้ง (0–24)
+            overflow: "hidden", // สำคัญมาก ไม่งั้นจะไม่โค้ง
+          }}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls="panel1-content"
+            id="panel1-header"
           >
-            🔍 Occurrence
-          </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }} />
-          <Box
-            component={Paper}
-            elevation={0}
-            sx={{
-              p: 2,
-              borderRadius: 2,
-              border: "1px solid #e0e7ff",
-              backgroundColor: "white",
-              transition: "all 0.3s ease",
-              "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
-              },
-            }}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 space-y-2">
-              <TextField
-                fullWidth
-                label="Proc RC"
-                name="proc_rc"
-                value={formData.proc_rc}
-                onChange={handleChange}
-                size="small"
-                sx={textFieldStyles}
-              />
-              <TextField
-                fullWidth
-                label="Proc RC Description"
-                name="proc_rc_desc"
-                value={formData.proc_rc_desc}
-                onChange={handleChange}
-                size="small"
-                sx={textFieldStyles}
-              />
-            </div>
-          </Box>
-        </Box>
-
-        <Box sx={{ mb: 2 }}>
-          <Typography
-            variant="subtitle1"
-            sx={{
-              mb: 1.5,
-              fontWeight: 700,
-              color: "#FFB701",
-              fontSize: "1.1rem",
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
-            }}
-          >
-            ⚡ Action
-          </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }} />
-          <Box
-            component={Paper}
-            elevation={0}
-            sx={{
-              p: 2,
-              borderRadius: 2,
-              border: "1px solid #e0e7ff",
-              backgroundColor: "white",
-              transition: "all 0.3s ease",
-              "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
-              },
-            }}
-          >
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
-              <TextField
-                fullWidth
-                label="CA Action"
-                name="proc_rc_act_ca"
-                value={formData.proc_rc_act_ca}
-                onChange={handleChange}
-                multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
-                minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
-                maxRows={6}
-                size="small"
-                sx={textFieldStyles}
-              />
-              <TextField
-                fullWidth
-                label="PA Action"
-                name="proc_rc_act_pa"
-                value={formData.proc_rc_act_pa}
-                onChange={handleChange}
-                size="small"
-                multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
-                minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
-                maxRows={6}
-                sx={textFieldStyles}
-              />
-            </Box>
-          </Box>
-        </Box>
-
-        {/* Sign Off Section */}
-        <Box>
-          <Typography
-            variant="subtitle1"
-            sx={{
-              mb: 1.5,
-              fontWeight: 700,
-              color: "#FFB701",
-              fontSize: "1.1rem",
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
-            }}
-          >
-            ✍️ Sign Off
-          </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }} />
-          <Box
-            component={Paper}
-            elevation={0}
-            sx={{
-              p: 2,
-              borderRadius: 2,
-              border: "1px solid #e0e7ff",
-              backgroundColor: "white",
-              transition: "all 0.3s ease",
-              "&:hover": {
-                boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
-              },
-            }}
-          >
-            <Box
+            <Typography
+              variant="subtitle1"
               sx={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
-                gap: 2.5,
+                fontWeight: 700,
+                color: "#FFB701",
+                fontSize: "1.1rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
               }}
             >
-              <TextField
-                fullWidth
-                label="Action By"
-                name="proc_rc_act_by"
-                value={formData.proc_rc_act_by}
-                onChange={handleChange}
-                size="small"
-                sx={textFieldStyles}
+              🔍 Occurrence
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <Box>
+              <Divider
+                sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }}
               />
-              <TextField
-                fullWidth
-                label="Approved By"
-                name="proc_rc_act_apprv"
-                value={formData.proc_rc_act_apprv}
-                onChange={handleChange}
-                size="small"
-                sx={textFieldStyles}
-              />
+              <Box
+                component={Paper}
+                elevation={0}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  border: "1px solid #e0e7ff",
+                  backgroundColor: "white",
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+                  },
+                }}
+              >
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 space-y-2">
+                  <TextField
+                    fullWidth
+                    label="Proc RC"
+                    name="proc_rc"
+                    value={formData.proc_rc}
+                    onChange={handleChange}
+                    size="small"
+                    sx={textFieldStyles}
+                  />
+                  <TextField
+                    fullWidth
+                    label="Proc RC Description"
+                    name="proc_rc_desc"
+                    value={formData.proc_rc_desc}
+                    onChange={handleChange}
+                    size="small"
+                    sx={textFieldStyles}
+                  />
+                </div>
+              </Box>
             </Box>
-          </Box>
-        </Box>
+          </AccordionDetails>
+        </Accordion>
+
+        <Accordion
+          className="mb-3"
+          sx={{
+            borderRadius: 3, // ปรับความโค้ง (0–24)
+            overflow: "hidden", // สำคัญมาก ไม่งั้นจะไม่โค้ง
+          }}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls="panel1-content"
+            id="panel1-header"
+          >
+            <Typography
+              variant="subtitle1"
+              sx={{
+                fontWeight: 700,
+                color: "#FFB701",
+                fontSize: "1.1rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              ⚡ Action
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <Box>
+              <Divider
+                sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }}
+              />
+              <Box
+                component={Paper}
+                elevation={0}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  border: "1px solid #e0e7ff",
+                  backgroundColor: "white",
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+                  },
+                }}
+              >
+                <Box
+                  sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}
+                >
+                  <TextField
+                    fullWidth
+                    label="CA Action"
+                    name="proc_rc_act_ca"
+                    value={formData.proc_rc_act_ca}
+                    onChange={handleChange}
+                    multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
+                    minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
+                    maxRows={6}
+                    size="small"
+                    sx={textFieldStyles}
+                  />
+                  <TextField
+                    fullWidth
+                    label="PA Action"
+                    name="proc_rc_act_pa"
+                    value={formData.proc_rc_act_pa}
+                    onChange={handleChange}
+                    size="small"
+                    multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
+                    minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
+                    maxRows={6}
+                    sx={textFieldStyles}
+                  />
+                </Box>
+              </Box>
+            </Box>
+          </AccordionDetails>
+        </Accordion>
+
+        {/* Sign Off Section */}
+
+        <Accordion
+          className="mb-3"
+          sx={{
+            borderRadius: 3, // ปรับความโค้ง (0–24)
+            overflow: "hidden", // สำคัญมาก ไม่งั้นจะไม่โค้ง
+          }}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls="panel1-content"
+            id="panel1-header"
+          >
+            <Typography
+              variant="subtitle1"
+              sx={{
+                fontWeight: 700,
+                color: "#FFB701",
+                fontSize: "1.1rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              ✍️ Sign Off
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <Box>
+              <Divider
+                sx={{ mb: 2, borderColor: "#FFB701", borderWidth: 1.5 }}
+              />
+              <Box
+                component={Paper}
+                elevation={0}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  border: "1px solid #e0e7ff",
+                  backgroundColor: "white",
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
+                  },
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(2, 1fr)",
+                    gap: 2.5,
+                  }}
+                >
+                  <TextField
+                    fullWidth
+                    label="Action By"
+                    name="proc_rc_act_by"
+                    value={formData.proc_rc_act_by}
+                    onChange={handleChange}
+                    size="small"
+                    sx={textFieldStyles}
+                  />
+                  <TextField
+                    fullWidth
+                    label="Approved By"
+                    name="proc_rc_act_apprv"
+                    value={formData.proc_rc_act_apprv}
+                    onChange={handleChange}
+                    size="small"
+                    sx={textFieldStyles}
+                  />
+                </Box>
+              </Box>
+            </Box>
+          </AccordionDetails>
+        </Accordion>
       </DialogContent>
 
       <DialogActions
@@ -468,17 +527,28 @@ export default function DialogProcRC({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(135deg, #FFB701 0%, #F5ECA2 100%)",
-            textTransform: "none",
-            fontSize: "1rem",
-            fontWeight: 600,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 2,
             px: 3,
             py: 1,
-            borderRadius: 2,
-            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
+            background: "linear-gradient(to right, #FFB701, #FFB701)", // lime-600
+            color: "#fff",
+            fontWeight: 600,
+            cursor: "pointer",
+            borderRadius: "8px",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+            transition: "all 0.4s ease",
             "&:hover": {
-              background: "linear-gradient(135deg, #FFB701 0%, #FFB701 100%)",
-              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+              background: "linear-gradient(to right,  #F5ECA2, #F5ECA2)", // lime-300
+              transform: "scale(1.05)",
+              boxShadow: "0 6px 16px rgba(0,0,0,0.2)",
+              color: "#000",
+            },
+            "&:focus": {
+              outline: "none",
+              boxShadow: "0 0 0 2px  #F5ECA2", // lime-900
             },
           }}
         >

@@ -115,7 +115,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
     >
       <DialogTitle
         sx={{
-          background: "linear-gradient(60deg, #AC6C6C 20%, #6D1112 80%)",
+          background: "linear-gradient(60deg,  #6D1112  20%, #6D1112 80%)",
           color: "white",
           py: 2.5,
           fontSize: "1.25rem",
@@ -369,19 +369,30 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
           onClick={handleSubmit}
           variant="contained"
           sx={{
-            background: "linear-gradient(60deg, #AC6C6C 0%, #AC6C6C 100%)",
-            textTransform: "none",
-            fontSize: "1rem",
-            fontWeight: 600,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 2,
             px: 3,
             py: 1,
+            background: "linear-gradient(to right, #DC0000, #DC0000)", // lime-600
+            color: "#fff",
+
+            fontWeight: 600,
+            cursor: "pointer",
+            borderRadius: "8px",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
             transition: "all 0.3s ease",
-            borderRadius: 2,
-            boxShadow: "0 4px 12px rgba(102, 126, 234, 0.3)",
+
             "&:hover": {
+              background: "linear-gradient(to right,  #FF3838,#FF3838)", // lime-300
               transform: "scale(1.05)",
-              background: "linear-gradient(60deg, #6D1112 0%, #6D1112 100%)",
-              boxShadow: "0 6px 16px rgba(102, 126, 234, 0.4)",
+              color: "#000",
+              boxShadow: "0 6px 16px rgba(0,0,0,0.2)",
+            },
+            "&:focus": {
+              outline: "none",
+              boxShadow: "0 0 0 2px #FF3838", // lime-900
             },
           }}
         >
