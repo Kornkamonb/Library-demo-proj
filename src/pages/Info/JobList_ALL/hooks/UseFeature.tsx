@@ -1,0 +1,367 @@
+import { useState, useEffect } from "react";
+import GetDataTable from "../funcs/GetTableData";
+import { handleCreate } from "../funcs/HandleCreate";
+import { handleUpdateEsc } from "../funcs/HandleUpdateEsc";
+import { handleUpdateQAConfirm } from "../funcs/HandleUpdateQAConfirm";
+import { handleUpdateRc } from "../funcs/HandleUpdateRc";
+import { handleUpdateVerify } from "../funcs/HandleUpdateVerify";
+import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv";
+import { handleUpdateHCA } from "../funcs/HandleUpdateHCA";
+import { handleEditJob } from "../funcs/HandleEditJob";
+import { uploadCreate } from "../funcs/HandleUpload";
+import { uploadConfirm } from "../funcs/HandleUploadFile";
+
+export const UseFeature = () => {
+  const [tableData, setTableData] = useState<any[]>([]);
+  const [tableDataLoading, setTableDataLoading] = useState<boolean>(false);
+  const [openTableDialog, setOpenTableDialog] = useState(false);
+  const [openDialogRC, setOpenDialogRC] = useState(false);
+  const [openDialogCreate, setOpenDialogCreate] = useState(false);
+  const [openDialogESC, setOpenDialogESC] = useState(false);
+  const [openDialogConfirm, setOpenDialogConfirm] = useState(false);
+  const [openDialogApproval, setOpenDialogApproval] = useState(false);
+  const [openDialogVerify, setOpenDialogVerify] = useState(false);
+  const [openDialogEdit, setOpenDialogEdit] = useState(false);
+  const [openDialogHRC, setOpenDialogHRC] = useState(false);
+  const [selectedRow, setSelectedRow] = useState<any>(null);
+
+  const initialFormState = {
+    id: "",
+    fac_site: "",
+    product_type: "",
+    car_no: "",
+    product_name: "",
+    apn_no: "",
+    inv_lot_claim: "",
+    defect_item: "",
+    area: "",
+    claim_failure: "",
+    claim_date: "",
+    rtv_date: "",
+    pln_finish_date: "",
+    customer: "",
+    sort_yn: "",
+    sort_mark: "",
+    qa_issue_by: "",
+    hide_yn: "N",
+  };
+  const [formData, setFormData] = useState(initialFormState);
+
+  interface HCAForm {
+    id_smart_qa_claim_header: any;
+    car_no: string;
+    action_distribution: string;
+    hca_no: string;
+    distri_to: string;
+    doc_issue_date: string;
+    plan_date: string;
+    resp_dri: string;
+    finish_date: string;
+    note_result: string;
+    approve_by: string;
+    approve_date: string;
+  }
+
+  const initialFormHCA: HCAForm = {
+    id_smart_qa_claim_header: "",
+    car_no: "",
+    action_distribution: "",
+    hca_no: "",
+    distri_to: "",
+    doc_issue_date: "",
+    plan_date: "",
+    resp_dri: "",
+    finish_date: "",
+    note_result: "",
+    approve_by: "",
+    approve_date: "",
+  };
+
+  const [formHCA, setFormHCA] = useState<HCAForm>(initialFormHCA);
+  // const { form, setForm, PostDataHRC } = handleUpdateHCA(formData, selectedRow);
+
+  const fetchTableData = async () => {
+    try {
+      setTableDataLoading(true);
+      const response = await GetDataTable();
+      if (response && response.data) {
+        setTableData(response.data);
+      }
+    } catch (err) {
+      console.error("Fetch failed:", err);
+    } finally {
+      setTableDataLoading(false);
+      setFormData(initialFormState);
+    }
+  };
+
+  useEffect(() => {
+    fetchTableData();
+  }, []);
+
+  const handleClickCreate = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogCreate(true);
+    setFormData(initialFormState);
+  };
+
+  const handleCloseDialogCreate = () => {
+    setOpenDialogCreate(false);
+  };
+
+  const handleOpenDialogHCA = (row: any) => {
+    setSelectedRow(row);
+    setFormHCA({ ...initialFormHCA, id_smart_qa_claim_header: Number(row.id) }); // ใส่ค่าเริ่มต้นให้ dialog
+    setOpenDialogHRC(true);
+  };
+  const handleCloseDialogHCA = () => {
+    setOpenDialogHRC(false);
+  };
+
+  const handleSubmitDialogHCA = async (formData: any) => {
+    if (!formData) {
+      console.error("No selected row");
+      return;
+    }
+
+    const result = await handleUpdateHCA(formData); // เรียกฟังก์ชันธรรมดา
+    if (result.success) {
+      setOpenDialogHRC(false);
+      setSelectedRow(null);
+      await fetchTableData();
+      setFormData(initialFormState); // reset formData
+    }
+  };
+
+  const handleOpenRCDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogRC(true);
+  };
+  const handleCloseRCDialog = () => {
+    setOpenDialogRC(false);
+  };
+
+  const handleSubmitProcRC = async (formData: any) => {
+    if (!selectedRow) {
+      console.error("No selected row");
+      return;
+    }
+
+    const result = await handleUpdateRc(selectedRow, formData);
+    if (result.success) {
+      setOpenDialogRC(false);
+      setSelectedRow(null);
+      await fetchTableData();
+      setFormData(initialFormState);
+    }
+  };
+
+  const handleOpenESCDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogESC(true);
+  };
+  const handleCloseESCDialog = () => {
+    setOpenDialogESC(false);
+  };
+
+  const handleSubmitProcESC = async (formData: any) => {
+    console.log("Form Data from DialogQAApproval:", formData);
+    await handleUpdateEsc(selectedRow, formData);
+
+    setOpenDialogESC(false);
+
+    await fetchTableData();
+    setFormData(initialFormState);
+  };
+
+  const handleOpenConfirmDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogConfirm(true);
+  };
+  const handleCloseConfirmDialog = () => {
+    setOpenDialogConfirm(false);
+  };
+
+  const handleOpenApprovalDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogApproval(true);
+  };
+  const handleCloseApprovalDialog = () => {
+    setOpenDialogApproval(false);
+  };
+
+  const handleSubmitQAApprv = async (formData: any) => {
+    console.log("Form Data from DialogQAApproval:", formData);
+    await handleUpdateQAApprove(selectedRow, formData);
+    setOpenDialogApproval(false);
+    await fetchTableData();
+    setFormData(initialFormState);
+  };
+  const handleOpenVerifyDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogVerify(true);
+  };
+  const handleCloseVerifyDialog = () => {
+    setOpenDialogVerify(false);
+  };
+
+  const handleSubmitQAVerify = async (formData: any) => {
+    console.log("Form Data from DialogQAVerify:", formData);
+    await handleUpdateVerify(selectedRow, formData);
+
+    setOpenDialogVerify(false);
+    await fetchTableData();
+    setFormData(initialFormState);
+  };
+
+  const handleOpenTableDialog = () => {
+    setOpenTableDialog(true);
+  };
+
+  const handleCloseTableDialog = () => {
+    setOpenTableDialog(false);
+  };
+
+  const handleOpenEditDialog = (row: any) => {
+    setSelectedRow(row);
+    setOpenDialogEdit(true);
+  };
+  const handleCloseEditDialog = () => {
+    setOpenDialogEdit(false);
+  };
+
+  const handleSubmitEdit = async (formData: any) => {
+    if (!selectedRow) {
+      console.error("No selected row");
+      return;
+    }
+
+    const result = await handleEditJob(selectedRow, formData);
+    if (result.success) {
+      setOpenDialogEdit(false);
+      setSelectedRow(null);
+      await fetchTableData();
+      setFormData(initialFormState);
+    }
+  };
+
+  const handleUploadCreate = async (id: string, file: File) => {
+    const result = await uploadCreate(id, file);
+    console.log("Upload result:", result);
+  };
+
+  const handleUploadConfirm = async (id: string, file: File) => {
+    const result = await uploadConfirm(id, file);
+    console.log("Upload result:", result);
+  };
+
+  const handleSubmitDialogCreate = async (data: any) => {
+    const response = await handleCreate(data);
+    if (response.success && response.id) {
+      await fetchTableData();
+      handleCloseDialogCreate();
+      setFormData(initialFormState);
+      return response.id;
+    }
+    return null;
+  };
+
+  const handleCreateAndUpload = async (formData: any, file: File | null) => {
+    const newId = await handleSubmitDialogCreate(formData);
+
+    if (!newId) {
+      console.log("Create failed");
+      return;
+    }
+
+    if (file) {
+      await handleUploadCreate(newId, file);
+    }
+  };
+
+  const handleSubmitQAConfirm = async (formData: any) => {
+    const response = await handleUpdateQAConfirm(selectedRow, formData);
+    if (response.success) {
+      setOpenDialogConfirm(false);
+
+      await fetchTableData();
+      setFormData(initialFormState);
+      return response.id;
+    }
+    return null;
+  };
+
+  const handleSubmitQAConfirmAndUpload = async (
+    formData: any,
+    file: File | null
+  ) => {
+    const newId = await handleSubmitQAConfirm(formData);
+    console.log(">>> newId:", newId);
+
+    if (!newId) {
+      console.log("Create failed");
+      return;
+    }
+
+    if (file) {
+      await handleUploadConfirm(newId, file);
+    }
+    return;
+  };
+
+  return {
+    tableData,
+    tableDataLoading,
+    setTableDataLoading,
+    handleOpenTableDialog,
+    handleCloseTableDialog,
+    openTableDialog,
+    selectedRow,
+
+    openDialogRC,
+    handleOpenRCDialog,
+    handleCloseRCDialog,
+    handleSubmitProcRC,
+
+    openDialogESC,
+    handleOpenESCDialog,
+    handleCloseESCDialog,
+    handleSubmitProcESC,
+
+    openDialogConfirm,
+    handleOpenConfirmDialog,
+    handleCloseConfirmDialog,
+    handleSubmitQAConfirm,
+
+    openDialogApproval,
+    handleOpenApprovalDialog,
+    handleCloseApprovalDialog,
+    handleSubmitQAApprv,
+
+    openDialogVerify,
+    handleOpenVerifyDialog,
+    handleCloseVerifyDialog,
+    handleSubmitQAVerify,
+
+    openDialogEdit,
+    handleOpenEditDialog,
+    handleCloseEditDialog,
+    handleSubmitEdit,
+
+    openDialogCreate,
+    handleClickCreate,
+    handleCloseDialogCreate,
+    handleSubmitDialogCreate,
+
+    formData,
+    openDialogHRC,
+    setOpenDialogHRC,
+    handleOpenDialogHCA,
+    handleSubmitDialogHCA,
+    handleCloseDialogHCA,
+    formHCA,
+    // handleUpload,
+    handleCreateAndUpload,
+    handleSubmitQAConfirmAndUpload,
+  };
+};

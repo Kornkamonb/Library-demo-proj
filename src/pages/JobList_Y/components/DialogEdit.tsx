@@ -616,21 +616,6 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                     </div>
                   </div>
                 </div>
-                <div className="md:col-span-2 lg:col-span-1 ">
-                  <TextField
-                    select
-                    fullWidth
-                    size="small"
-                    label="SORT"
-                    value={formData.sort_yn}
-                    onChange={handleChange("sort_yn")}
-                    margin="dense"
-                    sx={textFieldStyles}
-                  >
-                    <MenuItem value="Y">Y</MenuItem>
-                    <MenuItem value="N">N</MenuItem>
-                  </TextField>
-                </div>
               </div>
             </Box>
           </AccordionDetails>
@@ -670,6 +655,21 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
               />
 
               <div className="grid md:grid-cols-6  gap-2">
+                <div className="md: col-span-1 lg:col-span-1">
+                  <TextField
+                    select
+                    fullWidth
+                    size="small"
+                    label="SORT"
+                    value={formData.sort_yn}
+                    onChange={handleChange("sort_yn")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  >
+                    <MenuItem value="Y">Y</MenuItem>
+                    <MenuItem value="N">N</MenuItem>
+                  </TextField>
+                </div>
                 <div className="md: col-span-3 lg:col-span-2">
                   <TextField
                     fullWidth
@@ -681,7 +681,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="md: col-span-3 lg:col-span-2">
+                <div className="md: col-span-2">
                   <TextField
                     fullWidth
                     size="small"

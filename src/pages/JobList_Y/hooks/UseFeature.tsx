@@ -43,7 +43,7 @@ export const UseFeature = () => {
     sort_yn: "",
     sort_mark: "",
     qa_issue_by: "",
-    hide_yn: "",
+    hide_yn: "N",
   };
   const [formData, setFormData] = useState(initialFormState);
 
@@ -167,6 +167,7 @@ export const UseFeature = () => {
   const handleSubmitProcESC = async (formData: any) => {
     console.log("Form Data from DialogQAApproval:", formData);
     await handleUpdateEsc(selectedRow, formData);
+
     setOpenDialogESC(false);
 
     await fetchTableData();

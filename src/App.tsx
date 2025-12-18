@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import "./utility/Sweet_alert/Swal_custom.css";
 
 import {
   ThemeProvider as ThemeProvider_mui,

@@ -1,8 +1,10 @@
 // routes/config.tsx
 import React from "react";
 
-const Joblist = React.lazy(() => import("@/pages/JobList/main/main"));
-
+const Joblist_Y = React.lazy(() => import("@/pages/JobList_Y/main/main"));
+const Joblist_ALL = React.lazy(
+  () => import("@/pages/Info/JobList_ALL/main/main")
+);
 export const BASE = "/smart-qa-claim";
 
 export type AppRoute = {
@@ -10,13 +12,22 @@ export type AppRoute = {
   element: React.ReactNode;
   label?: string;
   Title?: string;
+  group: "job" | "info";
 };
 
 export const routes: AppRoute[] = [
   {
     path: `${BASE}/job-list`,
-    element: <Joblist />,
-    label: "Joblist",
-    Title: "Joblist",
+    element: <Joblist_Y />,
+    label: "Claim info",
+    Title: "Claim info",
+    group: "job",
+  },
+  {
+    path: `${BASE}/info/job-list`,
+    element: <Joblist_ALL />,
+    label: "Claim info (All)",
+    Title: "Claim info (All)",
+    group: "info",
   },
 ];

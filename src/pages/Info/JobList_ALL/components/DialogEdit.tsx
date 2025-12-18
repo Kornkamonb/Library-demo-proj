@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import dayjs from "dayjs";
 import {
   Dialog,
   DialogTitle,
@@ -9,18 +10,21 @@ import {
   Button,
   MenuItem,
   Box,
-  Checkbox,
   Divider,
+  Paper,
+  Checkbox,
 } from "@mui/material";
 import { FormControlLabel } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
+
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 interface QAUpdateData {
+  id: string;
   fac_site: string;
   product_type: string;
   car_no: string;
@@ -44,17 +48,18 @@ interface QAUpdateData {
 interface QAUpdateDialogProps {
   open: boolean;
   onClose: () => void;
-  onSubmit: (formData: any, file: File | null) => void;
+  onSubmit: (data: QAUpdateData) => void;
   defaultData?: Partial<QAUpdateData>;
 }
 
-const DialogCreate: React.FC<QAUpdateDialogProps> = ({
+const DialogEdit: React.FC<QAUpdateDialogProps> = ({
   open,
   onClose,
   onSubmit,
   defaultData = {},
 }) => {
   const [formData, setFormData] = useState<QAUpdateData>({
+    id: defaultData.id ?? "",
     fac_site: defaultData.fac_site ?? "",
     product_type: defaultData.product_type ?? "",
     car_no: defaultData.car_no ?? "",
@@ -64,9 +69,15 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
     defect_item: defaultData.defect_item ?? "",
     area: defaultData.area ?? "",
     claim_failure: defaultData.claim_failure ?? "",
-    claim_date: defaultData.claim_date ?? "",
-    rtv_date: defaultData.rtv_date ?? "",
-    pln_finish_date: defaultData.pln_finish_date ?? "",
+    claim_date: defaultData.claim_date
+      ? dayjs(defaultData.claim_date).format("YYYY-MM-DD")
+      : "",
+    rtv_date: defaultData.rtv_date
+      ? dayjs(defaultData.rtv_date).format("YYYY-MM-DD")
+      : "",
+    pln_finish_date: defaultData.pln_finish_date
+      ? dayjs(defaultData.pln_finish_date).format("YYYY-MM-DD")
+      : "",
     customer: defaultData.customer ?? "",
     photo_att: defaultData.photo_att ?? "",
     sort_yn: defaultData.sort_yn ?? "",
@@ -85,6 +96,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
   useEffect(() => {
     if (open) {
       setFormData({
+        id: defaultData.id ?? "",
         fac_site: defaultData.fac_site ?? "",
         product_type: defaultData.product_type ?? "",
         car_no: defaultData.car_no ?? "",
@@ -94,9 +106,15 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
         defect_item: defaultData.defect_item ?? "",
         area: defaultData.area ?? "",
         claim_failure: defaultData.claim_failure ?? "",
-        claim_date: defaultData.claim_date ?? "",
-        rtv_date: defaultData.rtv_date ?? "",
-        pln_finish_date: defaultData.pln_finish_date ?? "",
+        claim_date: defaultData.claim_date
+          ? dayjs(defaultData.claim_date).format("YYYY-MM-DD")
+          : "",
+        rtv_date: defaultData.rtv_date
+          ? dayjs(defaultData.rtv_date).format("YYYY-MM-DD")
+          : "",
+        pln_finish_date: defaultData.pln_finish_date
+          ? dayjs(defaultData.pln_finish_date).format("YYYY-MM-DD")
+          : "",
         customer: defaultData.customer ?? "",
         photo_att: defaultData.photo_att ?? "",
         sort_yn: defaultData.sort_yn ?? "",
@@ -111,8 +129,9 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
     (field: keyof QAUpdateData) => (e: React.ChangeEvent<HTMLInputElement>) =>
       setFormData((prev) => ({ ...prev, [field]: e.target.value }));
 
+  const handleSubmit = () => onSubmit(formData);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const handleSubmit = () => onSubmit(formData, selectedFile);
+  // const handleSubmit = () => onSubmit(formData, selectedFile);
 
   const handleRemoveFile = () => {
     setSelectedFile(null);
@@ -123,13 +142,13 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
       borderRadius: 1.5,
       backgroundColor: "#fafbff", // สีพื้นหลัง
       "& .MuiOutlinedInput-input": {
-        color: "#487D4D", // สีข้อความ
+        color: "#1D4165", // สีข้อความ
       },
       "&:hover fieldset": {
-        borderColor: "#487D4D",
+        borderColor: "#1D4165",
       },
       "&.Mui-focused fieldset": {
-        borderColor: "#487D4D",
+        borderColor: "#1D4165",
         borderWidth: 2,
       },
     },
@@ -137,7 +156,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
       color: "#69746A", // สี label ปกติ
     },
     "& .MuiInputLabel-root.Mui-focused": {
-      color: "#487D4D", // สี label เวลาสนใจ (focused)
+      color: "#1D4165", // สี label เวลาสนใจ (focused)
     },
   };
 
@@ -164,9 +183,10 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
         },
       }}
     >
+      {/* Title */}
       <DialogTitle
         sx={{
-          background: "linear-gradient(135deg, #65a30d 0%, #65a30d 100%)",
+          background: "linear-gradient(135deg, #80d8ff 0%,#03a9f4 100%)",
           color: "white",
           py: 1.5,
           fontSize: "1.25rem",
@@ -181,37 +201,22 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           component="span"
           sx={{
             backgroundColor: "rgba(255, 255, 255, 0.2)",
-            px: 0.8,
-            py: 0.8,
-            color: "#ffffff",
-
+            px: 1.5,
+            py: 0.5,
             borderRadius: 1.5,
             fontSize: "0.9rem",
             fontWeight: 700,
           }}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
+          ✏️
         </Box>
-        Create QA Claim Record{" "}
+        Edit QA Claim Record Job ID : A1_QA_Claim_{formData.id || "-"}
         <FormControlLabel
           label=""
           sx={{
             ".MuiFormControlLabel-label": {
               fontWeight: 600,
-              color: "#2e7d32", // เขียวเข้ม
+              color: "#03a9f4", // เขียวเข้ม
             },
           }}
           control={
@@ -221,9 +226,9 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
               icon={<RadioButtonUncheckedIcon />}
               checkedIcon={<CheckCircleIcon />}
               sx={{
-                color: "#4caf50", // สีตอนยังไม่ติ๊ก
+                color: "#80d8ff", // สีตอนยังไม่ติ๊ก
                 "&.Mui-checked": {
-                  color: "#2e7d32", // สีตอนติ๊ก
+                  color: "#03a9f4", // สีตอนติ๊ก
                 },
                 "& .MuiSvgIcon-root": {
                   color: "inherit", // บังคับให้ icon ใช้สีเดียวกับ checkbox
@@ -234,6 +239,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
         />
       </DialogTitle>
 
+      {/* Content */}
       <DialogContent
         dividers
         sx={{
@@ -249,7 +255,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             sx={{
               mb: 1.5,
               fontWeight: 700,
-              color: "#487D4D",
+              color: "#03a9f4",
               fontSize: "1.1rem",
               display: "flex",
               alignItems: "center",
@@ -258,45 +264,60 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           >
             📄 Doc Info
           </Typography>
-          <Divider sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }} />
-
-          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-7 gap-2">
-            <div className="col-span-2">
-              <TextField
-                fullWidth
-                size="small"
-                label="FACTORY SITE"
-                value={formData.fac_site}
-                onChange={handleChange("fac_site")}
-                margin="dense"
-                sx={textFieldStyles}
-              />
+          <Divider sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }} />
+          <Box
+            component={Paper}
+            elevation={0}
+            sx={{
+              p: 1,
+              borderRadius: 2,
+              border: "1px solid #80d8ff",
+              backgroundColor: "white",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                boxShadow: "0 4px 12px rgba(3, 169, 244, 1)",
+              },
+            }}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-6  gap-2">
+              <div className="md: col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="FAC SITE"
+                  value={formData.fac_site}
+                  onChange={handleChange("fac_site")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="md: col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="PRODUCT TYPE"
+                  value={formData.product_type}
+                  onChange={handleChange("product_type")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
+              <div className="md: col-span-2">
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="CAR NO"
+                  value={formData.car_no}
+                  onChange={handleChange("car_no")}
+                  margin="dense"
+                  sx={textFieldStyles}
+                />
+              </div>
             </div>
-            <div className="col-span-2">
-              <TextField
-                fullWidth
-                size="small"
-                label="PRODUCT TYPE"
-                value={formData.product_type}
-                onChange={handleChange("product_type")}
-                margin="dense"
-                sx={textFieldStyles}
-              />
-            </div>
-            <div className="col-span-2 lg:col-span-3">
-              <TextField
-                fullWidth
-                size="small"
-                label="CAR NO"
-                value={formData.car_no}
-                onChange={handleChange("car_no")}
-                margin="dense"
-                sx={textFieldStyles}
-              />
-            </div>
-            <div></div>
-          </div>
+          </Box>
         </Box>
+
+        {/* Claim Info Section */}
 
         <Accordion
           className="mb-3"
@@ -314,23 +335,24 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
               variant="subtitle1"
               sx={{
                 fontWeight: 700,
-                color: "#487D4D",
+                color: "#03a9f4",
                 fontSize: "1.1rem",
                 display: "flex",
                 alignItems: "center",
+                gap: 1,
               }}
             >
               📊 Claim Info
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <Box>
+            <Box sx={{ mb: 2 }}>
               <Divider
-                sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }}
+                sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }}
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-7 gap-2">
-                <div className="col-span-3 lg:col-span-2">
+              <div className="grid md:grid-cols-6  gap-2">
+                <div className="md: col-span-3 lg:col-span-2">
                   <TextField
                     fullWidth
                     size="small"
@@ -341,7 +363,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="col-span-3 lg:col-span-2">
+                <div className="md: col-span-3 lg:col-span-2">
                   <TextField
                     fullWidth
                     size="small"
@@ -352,7 +374,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="col-span-3">
+                <div className="md: col-span-3 lg:col-span-2">
                   <TextField
                     fullWidth
                     size="small"
@@ -363,7 +385,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="col-span-3 lg:col-span-2">
+                <div className="md: col-span-3 lg:col-span-2">
                   <TextField
                     fullWidth
                     size="small"
@@ -374,7 +396,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="col-span-3 lg:col-span-2">
+                <div className="md: col-span-3 lg:col-span-2">
                   <TextField
                     fullWidth
                     size="small"
@@ -385,7 +407,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="col-span-3">
+                <div className="md: col-span-3 lg:col-span-2">
                   <TextField
                     fullWidth
                     size="small"
@@ -396,12 +418,12 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="md: col-span-3 lg:col-span-2">
                   <Typography
                     variant="caption"
                     sx={{
                       fontWeight: 600,
-                      color: "#487D4D",
+                      color: "#03a9f4",
                       textTransform: "uppercase",
                       letterSpacing: "0.5px",
                       fontSize: "0.7rem",
@@ -419,12 +441,12 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="md: col-span-3 lg:col-span-2">
                   <Typography
                     variant="caption"
                     sx={{
                       fontWeight: 600,
-                      color: "#487D4D",
+                      color: "#03a9f4",
                       textTransform: "uppercase",
                       letterSpacing: "0.5px",
                       fontSize: "0.7rem",
@@ -442,12 +464,12 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="col-span-2 lg:col-span-3">
+                <div className="md: col-span-3 lg:col-span-2">
                   <Typography
                     variant="caption"
                     sx={{
                       fontWeight: 600,
-                      color: "#487D4D",
+                      color: "#03a9f4",
                       textTransform: "uppercase",
                       letterSpacing: "0.5px",
                       fontSize: "0.7rem",
@@ -470,6 +492,8 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           </AccordionDetails>
         </Accordion>
 
+        {/* Optional Section */}
+
         <Accordion
           className="mb-3"
           sx={{
@@ -486,10 +510,11 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
               variant="subtitle1"
               sx={{
                 fontWeight: 700,
-                color: "#487D4D",
+                color: "#03a9f4",
                 fontSize: "1.1rem",
                 display: "flex",
                 alignItems: "center",
+                gap: 1,
               }}
             >
               🔧 Optional
@@ -498,10 +523,10 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           <AccordionDetails>
             <Box>
               <Divider
-                sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }}
+                sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }}
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-7 gap-2">
+              <div className="grid grid-cols-1 md:grid-cols-6  gap-2">
                 <div className="md:col-span-2">
                   <TextField
                     fullWidth
@@ -528,16 +553,16 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                       <label
                         htmlFor="fileUpload"
                         className="flex items-center justify-center gap-2
-                px-3 py-1
-                bg-gradient-to-r
-                from-lime-600 to-lime-600
-                hover:from-lime-300 hover:to-lime-300
-                text-white font-semibold
-                cursor-pointer
-                rounded-lg shadow-md
-                transition-all duration-300
-                hover:scale-105 hover:shadow-lg hover:text-black
-                focus:outline-none focus:ring-2 focus:ring-lime-900 "
+                       px-3 py-1
+                       bg-gradient-to-r
+                       from-sky-500 to-sky-500
+                       hover:from-sky-300 hover:to-sky-300
+                       text-white font-semibold
+                       cursor-pointer
+                       rounded-lg shadow-md
+                       transition-all duration-300
+                       hover:scale-105 hover:shadow-lg hover:text-black
+                       focus:outline-none focus:ring-2 focus:ring-sky-900 "
                       >
                         Choose File
                       </label>
@@ -553,7 +578,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                               width="18"
                               height="18"
                               fill="none"
-                              stroke="#487D4D"
+                              stroke="#03a9f4"
                               strokeWidth="2"
                               className="flex-shrink-0"
                             >
@@ -591,27 +616,10 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     </div>
                   </div>
                 </div>
-                <div className="md:col-span-2 lg:col-span-1 ">
-                  <TextField
-                    select
-                    fullWidth
-                    size="small"
-                    label="SORT"
-                    value={formData.sort_yn}
-                    onChange={handleChange("sort_yn")}
-                    margin="dense"
-                    sx={textFieldStyles}
-                  >
-                    <MenuItem value="Y">Y</MenuItem>
-                    <MenuItem value="N">N</MenuItem>
-                  </TextField>
-                </div>
               </div>
             </Box>
           </AccordionDetails>
         </Accordion>
-
-        {/* Optional Section */}
 
         {/* Containment Section */}
         <Accordion
@@ -630,7 +638,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
               variant="subtitle1"
               sx={{
                 fontWeight: 700,
-                color: "#487D4D",
+                color: "#03a9f4",
                 fontSize: "1.1rem",
                 display: "flex",
                 alignItems: "center",
@@ -643,11 +651,26 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           <AccordionDetails>
             <Box>
               <Divider
-                sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }}
+                sx={{ mb: 2, borderColor: "#03a9f4", borderWidth: 1.5 }}
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-7 gap-2">
-                <div className=" md:col-span-3 lg:col-span-2">
+              <div className="grid md:grid-cols-6  gap-2">
+                <div className="md: col-span-1 lg:col-span-1">
+                  <TextField
+                    select
+                    fullWidth
+                    size="small"
+                    label="SORT"
+                    value={formData.sort_yn}
+                    onChange={handleChange("sort_yn")}
+                    margin="dense"
+                    sx={textFieldStyles}
+                  >
+                    <MenuItem value="Y">Y</MenuItem>
+                    <MenuItem value="N">N</MenuItem>
+                  </TextField>
+                </div>
+                <div className="md: col-span-3 lg:col-span-2">
                   <TextField
                     fullWidth
                     size="small"
@@ -658,7 +681,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                     sx={textFieldStyles}
                   />
                 </div>
-                <div className="md : col-span-3 lg:col-span-5">
+                <div className="md: col-span-2">
                   <TextField
                     fullWidth
                     size="small"
@@ -693,11 +716,11 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             px: 3,
             py: 1,
             borderRadius: 2,
+            transition: "all 0.5s ease",
             "&:hover": {
               backgroundColor: "#f3f4f6",
               transform: "scale(1.05)",
             },
-            transition: "all 0.3s ease",
           }}
         >
           Cancel
@@ -712,30 +735,30 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
             gap: 2,
             px: 3,
             py: 1,
-            background: "linear-gradient(to right, #65a30d, #65a30d)", // lime-600
+            background: "linear-gradient(to right, #03a9f4, #03a9f4)", // lime-600
             color: "#fff",
             fontWeight: 600,
             cursor: "pointer",
             borderRadius: "8px",
             boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-            transition: "all 0.3s ease",
+            transition: "all 0.5s ease",
             "&:hover": {
-              background: "linear-gradient(to right, #bef264, #bef264)", // lime-300
+              background: "linear-gradient(to right, #80d8ff,#80d8ff)", // lime-300
               transform: "scale(1.05)",
               boxShadow: "0 6px 16px rgba(0,0,0,0.2)",
               color: "#000",
             },
             "&:focus": {
               outline: "none",
-              boxShadow: "0 0 0 2px #365314", // lime-900
+              boxShadow: "0 0 0 2px #80d8ff", // lime-900
             },
           }}
         >
-          Create Record
+          Save Changes
         </Button>
       </DialogActions>
     </Dialog>
   );
 };
 
-export default DialogCreate;
+export default DialogEdit;

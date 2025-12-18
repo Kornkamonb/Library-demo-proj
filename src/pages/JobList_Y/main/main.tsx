@@ -304,7 +304,7 @@ const JobList = () => {
               size="small"
               onClick={() => {
                 if (isEscNull) return;
-                handleOpenESCDialog(params.row);
+                handleOpenConfirmDialog(params.row);
               }}
               sx={{
                 backgroundColor: isEscNull ? "#E2E2E2" : "#E2E2E2",
@@ -351,7 +351,7 @@ const JobList = () => {
               size="small"
               onClick={() => {
                 if (isQAconfirmNull) return;
-                handleOpenESCDialog(params.row);
+                handleOpenApprovalDialog(params.row);
               }}
               sx={{
                 backgroundColor: isQAconfirmNull ? "#E2E2E2" : "#E2E2E2",
@@ -398,7 +398,7 @@ const JobList = () => {
               size="small"
               onClick={() => {
                 if (isQAApprNull) return;
-                handleOpenESCDialog(params.row);
+                handleOpenVerifyDialog(params.row);
               }}
               sx={{
                 backgroundColor: isQAApprNull ? "#E2E2E2" : "#E2E2E2",

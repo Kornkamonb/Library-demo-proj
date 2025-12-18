@@ -16,7 +16,7 @@ export const handleUpdateHCA = async (formData: any) => {
     const response = await axios.patch(url, payload);
 
     if (response.status === 200 || response.status === 201) {
-      Swal.fire({
+      await Swal.fire({
         icon: "success",
         title: "Saved",
         text: "✅ HCA data updated successfully!",
@@ -28,7 +28,7 @@ export const handleUpdateHCA = async (formData: any) => {
       return { success: true, data: tableData };
     }
 
-    Swal.fire({
+    await Swal.fire({
       icon: "error",
       title: "Error",
       text: "❌ Failed to update HCA data.",
@@ -36,7 +36,7 @@ export const handleUpdateHCA = async (formData: any) => {
     return { success: false };
   } catch (err: any) {
     console.error(err);
-    Swal.fire({
+    await Swal.fire({
       icon: "error",
       title: "Server Error",
       text: err.message || "⚠️ An error occurred while updating HCA data.",
