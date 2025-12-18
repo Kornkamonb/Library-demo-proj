@@ -160,60 +160,39 @@ const JobList = () => {
         const formattedDate = value ? dayjs(value).format("YYYY-MM-DD") : "—";
 
         return (
-          <Box
+          <IconButton
+            aria-label="edit"
+            size="small"
+            onClick={() => handleOpenEditDialog(params.row)}
             sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: "100%",
-              gap: 1,
+              width: 146,
+              height: 36,
+              borderRadius: 8,
+              background: " rgba(255, 252, 0, 0.8) ",
+              border: " rgba(255, 252, 0, 0.8)",
+              transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+              "&:hover": {
+                background: "linear-gradient(135deg, #060270 0%, #060270 100%)",
+                borderColor: "#060270",
+                color: "white",
+                transform: "scale(1.05) rotate(1deg)",
+                boxShadow: "0 4px 12px rgba(13, 0, 255, 0.8)",
+                "& .MuiSvgIcon-root": {
+                  color: "white",
+                },
+              },
             }}
           >
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontWeight: 600,
-                  fontSize: "0.875rem",
-                  color: value ? "#0734FF" : "text.disabled",
-                  letterSpacing: "0.3px",
-                }}
-              >
-                {formattedDate}
-              </Typography>
-            </Box>
-
-            <IconButton
-              aria-label="edit"
-              size="small"
-              onClick={() => handleOpenEditDialog(params.row)}
+            {formattedDate}
+            <EditIcon
+              fontSize="small"
               sx={{
-                width: 32,
-                height: 32,
-                background: " rgba(255, 252, 0, 0.8) ",
-                border: " rgba(255, 252, 0, 0.8)",
-                transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
-                "&:hover": {
-                  background:
-                    "linear-gradient(135deg, #060270 0%, #060270 100%)",
-                  borderColor: "#060270",
-                  transform: "scale(1.1) rotate(5deg)",
-                  boxShadow: "0 4px 12px rgba(13, 0, 255, 0.8)",
-                  "& .MuiSvgIcon-root": {
-                    color: "white",
-                  },
-                },
+                color: "#060270",
+                transition: "color 0.25s ease",
+                ml: 0.5,
               }}
-            >
-              <EditIcon
-                fontSize="small"
-                sx={{
-                  color: "#060270",
-                  transition: "color 0.25s ease",
-                }}
-              />
-            </IconButton>
-          </Box>
+            />
+          </IconButton>
         );
       },
     },
