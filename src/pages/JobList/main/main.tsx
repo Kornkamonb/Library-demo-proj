@@ -166,7 +166,7 @@ const JobList = () => {
             onClick={() => handleOpenEditDialog(params.row)}
             sx={{
               width: 146,
-              height: 36,
+              height: 30,
               borderRadius: 8,
               background: " rgba(255, 252, 0, 0.8) ",
               border: " rgba(255, 252, 0, 0.8)",
@@ -242,6 +242,7 @@ const JobList = () => {
       align: "center",
       renderCell: (params) => {
         const value = params.value;
+        const isRcNull = !params.row.proc_rc_date;
 
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm ");
@@ -253,18 +254,27 @@ const JobList = () => {
         } else {
           return (
             <IconButton
-              color="success"
               size="small"
-              onClick={() => handleOpenESCDialog(params.row)}
+              onClick={() => {
+                if (isRcNull) return;
+                handleOpenESCDialog(params.row);
+              }}
               sx={{
-                backgroundColor: "#E2E2E2",
+                backgroundColor: isRcNull ? "#E2E2E2" : "#E2E2E2",
                 borderRadius: "16px",
+                color: isRcNull ? "#9E9E9E" : "success.main",
+                cursor: isRcNull ? "not-allowed" : "pointer",
+                pointerEvents: "auto", // สำคัญ
                 "&:hover": {
-                  backgroundColor: "#BDBDBD",
+                  backgroundColor: isRcNull ? "#E2E2E2" : "#BDBDBD",
                 },
               }}
             >
-              <AddIcon />
+              <AddIcon
+                sx={{
+                  color: isRcNull ? "#9E9E9E" : "base", // ← สี icon
+                }}
+              />
             </IconButton>
           );
         }
@@ -279,6 +289,7 @@ const JobList = () => {
       align: "center",
       renderCell: (params) => {
         const value = params.value;
+        const isEscNull = !params.row.proc_esc_date;
 
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
@@ -290,18 +301,27 @@ const JobList = () => {
         } else {
           return (
             <IconButton
-              color="success"
               size="small"
-              onClick={() => handleOpenConfirmDialog(params.row)}
+              onClick={() => {
+                if (isEscNull) return;
+                handleOpenESCDialog(params.row);
+              }}
               sx={{
-                backgroundColor: "#E2E2E2",
+                backgroundColor: isEscNull ? "#E2E2E2" : "#E2E2E2",
                 borderRadius: "16px",
+                color: isEscNull ? "#9E9E9E" : "success.main",
+                cursor: isEscNull ? "not-allowed" : "pointer",
+                pointerEvents: "auto", // สำคัญ
                 "&:hover": {
-                  backgroundColor: "#BDBDBD",
+                  backgroundColor: isEscNull ? "#E2E2E2" : "#BDBDBD",
                 },
               }}
             >
-              <AddIcon />
+              <AddIcon
+                sx={{
+                  color: isEscNull ? "#9E9E9E" : "base", // ← สี icon
+                }}
+              />
             </IconButton>
           );
         }
@@ -316,6 +336,7 @@ const JobList = () => {
       align: "center",
       renderCell: (params) => {
         const value = params.value;
+        const isQAconfirmNull = !params.row.qa_confirm_date;
 
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
@@ -327,18 +348,27 @@ const JobList = () => {
         } else {
           return (
             <IconButton
-              color="success"
               size="small"
-              onClick={() => handleOpenApprovalDialog(params.row)}
+              onClick={() => {
+                if (isQAconfirmNull) return;
+                handleOpenESCDialog(params.row);
+              }}
               sx={{
-                backgroundColor: "#E2E2E2",
+                backgroundColor: isQAconfirmNull ? "#E2E2E2" : "#E2E2E2",
                 borderRadius: "16px",
+                color: isQAconfirmNull ? "#9E9E9E" : "success.main",
+                cursor: isQAconfirmNull ? "not-allowed" : "pointer",
+                pointerEvents: "auto",
                 "&:hover": {
-                  backgroundColor: "#BDBDBD",
+                  backgroundColor: isQAconfirmNull ? "#E2E2E2" : "#BDBDBD",
                 },
               }}
             >
-              <AddIcon />
+              <AddIcon
+                sx={{
+                  color: isQAconfirmNull ? "#9E9E9E" : "base",
+                }}
+              />
             </IconButton>
           );
         }
@@ -353,6 +383,7 @@ const JobList = () => {
       align: "center",
       renderCell: (params) => {
         const value = params.value;
+        const isQAApprNull = !params.row.qa_apprv_date;
 
         if (value) {
           const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
@@ -364,18 +395,27 @@ const JobList = () => {
         } else {
           return (
             <IconButton
-              color="success"
               size="small"
-              onClick={() => handleOpenVerifyDialog(params.row)}
+              onClick={() => {
+                if (isQAApprNull) return;
+                handleOpenESCDialog(params.row);
+              }}
               sx={{
-                backgroundColor: "#E2E2E2",
+                backgroundColor: isQAApprNull ? "#E2E2E2" : "#E2E2E2",
                 borderRadius: "16px",
+                color: isQAApprNull ? "#9E9E9E" : "success.main",
+                cursor: isQAApprNull ? "not-allowed" : "pointer",
+                pointerEvents: "auto",
                 "&:hover": {
-                  backgroundColor: "#BDBDBD",
+                  backgroundColor: isQAApprNull ? "#E2E2E2" : "#BDBDBD",
                 },
               }}
             >
-              <AddIcon />
+              <AddIcon
+                sx={{
+                  color: isQAApprNull ? "#9E9E9E" : "base",
+                }}
+              />
             </IconButton>
           );
         }
