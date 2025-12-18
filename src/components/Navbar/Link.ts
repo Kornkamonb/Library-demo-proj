@@ -1,6 +1,6 @@
 // import รูปภาพ (ใช้การ import แบบที่ถูกต้องใน React/TypeScript)
 
-import FinishIcon from "@/../public/icon/check.png";
+// import FinishIcon from "@/../public/icon/check.png";
 import JobListIcon from "@/../public/icon/to-do-list.png";
 import InfoIcon from "@/../public/icon/information.png";
 
