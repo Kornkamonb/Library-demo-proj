@@ -6,7 +6,7 @@ export const handleUpdateEsc = async (row: any, formData: any) => {
   try {
     const url = `${
       import.meta.env.VITE_API_IP
-    }/smart-qa-claim/job-list/update-proc-esc`;
+    }/smart-qa-claim/info/job-list/update-proc-esc`;
 
     const body = {
       id: Number(row.id),

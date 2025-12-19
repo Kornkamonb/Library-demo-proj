@@ -15,7 +15,7 @@ const GetDataTable = async () => {
     let params = {};
 
     const response = await axios.get(
-      `${import.meta.env.VITE_API_IP}/smart-qa-claim/job-list/get-data-table`,
+      `${import.meta.env.VITE_API_IP}/smart-qa-claim/info/job-list/get-data-table`,
       { params }
     );
 

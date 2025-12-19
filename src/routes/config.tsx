@@ -5,6 +5,8 @@ const Joblist_Y = React.lazy(() => import("@/pages/JobList_Y/main/main"));
 const Joblist_ALL = React.lazy(
   () => import("@/pages/Info/JobList_ALL/main/main")
 );
+
+const Finish = React.lazy(() => import("@/pages/Info/Finish/main/main"));
 export const BASE = "/smart-qa-claim";
 
 export type AppRoute = {
@@ -28,6 +30,13 @@ export const routes: AppRoute[] = [
     element: <Joblist_ALL />,
     label: "Claim info (All)",
     Title: "Claim info (All)",
+    group: "info",
+  },
+  {
+    path: `${BASE}/info/finish`,
+    element: <Finish />,
+    label: "Finish",
+    Title: "Finish",
     group: "info",
   },
 ];

@@ -6,7 +6,7 @@ export const handleUpdateQAApprove = async (row: any, formData: any) => {
   try {
     const url = `${
       import.meta.env.VITE_API_IP
-    }/smart-qa-claim/job-list/update-qa-approve`;
+    }/smart-qa-claim/info/job-list/update-qa-approve`;
 
     // ✅ ส่งข้อมูลพร้อม update_date ปัจจุบัน
     const body = {

@@ -6,7 +6,7 @@ export const handleCreate = async (formData: any) => {
   try {
     const url = `${
       import.meta.env.VITE_API_IP
-    }/smart-qa-claim/job-list/create-job`;
+    }/smart-qa-claim/info/job-list/create-job`;
 
     const body = {
       fac_site: formData.fac_site,

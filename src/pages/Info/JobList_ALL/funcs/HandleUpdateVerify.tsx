@@ -6,7 +6,7 @@ export const handleUpdateVerify = async (row: any, formData: any) => {
   try {
     const url = `${
       import.meta.env.VITE_API_IP
-    }/smart-qa-claim/job-list/update-verify`;
+    }/smart-qa-claim/info/job-list/update-verify`;
 
     // ✅ เตรียมข้อมูลที่จะส่ง
     const body = {

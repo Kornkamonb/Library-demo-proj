@@ -6,7 +6,7 @@ export const handleEditJob = async (row: any, formData: any) => {
   try {
     const url = `${
       import.meta.env.VITE_API_IP
-    }/smart-qa-claim/job-list/edit-job`;
+    }/smart-qa-claim/info/job-list/edit-job`;
 
     const body = {
       id: Number(row.id),

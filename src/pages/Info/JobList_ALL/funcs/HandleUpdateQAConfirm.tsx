@@ -6,7 +6,7 @@ export const handleUpdateQAConfirm = async (row: any, formData: any) => {
   try {
     const url = `${
       import.meta.env.VITE_API_IP
-    }/smart-qa-claim/job-list/update-qa-confirm`;
+    }/smart-qa-claim/info/job-list/update-qa-confirm`;
 
     const body = {
       id: Number(row.id),

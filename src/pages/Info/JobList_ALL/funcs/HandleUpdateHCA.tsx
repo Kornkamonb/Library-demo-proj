@@ -7,7 +7,7 @@ export const handleUpdateHCA = async (formData: any) => {
   try {
     const url = `${
       import.meta.env.VITE_API_IP
-    }/smart-qa-claim/job-list/update-hca`;
+    }/smart-qa-claim/info/job-list/update-hca`;
     const payload = {
       ...formData,
       id_smart_qa_claim_header: Number(formData.id_smart_qa_claim_header), // ✅ บังคับเป็น number
