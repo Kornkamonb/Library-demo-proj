@@ -112,7 +112,9 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
       setFormData((prev) => ({ ...prev, [field]: e.target.value }));
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const handleSubmit = () => onSubmit(formData, selectedFile);
+  const [openPreview, setOpenPreview] = useState(false);
 
   const handleRemoveFile = () => {
     setSelectedFile(null);
@@ -519,10 +521,18 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                       <input
                         id="fileUpload"
                         type="file"
+                        accept="image/*"
                         className="hidden"
                         onChange={(e) => {
                           const file = e.target.files?.[0] ?? null;
                           setSelectedFile(file);
+
+                          if (file && file.type.startsWith("image/")) {
+                            const url = URL.createObjectURL(file);
+                            setPreviewUrl(url);
+                          } else {
+                            setPreviewUrl(null);
+                          }
                         }}
                       />
                       <label
@@ -539,7 +549,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                 hover:scale-105 hover:shadow-lg hover:text-black
                 focus:outline-none focus:ring-2 focus:ring-lime-900 "
                       >
-                        Choose File
+                        Choose Picture
                       </label>
                     </div>
 
@@ -548,18 +558,17 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                       {selectedFile && (
                         <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
                           <div className="flex items-center gap-2 flex-1 min-w-0">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="18"
-                              height="18"
-                              fill="none"
-                              stroke="#487D4D"
-                              strokeWidth="2"
-                              className="flex-shrink-0"
-                            >
-                              <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-4-4z" />
-                              <polyline points="14 2 14 8 20 8" />
-                            </svg>
+                            {previewUrl && (
+                              <div className="flex items-center gap-3 bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
+                                {/* รูป Preview */}
+                                <img
+                                  src={previewUrl}
+                                  onClick={() => setOpenPreview(true)}
+                                  alt="preview"
+                                  className="w-20 h-20"
+                                />
+                              </div>
+                            )}
 
                             <span className="text-sm text-gray-700 truncate flex-1 min-w-0">
                               {selectedFile.name}
@@ -590,6 +599,35 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                       )}
                     </div>
                   </div>
+                </div>
+                <div>
+                  {openPreview && previewUrl && (
+                    <div
+                      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+                      onClick={() => setOpenPreview(false)}
+                    >
+                      {/* กล่องรูป */}
+                      <div
+                        className="relative max-w-[90vw] max-h-[90vh]"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {/* ปุ่มปิด */}
+                        <button
+                          onClick={() => setOpenPreview(false)}
+                          className="absolute -top-4 -right-4 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-200"
+                        >
+                          ✕
+                        </button>
+
+                        {/* รูปภาพ */}
+                        <img
+                          src={previewUrl}
+                          alt="full preview"
+                          className="max-w-full max-h-[90vh] rounded-lg shadow-lg object-contain"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </Box>
