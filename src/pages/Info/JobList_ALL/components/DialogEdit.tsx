@@ -50,6 +50,7 @@ interface QAUpdateDialogProps {
   onClose: () => void;
   onSubmit: (data: QAUpdateData) => void;
   defaultData?: Partial<QAUpdateData>;
+  image?: string;
 }
 
 const DialogEdit: React.FC<QAUpdateDialogProps> = ({
@@ -57,6 +58,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
   onClose,
   onSubmit,
   defaultData = {},
+  image,
 }) => {
   const [formData, setFormData] = useState<QAUpdateData>({
     id: defaultData.id ?? "",
@@ -92,6 +94,10 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
       hide_yn: event.target.checked ? "Y" : "N",
     }));
   };
+
+  useEffect(() => {
+    console.log("DialogEdit image:", image);
+  }, [image]);
 
   useEffect(() => {
     if (open) {
@@ -566,6 +572,37 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                       >
                         Choose File
                       </label>
+                      {image && !selectedFile && (
+                        <Box
+                          sx={{
+                            mt: 1,
+                            p: 1,
+                            border: "1px dashed #80d8ff",
+                            borderRadius: 2,
+                            textAlign: "center",
+                          }}
+                        >
+                          <Typography
+                            variant="caption"
+                            sx={{ color: "#03a9f4" }}
+                          >
+                            Current Image
+                          </Typography>
+
+                          <Box
+                            component="img"
+                            src={image}
+                            alt="QA Claim"
+                            sx={{
+                              mt: 1,
+                              maxHeight: 200,
+                              maxWidth: "100%",
+                              objectFit: "contain",
+                              borderRadius: 2,
+                            }}
+                          />
+                        </Box>
+                      )}
                     </div>
 
                     {/* File Preview */}

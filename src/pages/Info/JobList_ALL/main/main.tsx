@@ -69,6 +69,7 @@ const JobList = () => {
     // handleUpload,
     handleCreateAndUpload,
     formHCA,
+    imageUrl,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -237,7 +238,7 @@ const JobList = () => {
     {
       field: "proc_esc_date",
       headerName: "Proc ESC",
-      minWidth: 120,
+      minWidth: 140,
       headerAlign: "center",
       align: "center",
       renderCell: (params) => {
@@ -550,6 +551,7 @@ const JobList = () => {
             onClose={handleCloseEditDialog}
             onSubmit={handleSubmitEdit}
             defaultData={selectedRow}
+            image={imageUrl}
           />
         )}
 
