@@ -153,7 +153,7 @@ const JobList = () => {
     {
       field: "qa_issue_date",
       headerName: "QA Issue Date",
-      minWidth: 170,
+      minWidth: 160,
       headerAlign: "center",
       align: "center",
       renderCell: (params) => {
@@ -208,7 +208,7 @@ const JobList = () => {
     {
       field: "proc_rc_date",
       headerName: "Proc RC",
-      minWidth: 130,
+      minWidth: 140,
       headerAlign: "center",
       align: "center",
       renderCell: (params) => {
