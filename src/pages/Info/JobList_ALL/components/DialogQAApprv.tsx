@@ -75,7 +75,7 @@ const DialogQAApproval: React.FC<QAApprovalDialogProps> = ({
       borderRadius: 1.5,
       backgroundColor: "#fafbff", // สีพื้นหลัง
       "& .MuiOutlinedInput-input": {
-        color: "#949393", // สีข้อความ
+        color: "#000", // สีข้อความ
       },
       "&:hover fieldset": {
         borderColor: "#949393",
