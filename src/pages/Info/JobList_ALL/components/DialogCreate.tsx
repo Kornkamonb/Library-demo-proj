@@ -549,7 +549,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                             hover:scale-105 hover:shadow-lg hover:text-black
                             focus:outline-none focus:ring-2 focus:ring-lime-900 "
                       >
-                        Choose Picture
+                        Choose Image
                       </label>
                     </div>
 

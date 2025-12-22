@@ -1,18 +1,14 @@
 import axios from "axios";
 
-export async function uploadCreate(id: string, file: File) {
+export async function GetPhoto(file: string) {
   try {
     const formData = new FormData();
-    formData.append("id", id);
     formData.append("file", file);
 
-    const response = await axios.post(
-      "http://10.17.77.111:3030/smart_qa_claim/upload/upload_photo_att",
-      formData,
+    const response = await axios.get(
+      `http://10.17.77.111:3030/smart_qa_claim/upload/image/${file}`,
       {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
+        responseType: "blob",
       }
     );
 

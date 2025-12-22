@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, forwardRef } from "react";
 import dayjs from "dayjs";
 import {
   Dialog,
@@ -13,15 +13,25 @@ import {
   Divider,
   Paper,
   Checkbox,
+  Zoom,
 } from "@mui/material";
 import { FormControlLabel } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
-
+import { TransitionProps } from "@mui/material/transitions";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+
+const Transition = forwardRef(function Transition(
+  props: TransitionProps & {
+    children: React.ReactElement<any, any>;
+  },
+  ref: React.Ref<unknown>
+) {
+  return <Zoom ref={ref} {...props} />;
+});
 
 interface QAUpdateData {
   id: string;
@@ -139,6 +149,10 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   // const handleSubmit = () => onSubmit(formData, selectedFile);
 
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [openPreview, setOpenPreview] = useState(false);
+  const [openPreviewNew, setOpenPreviewNew] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const handleRemoveFile = () => {
     setSelectedFile(null);
   };
@@ -169,9 +183,14 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={(_, reason) => {
+        if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+          onClose();
+        }
+      }}
       fullWidth
       maxWidth="lg"
+      slots={{ transition: Transition }}
       slotProps={{
         paper: {
           sx: {
@@ -550,10 +569,18 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                       <input
                         id="fileUpload"
                         type="file"
+                        accept="image/*"
                         className="hidden"
                         onChange={(e) => {
                           const file = e.target.files?.[0] ?? null;
                           setSelectedFile(file);
+
+                          if (file && file.type.startsWith("image/")) {
+                            const url = URL.createObjectURL(file);
+                            setPreviewUrl(url);
+                          } else {
+                            setPreviewUrl(null);
+                          }
                         }}
                       />
                       <label
@@ -570,7 +597,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                        hover:scale-105 hover:shadow-lg hover:text-black
                        focus:outline-none focus:ring-2 focus:ring-sky-900 "
                       >
-                        Choose File
+                        Choose Image
                       </label>
                       {image && !selectedFile && (
                         <Box
@@ -586,22 +613,59 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                             variant="caption"
                             sx={{ color: "#03a9f4" }}
                           >
-                            Current Image
+                            Current Image (Click to preview)
                           </Typography>
 
                           <Box
                             component="img"
                             src={image}
                             alt="QA Claim"
+                            onClick={() => {
+                              setPreviewImage(image);
+                              setOpenPreviewNew(true);
+                            }}
                             sx={{
                               mt: 1,
                               maxHeight: 200,
                               maxWidth: "100%",
                               objectFit: "contain",
                               borderRadius: 2,
+                              cursor: "pointer",
+                              transition: "0.2s",
+                              "&:hover": {
+                                opacity: 0.85,
+                                transform: "scale(1.2)",
+                              },
                             }}
                           />
                         </Box>
+                      )}
+                    </div>
+
+                    <div>
+                      {openPreviewNew && previewImage && (
+                        <div
+                          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+                          onClick={() => setOpenPreviewNew(false)}
+                        >
+                          <div
+                            className="relative max-w-[90vw] max-h-[90vh]"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <button
+                              onClick={() => setOpenPreviewNew(false)}
+                              className="absolute -top-4 -right-4 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-200"
+                            >
+                              ✕
+                            </button>
+
+                            <img
+                              src={previewImage}
+                              alt="full preview"
+                              className="max-w-full max-h-[90vh] rounded-lg shadow-lg object-contain"
+                            />
+                          </div>
+                        </div>
                       )}
                     </div>
 
@@ -610,18 +674,17 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                       {selectedFile && (
                         <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
                           <div className="flex items-center gap-2 flex-1 min-w-0">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="18"
-                              height="18"
-                              fill="none"
-                              stroke="#03a9f4"
-                              strokeWidth="2"
-                              className="flex-shrink-0"
-                            >
-                              <path d="M14 2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8l-4-4z" />
-                              <polyline points="14 2 14 8 20 8" />
-                            </svg>
+                            {previewUrl && (
+                              <div className="flex items-center gap-3 bg-gray-100 p-2 rounded-lg border border-[#c7d9c9]">
+                                {/* รูป Preview */}
+                                <img
+                                  src={previewUrl}
+                                  onClick={() => setOpenPreview(true)}
+                                  alt="preview"
+                                  className="w-20 h-20"
+                                />
+                              </div>
+                            )}
 
                             <span className="text-sm text-gray-700 truncate flex-1 min-w-0">
                               {selectedFile.name}
@@ -651,6 +714,35 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                         </div>
                       )}
                     </div>
+                  </div>
+                  <div>
+                    {openPreview && previewUrl && (
+                      <div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+                        onClick={() => setOpenPreview(false)}
+                      >
+                        {/* กล่องรูป */}
+                        <div
+                          className="relative max-w-[90vw] max-h-[90vh]"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {/* ปุ่มปิด */}
+                          <button
+                            onClick={() => setOpenPreview(false)}
+                            className="absolute -top-4 -right-4 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-200"
+                          >
+                            ✕
+                          </button>
+
+                          {/* รูปภาพ */}
+                          <img
+                            src={previewUrl}
+                            alt="full preview"
+                            className="max-w-full max-h-[90vh] rounded-lg shadow-lg object-contain"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

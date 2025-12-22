@@ -10,6 +10,7 @@ import { handleUpdateHCA } from "../funcs/HandleUpdateHCA";
 import { handleEditJob } from "../funcs/HandleEditJob";
 import { uploadCreate } from "../funcs/HandleUpload";
 import { uploadConfirm } from "../funcs/HandleUploadFile";
+import { GetPhoto } from "../funcs/GetPhotoAtt";
 
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
@@ -24,6 +25,7 @@ export const UseFeature = () => {
   const [openDialogEdit, setOpenDialogEdit] = useState(false);
   const [openDialogHRC, setOpenDialogHRC] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
+  const [imageUrl, setImageUrl] = useState<string>("");
 
   const initialFormState = {
     id: "",
@@ -222,8 +224,9 @@ export const UseFeature = () => {
     setOpenTableDialog(false);
   };
 
-  const handleOpenEditDialog = (row: any) => {
+  const handleOpenEditDialog = async (row: any) => {
     setSelectedRow(row);
+    await handleGetImage(row.photo_att);
     setOpenDialogEdit(true);
   };
   const handleCloseEditDialog = () => {
@@ -248,6 +251,18 @@ export const UseFeature = () => {
   const handleUploadCreate = async (id: string, file: File) => {
     const result = await uploadCreate(id, file);
     console.log("Upload result:", result);
+  };
+
+  const handleGetImage = async (file: string) => {
+    try {
+      const blob = await GetPhoto(file); // 👈 ได้ Blob
+      const url = URL.createObjectURL(blob); // 👈 แปลงเป็น URL
+
+      console.log("Image URL:", url);
+      setImageUrl(url); // 👈 set ตรงนี้ถูกต้องแล้ว
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const handleUploadConfirm = async (id: string, file: File) => {
@@ -363,5 +378,6 @@ export const UseFeature = () => {
     // handleUpload,
     handleCreateAndUpload,
     handleSubmitQAConfirmAndUpload,
+    imageUrl,
   };
 };

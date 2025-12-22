@@ -10,7 +10,7 @@ import { handleUpdateHCA } from "../funcs/HandleUpdateHCA";
 import { handleEditJob } from "../funcs/HandleEditJob";
 import { uploadCreate } from "../funcs/HandleUpload";
 import { uploadConfirm } from "../funcs/HandleUploadFile";
-import { GetPhoto } from "../funcs/GetFileReport.tsx";
+import { GetPhoto } from "../funcs/GetPhotoAtt";
 
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
@@ -229,6 +229,7 @@ export const UseFeature = () => {
     await handleGetImage(row.photo_att);
     setOpenDialogEdit(true);
   };
+
   const handleCloseEditDialog = () => {
     setOpenDialogEdit(false);
   };

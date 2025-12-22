@@ -6,7 +6,10 @@ export async function GetPhoto(file: string) {
     formData.append("file", file);
 
     const response = await axios.get(
-      `http://10.17.77.111:3030/smart_qa_claim/upload/image/${file}`
+      `http://10.17.77.111:3030/smart_qa_claim/upload/image/${file}`,
+      {
+        responseType: "blob",
+      }
     );
 
     return response.data;

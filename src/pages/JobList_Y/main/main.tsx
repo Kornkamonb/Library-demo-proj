@@ -69,6 +69,7 @@ const JobList = () => {
     // handleUpload,
     handleCreateAndUpload,
     formHCA,
+    imageUrl,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -168,18 +169,26 @@ const JobList = () => {
               width: 146,
               height: 30,
               borderRadius: 8,
-              background: " rgba(255, 252, 0, 0.8) ",
-              border: " rgba(255, 252, 0, 0.8)",
+              background: "rgba(255, 252, 0, 0.8)",
+              border: "rgba(255, 252, 0, 0.8)",
               transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+
               "&:hover": {
-                background: "linear-gradient(135deg, #060270 0%, #060270 100%)",
-                borderColor: "#060270",
-                color: "white",
-                transform: "scale(1.05) rotate(1deg)",
-                boxShadow: "0 4px 12px rgba(13, 0, 255, 0.8)",
-                "& .MuiSvgIcon-root": {
-                  color: "white",
-                },
+                background: "#060270",
+                color: "#fff",
+              },
+
+              "&:active": {
+                background: "#060270", // 👈 สำคัญ
+              },
+
+              "&:focus": {
+                background: "rgba(255, 252, 0, 0.8)",
+              },
+
+              "&:focus-visible": {
+                outline: "none",
+                background: "rgba(255, 252, 0, 0.8)",
               },
             }}
           >
@@ -550,6 +559,7 @@ const JobList = () => {
             onClose={handleCloseEditDialog}
             onSubmit={handleSubmitEdit}
             defaultData={selectedRow}
+            image={imageUrl}
           />
         )}
 
