@@ -146,7 +146,11 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={(_, reason) => {
+        if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+          onClose();
+        }
+      }}
       fullWidth
       maxWidth="lg"
       slotProps={{

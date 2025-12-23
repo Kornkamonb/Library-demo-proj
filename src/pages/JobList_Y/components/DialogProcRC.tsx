@@ -108,7 +108,11 @@ export default function DialogProcRC({
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={(_, reason) => {
+        if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+          onClose();
+        }
+      }}
       maxWidth="lg"
       fullWidth
       slotProps={{

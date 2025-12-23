@@ -39,7 +39,14 @@ const FinishDialog: React.FC<finishDialogProps> = ({
   };
 
   return (
-    <Dialog open={open} onClose={onClose}>
+    <Dialog
+      open={open}
+      onClose={(_, reason) => {
+        if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+          onClose();
+        }
+      }}
+    >
       <DialogTitle>Set Finish Job</DialogTitle>
       <DialogContent>
         <TextField

@@ -146,7 +146,11 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={(_, reason) => {
+        if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+          onClose();
+        }
+      }}
       fullWidth
       maxWidth="lg"
       slotProps={{
@@ -565,7 +569,14 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                                   src={previewUrl}
                                   onClick={() => setOpenPreview(true)}
                                   alt="preview"
-                                  className="w-20 h-20"
+                                  className=" w-30 h-20 
+                                  object-cover
+                                  rounded-md
+                                  cursor-pointer
+                                  transition-all duration-300 ease-in-out
+                                  hover:scale-110
+                                  hover:shadow-lg
+                                  hover:ring-2 hover:ring-blue-400"
                                 />
                               </div>
                             )}

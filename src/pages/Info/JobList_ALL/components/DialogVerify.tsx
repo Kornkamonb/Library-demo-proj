@@ -82,7 +82,11 @@ const DialogQAVerify: React.FC<QAVerifyDialogProps> = ({
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={(_, reason) => {
+        if (reason !== "backdropClick" && reason !== "escapeKeyDown") {
+          onClose();
+        }
+      }}
       maxWidth="md"
       fullWidth
       slotProps={{
