@@ -158,11 +158,6 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
                   gridTemplateColumns: "repeat(3, 1fr)",
                   gap: 2.5,
                   borderRadius: 2,
-
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    boxShadow: "0 4px 12px rgba(102, 126, 234, 0.15)",
-                  },
                 }}
               >
                 <TextField
@@ -208,7 +203,11 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
                   onChange={handleChange("doc_issue_date")}
                   fullWidth
                   size="small"
-                  InputLabelProps={{ shrink: true }}
+                  slotProps={{
+                    inputLabel: {
+                      shrink: true,
+                    },
+                  }}
                   sx={textFieldStyles}
                 />
               </Box>
@@ -266,7 +265,11 @@ const DialogHCAReport: React.FC<HCAReportDialogProps> = ({
                   onChange={handleChange("plan_date")}
                   fullWidth
                   size="small"
-                  InputLabelProps={{ shrink: true }}
+                  slotProps={{
+                    inputLabel: {
+                      shrink: true,
+                    },
+                  }}
                   sx={textFieldStyles}
                 />
                 <TextField
