@@ -31,7 +31,7 @@ export const handleCreate = async (formData: any) => {
     const response = await axios.post(url, body);
 
     if (response.status === 200 && response.data?.status === "OK") {
-      Swal.fire({
+      await Swal.fire({
         icon: "success",
         title: "บันทึกสำเร็จ",
         text: response.data.message || "สร้างรายการ QA สำเร็จ",
@@ -48,7 +48,7 @@ export const handleCreate = async (formData: any) => {
         id: newId,
       };
     } else {
-      Swal.fire({
+      await Swal.fire({
         icon: "error",
         title: "เกิดข้อผิดพลาด",
         text: response.data.message || "ไม่สามารถบันทึกข้อมูลได้",
@@ -56,7 +56,7 @@ export const handleCreate = async (formData: any) => {
       return { success: false };
     }
   } catch (err: any) {
-    Swal.fire({
+    await Swal.fire({
       icon: "error",
       title: "Server Error",
       text: err.message || "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้",

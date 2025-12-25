@@ -32,7 +32,7 @@ export const handleEditJob = async (row: any, formData: any) => {
     const response = await axios.patch(url, body);
 
     if (response.status === 200 && response.data?.status === "OK") {
-      Swal.fire({
+      await Swal.fire({
         icon: "success",
         title: "🎉 อัปเดตสำเร็จ",
         text: response.data.message || "อัปเดตข้อมูล QA สำเร็จ",
@@ -45,7 +45,7 @@ export const handleEditJob = async (row: any, formData: any) => {
       return { success: true, data: tableData };
     }
 
-    Swal.fire({
+    await Swal.fire({
       icon: "error",
       title: "❌ เกิดข้อผิดพลาด",
       text: response.data?.message || "ไม่สามารถอัปเดตข้อมูลได้",
@@ -53,7 +53,7 @@ export const handleEditJob = async (row: any, formData: any) => {
 
     return { success: false };
   } catch (err: any) {
-    Swal.fire({
+    await Swal.fire({
       icon: "error",
       title: "🚨 Server Error",
       text: err.message || "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้",
