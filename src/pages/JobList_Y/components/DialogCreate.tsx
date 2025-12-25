@@ -267,19 +267,26 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
           <Divider sx={{ mb: 2, borderColor: "#487D4D", borderWidth: 1.5 }} />
 
           <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-7 gap-2">
-            <div className="col-span-2">
+            <div className="md: col-span-2">
               <TextField
+                select
                 fullWidth
                 size="small"
-                label="FACTORY SITE"
+                label="FAC SITE"
                 value={formData.fac_site}
                 onChange={handleChange("fac_site")}
                 margin="dense"
                 sx={textFieldStyles}
-              />
+              >
+                <MenuItem value="A1">A1</MenuItem>
+                <MenuItem value="N1">N1 </MenuItem>
+                <MenuItem value="K1">K1</MenuItem>
+                <MenuItem value="P1">P1</MenuItem>
+              </TextField>
             </div>
-            <div className="col-span-2">
+            <div className="md: col-span-2">
               <TextField
+                select
                 fullWidth
                 size="small"
                 label="PRODUCT TYPE"
@@ -287,7 +294,10 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                 onChange={handleChange("product_type")}
                 margin="dense"
                 sx={textFieldStyles}
-              />
+              >
+                <MenuItem value="EFPC">EFPC</MenuItem>
+                <MenuItem value="SMT">SMT</MenuItem>
+              </TextField>
             </div>
             <div className="col-span-2 lg:col-span-3">
               <TextField
