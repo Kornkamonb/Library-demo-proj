@@ -23,6 +23,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 interface QAUpdateData {
   fac_site: string;
   product_type: string;
+  car_info_no: string;
   car_no: string;
   product_name: string;
   apn_no: string;
@@ -57,6 +58,8 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
   const [formData, setFormData] = useState<QAUpdateData>({
     fac_site: defaultData.fac_site ?? "",
     product_type: defaultData.product_type ?? "",
+
+    car_info_no: defaultData.car_info_no ?? "",
     car_no: defaultData.car_no ?? "",
     product_name: defaultData.product_name ?? "",
     apn_no: defaultData.apn_no ?? "",
@@ -87,6 +90,7 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
       setFormData({
         fac_site: defaultData.fac_site ?? "",
         product_type: defaultData.product_type ?? "",
+        car_info_no: defaultData.car_info_no ?? "",
         car_no: defaultData.car_no ?? "",
         product_name: defaultData.product_name ?? "",
         apn_no: defaultData.apn_no ?? "",
@@ -305,8 +309,8 @@ const DialogCreate: React.FC<QAUpdateDialogProps> = ({
                 fullWidth
                 size="small"
                 label="CAR NO"
-                value={formData.car_no}
-                onChange={handleChange("car_no")}
+                value={formData.car_info_no}
+                onChange={handleChange("car_info_no")}
                 margin="dense"
                 sx={textFieldStyles}
               >
