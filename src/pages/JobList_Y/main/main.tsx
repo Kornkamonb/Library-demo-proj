@@ -236,14 +236,6 @@ const JobList = () => {
             }}
           >
             {formattedDate}
-            <EditIcon
-              fontSize="small"
-              sx={{
-                color: "#060270",
-                transition: "color 0.25s ease",
-                ml: 0.5,
-              }}
-            />
           </IconButton>
         );
       },
@@ -258,11 +250,44 @@ const JobList = () => {
         const value = params.value;
 
         if (value) {
-          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm ");
+          const formattedTime = dayjs(value).format("YYYY-MM-DD");
           return (
-            <span style={{ fontWeight: 500, color: "#0734FF" }}>
-              {formattedTime}
-            </span>
+            <div className="p-1">
+              <IconButton
+                color="success"
+                size="small"
+                onClick={() => handleOpenRCDialog(params.row)}
+                sx={{
+                  width: 120,
+                  borderRadius: 8,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "rgba(255, 252, 0, 0.8)",
+                  border: "rgba(255, 252, 0, 0.8)",
+                  transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  padding: 0.5,
+                  "&:hover": {
+                    background: "#060270",
+                    color: "#fff",
+                  },
+
+                  "&:active": {
+                    background: "#060270", // 👈 สำคัญ
+                  },
+
+                  "&:focus": {
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+
+                  "&:focus-visible": {
+                    outline: "none",
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+                }}
+              >
+                {formattedTime}
+              </IconButton>
+            </div>
           );
         } else {
           return (
@@ -297,11 +322,44 @@ const JobList = () => {
         const isRcNull = !params.row.proc_rc_date;
 
         if (value) {
-          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm ");
+          const formattedTime = dayjs(value).format("YYYY-MM-DD");
           return (
-            <span style={{ fontWeight: 500, color: "#0734FF" }}>
-              {formattedTime}
-            </span>
+            <div className="p-1">
+              <IconButton
+                color="success"
+                size="small"
+                onClick={() => handleOpenESCDialog(params.row)}
+                sx={{
+                  width: 120,
+                  borderRadius: 8,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "rgba(255, 252, 0, 0.8)",
+                  border: "rgba(255, 252, 0, 0.8)",
+                  transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  padding: 0.5,
+                  "&:hover": {
+                    background: "#060270",
+                    color: "#fff",
+                  },
+
+                  "&:active": {
+                    background: "#060270", // 👈 สำคัญ
+                  },
+
+                  "&:focus": {
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+
+                  "&:focus-visible": {
+                    outline: "none",
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+                }}
+              >
+                {formattedTime}
+              </IconButton>
+            </div>
           );
         } else {
           return (
@@ -344,11 +402,44 @@ const JobList = () => {
         const isEscNull = !params.row.proc_esc_date;
 
         if (value) {
-          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
+          const formattedTime = dayjs(value).format("YYYY-MM-DD");
           return (
-            <span style={{ fontWeight: 500, color: "#0734FF" }}>
-              {formattedTime}
-            </span>
+            <div className="p-1">
+              <IconButton
+                color="success"
+                size="small"
+                onClick={() => handleOpenConfirmDialog(params.row)}
+                sx={{
+                  width: 120,
+                  borderRadius: 8,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "rgba(255, 252, 0, 0.8)",
+                  border: "rgba(255, 252, 0, 0.8)",
+                  transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  padding: 0.5,
+                  "&:hover": {
+                    background: "#060270",
+                    color: "#fff",
+                  },
+
+                  "&:active": {
+                    background: "#060270", // 👈 สำคัญ
+                  },
+
+                  "&:focus": {
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+
+                  "&:focus-visible": {
+                    outline: "none",
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+                }}
+              >
+                {formattedTime}
+              </IconButton>
+            </div>
           );
         } else {
           return (
@@ -391,11 +482,45 @@ const JobList = () => {
         const isQAconfirmNull = !params.row.qa_confirm_date;
 
         if (value) {
-          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
+          const formattedTime = dayjs(value).format("YYYY-MM-DD");
+
           return (
-            <span style={{ fontWeight: 500, color: "#0734FF" }}>
-              {formattedTime}
-            </span>
+            <div className="p-1">
+              <IconButton
+                color="success"
+                size="small"
+                onClick={() => handleOpenApprovalDialog(params.row)}
+                sx={{
+                  width: 120,
+                  borderRadius: 8,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "rgba(255, 252, 0, 0.8)",
+                  border: "rgba(255, 252, 0, 0.8)",
+                  transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  padding: 0.5,
+                  "&:hover": {
+                    background: "#060270",
+                    color: "#fff",
+                  },
+
+                  "&:active": {
+                    background: "#060270", // 👈 สำคัญ
+                  },
+
+                  "&:focus": {
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+
+                  "&:focus-visible": {
+                    outline: "none",
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+                }}
+              >
+                {formattedTime}
+              </IconButton>
+            </div>
           );
         } else {
           return (
@@ -438,11 +563,44 @@ const JobList = () => {
         const isQAApprNull = !params.row.qa_apprv_date;
 
         if (value) {
-          const formattedTime = dayjs(value).format("YYYY-MM-DD HH:mm");
+          const formattedTime = dayjs(value).format("YYYY-MM-DD");
           return (
-            <span style={{ fontWeight: 500, color: "#0734FF" }}>
-              {formattedTime}
-            </span>
+            <div className="p-1">
+              <IconButton
+                color="success"
+                size="small"
+                onClick={() => handleOpenVerifyDialog(params.row)}
+                sx={{
+                  width: 120,
+                  borderRadius: 8,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "rgba(255, 252, 0, 0.8)",
+                  border: "rgba(255, 252, 0, 0.8)",
+                  transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  padding: 0.5,
+                  "&:hover": {
+                    background: "#060270",
+                    color: "#fff",
+                  },
+
+                  "&:active": {
+                    background: "#060270", // 👈 สำคัญ
+                  },
+
+                  "&:focus": {
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+
+                  "&:focus-visible": {
+                    outline: "none",
+                    background: "rgba(255, 252, 0, 0.8)",
+                  },
+                }}
+              >
+                {formattedTime}
+              </IconButton>
+            </div>
           );
         } else {
           return (

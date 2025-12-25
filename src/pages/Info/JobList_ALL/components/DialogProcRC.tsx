@@ -338,6 +338,9 @@ export default function DialogProcRC({
                     onChange={handleChange}
                     size="small"
                     sx={textFieldStyles}
+                    multiline // ✅ เปิดให้พิมพ์หลายบรรทัด
+                    minRows={3} // ✅ จำนวนบรรทัดขั้นต่ำ
+                    maxRows={7}
                   />
                 </div>
               </Box>
