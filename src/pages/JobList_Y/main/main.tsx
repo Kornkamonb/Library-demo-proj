@@ -70,9 +70,52 @@ const JobList = () => {
     handleCreateAndUpload,
     formHCA,
     imageUrl,
+    handleDeleteJob,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
+    {
+      field: "delete",
+      headerName: "Delete",
+      width: 80,
+      headerAlign: "center",
+      align: "center",
+      renderCell: (params: any) => (
+        <div className="flex items-center justify-center">
+          <button
+            onClick={() => handleDeleteJob(params.row.id)}
+            className="
+            flex items-center justify-center gap-2
+            px-3 py-1.5 
+            bg-red-400 hover:bg-red-600 
+            text-black font-semibold
+            cursor-pointer
+            rounded-full shadow-md
+            transition-all duration-300
+            hover:scale-105 hover:shadow-lg hover:text-white
+            focus:outline-none focus:ring-2 focus:ring-red-300
+          "
+          >
+            {/* ถังขยะ icon (Heroicons) */}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+              className="w-5 h-5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 7h12M9 7V4h6v3m-7 4v7m4-7v7m4-7v7M4 7h16"
+              />
+            </svg>
+          </button>
+        </div>
+      ),
+    },
+
     {
       field: "id",
       headerName: "PQE Job ID",

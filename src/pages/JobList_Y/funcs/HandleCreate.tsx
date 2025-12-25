@@ -31,10 +31,10 @@ export const handleCreate = async (formData: any) => {
     const response = await axios.post(url, body);
 
     if (response.status === 200 && response.data?.status === "OK") {
-      Swal.fire({
+      await Swal.fire({
         icon: "success",
         title: "บันทึกสำเร็จ",
-        text: response.data.message || "สร้างรายการ QA สำเร็จ",
+        text: "สร้างรายการ QA Claim สำเร็จ",
         timer: 2000,
         showConfirmButton: false,
       });

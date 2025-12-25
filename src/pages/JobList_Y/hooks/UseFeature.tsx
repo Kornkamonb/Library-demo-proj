@@ -11,6 +11,7 @@ import { handleEditJob } from "../funcs/HandleEditJob";
 import { uploadCreate } from "../funcs/HandleUpload";
 import { uploadConfirm } from "../funcs/HandleUploadFile";
 import { GetPhoto } from "../funcs/GetPhotoAtt";
+import { handleDelete } from "../funcs/HandleDeleteJob";
 
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
@@ -324,6 +325,15 @@ export const UseFeature = () => {
     return;
   };
 
+  const handleDeleteJob = async (id: string) => {
+    const response = await handleDelete(id);
+    if (response.success) {
+      await fetchTableData();
+      return response;
+    }
+    return null;
+  };
+
   return {
     tableData,
     tableDataLoading,
@@ -379,5 +389,7 @@ export const UseFeature = () => {
     handleCreateAndUpload,
     handleSubmitQAConfirmAndUpload,
     imageUrl,
+
+    handleDeleteJob,
   };
 };
