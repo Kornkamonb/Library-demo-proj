@@ -11,7 +11,7 @@ export const handleCreate = async (formData: any) => {
     const body = {
       fac_site: formData.fac_site,
       product_type: formData.product_type,
-      car_no: formData.car_no,
+      car_info_no: formData.car_info_no,
       product_name: formData.product_name,
       apn_no: formData.apn_no,
       inv_lot_claim: formData.inv_lot_claim,

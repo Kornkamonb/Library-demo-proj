@@ -339,7 +339,6 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
               </div>
               <div className="md: col-span-2">
                 <TextField
-                  select
                   fullWidth
                   size="small"
                   label="CAR NO"
@@ -347,14 +346,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   onChange={handleChange("car_no")}
                   margin="dense"
                   sx={textFieldStyles}
-                >
-                  <MenuItem value="EC">EC</MenuItem>
-                  <MenuItem value="EO">EO </MenuItem>
-                  <MenuItem value="SC">SC</MenuItem>
-                  <MenuItem value="SO">SO</MenuItem>
-                  <MenuItem value="EFPC_info.">EFPC_info.</MenuItem>
-                  <MenuItem value="SMT_info.">SMT_info.</MenuItem>
-                </TextField>
+                ></TextField>
               </div>
             </div>
           </Box>

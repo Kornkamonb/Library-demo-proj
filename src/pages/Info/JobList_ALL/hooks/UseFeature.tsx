@@ -32,7 +32,7 @@ export const UseFeature = () => {
     id: "",
     fac_site: "",
     product_type: "",
-    car_no: "",
+    car_info_no: "",
     product_name: "",
     apn_no: "",
     inv_lot_claim: "",
