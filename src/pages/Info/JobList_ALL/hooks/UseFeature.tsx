@@ -177,8 +177,9 @@ export const UseFeature = () => {
     setFormData(initialFormState);
   };
 
-  const handleOpenConfirmDialog = (row: any) => {
+  const handleOpenConfirmDialog = async (row: any) => {
     setSelectedRow(row);
+    await handleGetImage(row.qa_8d_report_att);
     setOpenDialogConfirm(true);
   };
   const handleCloseConfirmDialog = () => {
