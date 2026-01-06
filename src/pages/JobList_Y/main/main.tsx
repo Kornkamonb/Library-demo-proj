@@ -1,6 +1,6 @@
 import TableMui from "../components/DynamicDataGrid.tsx";
 import dayjs from "dayjs";
-import { IconButton } from "@mui/material";
+import { IconButton, Typography } from "@mui/material";
 
 import { UseFeature } from "../hooks/UseFeature.tsx";
 import { GridColDef } from "@mui/x-data-grid";
@@ -209,33 +209,49 @@ const JobList = () => {
             size="small"
             onClick={() => handleOpenEditDialog(params.row)}
             sx={{
-              width: 146,
-              height: 30,
+              width: 120,
+
               borderRadius: 8,
-              background: "rgba(255, 252, 0, 0.8)",
-              border: "rgba(255, 252, 0, 0.8)",
+              background: "rgba(39, 161, 245, 0.51)",
+              border: "rgba(39, 161, 245, 0.51)",
               transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
 
               "&:hover": {
-                background: "#060270",
+                background: "#075995",
                 color: "#fff",
+                transform: "scale(1.1)",
               },
 
               "&:active": {
-                background: "#060270", // 👈 สำคัญ
+                background: "#075995", // 👈 สำคัญ
               },
 
               "&:focus": {
-                background: "rgba(255, 252, 0, 0.8)",
+                background: "rgba(39, 161, 245, 0.51)",
               },
 
               "&:focus-visible": {
                 outline: "none",
-                background: "rgba(255, 252, 0, 0.8)",
+                background: "rgba(39, 161, 245, 0.51)",
               },
             }}
           >
-            {formattedDate}
+            <Typography
+              sx={{
+                fontSize: "0.9rem", // ✔ ขนาดกำลังดีใน DataGrid
+                fontWeight: 500, // ✔ ชัด อ่านง่าย
+                letterSpacing: "0.4px", // ✔ วันที่ดูเป็นระเบียบ
+                color: "#000",
+
+                lineHeight: 1,
+                userSelect: "none",
+                "&:hover": {
+                  color: "#fff",
+                },
+              }}
+            >
+              {formattedDate}
+            </Typography>
           </IconButton>
         );
       },
@@ -262,30 +278,46 @@ const JobList = () => {
                   borderRadius: 8,
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "rgba(255, 252, 0, 0.8)",
-                  border: "rgba(255, 252, 0, 0.8)",
+                  background: "rgba(39, 161, 245, 0.51)",
+                  border: "rgba(39, 161, 245, 0.51)",
                   transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                   padding: 0.5,
                   "&:hover": {
-                    background: "#060270",
+                    background: "#075995",
                     color: "#fff",
+                    transform: "scale(1.1)",
                   },
 
                   "&:active": {
-                    background: "#060270", // 👈 สำคัญ
+                    background: "#075995", // 👈 สำคัญ
                   },
 
                   "&:focus": {
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
 
                   "&:focus-visible": {
                     outline: "none",
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
                 }}
               >
-                {formattedTime}
+                <Typography
+                  sx={{
+                    fontSize: "0.9rem", // ✔ ขนาดกำลังดีใน DataGrid
+                    fontWeight: 500, // ✔ ชัด อ่านง่าย
+                    letterSpacing: "0.4px", // ✔ วันที่ดูเป็นระเบียบ
+                    color: "#000",
+                    transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                    lineHeight: 1,
+                    userSelect: "none",
+                    "&:hover": {
+                      color: "#fff",
+                    },
+                  }}
+                >
+                  {formattedTime}
+                </Typography>
               </IconButton>
             </div>
           );
@@ -298,13 +330,19 @@ const JobList = () => {
                 onClick={() => handleOpenRCDialog(params.row)}
                 sx={{
                   backgroundColor: "#E2E2E2",
+                  transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                   borderRadius: "16px",
                   "&:hover": {
+                    transform: "scale(1.2)",
                     backgroundColor: "#BDBDBD",
                   },
                 }}
               >
-                <AddIcon />
+                <AddIcon
+                  sx={{
+                    fontSize: 16,
+                  }}
+                />
               </IconButton>
             </div>
           );
@@ -334,30 +372,45 @@ const JobList = () => {
                   borderRadius: 8,
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "rgba(255, 252, 0, 0.8)",
-                  border: "rgba(255, 252, 0, 0.8)",
+                  background: "rgba(39, 161, 245, 0.51)",
+                  border: "rgba(39, 161, 245, 0.51)",
                   transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                   padding: 0.5,
                   "&:hover": {
-                    background: "#060270",
+                    background: "#075995",
                     color: "#fff",
+                    transform: "scale(1.1)",
                   },
 
                   "&:active": {
-                    background: "#060270", // 👈 สำคัญ
+                    background: "#075995", // 👈 สำคัญ
                   },
 
                   "&:focus": {
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
 
                   "&:focus-visible": {
                     outline: "none",
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
                 }}
               >
-                {formattedTime}
+                <Typography
+                  sx={{
+                    fontSize: "0.9rem", // ✔ ขนาดกำลังดีใน DataGrid
+                    fontWeight: 500, // ✔ ชัด อ่านง่าย
+                    letterSpacing: "0.4px", // ✔ วันที่ดูเป็นระเบียบ
+                    color: "#000",
+                    lineHeight: 1,
+                    userSelect: "none",
+                    "&:hover": {
+                      color: "#fff",
+                    },
+                  }}
+                >
+                  {formattedTime}
+                </Typography>
               </IconButton>
             </div>
           );
@@ -374,14 +427,17 @@ const JobList = () => {
                 borderRadius: "16px",
                 color: isRcNull ? "#9E9E9E" : "success.main",
                 cursor: isRcNull ? "not-allowed" : "pointer",
+                transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                 pointerEvents: "auto", // สำคัญ
                 "&:hover": {
+                  transform: isRcNull ? "scale(1.0)" : "scale(1.2)",
                   backgroundColor: isRcNull ? "#E2E2E2" : "#BDBDBD",
                 },
               }}
             >
               <AddIcon
                 sx={{
+                  fontSize: 16,
                   color: isRcNull ? "#9E9E9E" : "base", // ← สี icon
                 }}
               />
@@ -414,30 +470,46 @@ const JobList = () => {
                   borderRadius: 8,
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "rgba(255, 252, 0, 0.8)",
-                  border: "rgba(255, 252, 0, 0.8)",
+                  background: "rgba(39, 161, 245, 0.51)",
+                  border: "rgba(39, 161, 245, 0.51)",
                   transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                   padding: 0.5,
                   "&:hover": {
-                    background: "#060270",
+                    background: "#075995",
                     color: "#fff",
+                    transform: "scale(1.1)",
                   },
 
                   "&:active": {
-                    background: "#060270", // 👈 สำคัญ
+                    background: "#075995", // 👈 สำคัญ
                   },
 
                   "&:focus": {
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
 
                   "&:focus-visible": {
                     outline: "none",
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
                 }}
               >
-                {formattedTime}
+                <Typography
+                  sx={{
+                    fontSize: "0.9rem", // ✔ ขนาดกำลังดีใน DataGrid
+                    fontWeight: 500, // ✔ ชัด อ่านง่าย
+                    letterSpacing: "0.4px", // ✔ วันที่ดูเป็นระเบียบ
+                    color: "#000",
+
+                    lineHeight: 1,
+                    userSelect: "none",
+                    "&:hover": {
+                      color: "#fff",
+                    },
+                  }}
+                >
+                  {formattedTime}
+                </Typography>
               </IconButton>
             </div>
           );
@@ -454,14 +526,17 @@ const JobList = () => {
                 borderRadius: "16px",
                 color: isEscNull ? "#9E9E9E" : "success.main",
                 cursor: isEscNull ? "not-allowed" : "pointer",
+                transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                 pointerEvents: "auto", // สำคัญ
                 "&:hover": {
+                  transform: isEscNull ? "scale(1.0)" : "scale(1.2)",
                   backgroundColor: isEscNull ? "#E2E2E2" : "#BDBDBD",
                 },
               }}
             >
               <AddIcon
                 sx={{
+                  fontSize: 16,
                   color: isEscNull ? "#9E9E9E" : "base", // ← สี icon
                 }}
               />
@@ -495,30 +570,46 @@ const JobList = () => {
                   borderRadius: 8,
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "rgba(255, 252, 0, 0.8)",
-                  border: "rgba(255, 252, 0, 0.8)",
+                  background: "rgba(39, 161, 245, 0.51)",
+                  border: "rgba(39, 161, 245, 0.51)",
                   transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                   padding: 0.5,
                   "&:hover": {
-                    background: "#060270",
+                    background: "#075995",
                     color: "#fff",
+                    transform: "scale(1.1)",
                   },
 
                   "&:active": {
-                    background: "#060270", // 👈 สำคัญ
+                    background: "#075995", // 👈 สำคัญ
                   },
 
                   "&:focus": {
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
 
                   "&:focus-visible": {
                     outline: "none",
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
                 }}
               >
-                {formattedTime}
+                <Typography
+                  sx={{
+                    fontSize: "0.9rem", // ✔ ขนาดกำลังดีใน DataGrid
+                    fontWeight: 500, // ✔ ชัด อ่านง่าย
+                    letterSpacing: "0.4px", // ✔ วันที่ดูเป็นระเบียบ
+                    color: "#000",
+
+                    lineHeight: 1,
+                    userSelect: "none",
+                    "&:hover": {
+                      color: "#fff",
+                    },
+                  }}
+                >
+                  {formattedTime}
+                </Typography>
               </IconButton>
             </div>
           );
@@ -535,14 +626,17 @@ const JobList = () => {
                 borderRadius: "16px",
                 color: isQAconfirmNull ? "#9E9E9E" : "success.main",
                 cursor: isQAconfirmNull ? "not-allowed" : "pointer",
+                transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                 pointerEvents: "auto",
                 "&:hover": {
+                  transform: isQAconfirmNull ? "scale(1.0)" : "scale(1.2)",
                   backgroundColor: isQAconfirmNull ? "#E2E2E2" : "#BDBDBD",
                 },
               }}
             >
               <AddIcon
                 sx={{
+                  fontSize: 16,
                   color: isQAconfirmNull ? "#9E9E9E" : "base",
                 }}
               />
@@ -575,30 +669,46 @@ const JobList = () => {
                   borderRadius: 8,
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "rgba(255, 252, 0, 0.8)",
-                  border: "rgba(255, 252, 0, 0.8)",
+                  background: "rgba(39, 161, 245, 0.51)",
+                  border: "rgba(39, 161, 245, 0.51)",
                   transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                   padding: 0.5,
                   "&:hover": {
-                    background: "#060270",
+                    background: "#075995",
                     color: "#fff",
+                    transform: "scale(1.1)",
                   },
 
                   "&:active": {
-                    background: "#060270", // 👈 สำคัญ
+                    background: "#075995", // 👈 สำคัญ
                   },
 
                   "&:focus": {
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
 
                   "&:focus-visible": {
                     outline: "none",
-                    background: "rgba(255, 252, 0, 0.8)",
+                    background: "rgba(39, 161, 245, 0.51)",
                   },
                 }}
               >
-                {formattedTime}
+                <Typography
+                  sx={{
+                    fontSize: "0.9rem", // ✔ ขนาดกำลังดีใน DataGrid
+                    fontWeight: 500, // ✔ ชัด อ่านง่าย
+                    letterSpacing: "0.4px", // ✔ วันที่ดูเป็นระเบียบ
+                    color: "#000",
+
+                    lineHeight: 1,
+                    userSelect: "none",
+                    "&:hover": {
+                      color: "#fff",
+                    },
+                  }}
+                >
+                  {formattedTime}
+                </Typography>
               </IconButton>
             </div>
           );
@@ -617,12 +727,14 @@ const JobList = () => {
                 cursor: isQAApprNull ? "not-allowed" : "pointer",
                 pointerEvents: "auto",
                 "&:hover": {
+                  transform: isQAApprNull ? "scale(1.0)" : "scale(1.2)",
                   backgroundColor: isQAApprNull ? "#E2E2E2" : "#BDBDBD",
                 },
               }}
             >
               <AddIcon
                 sx={{
+                  fontSize: 16,
                   color: isQAApprNull ? "#9E9E9E" : "base",
                 }}
               />
