@@ -1,4 +1,7 @@
 import React from "react";
+import OngoingIcon from "../../../../../public/icon/ongoing.png";
+
+import CheckIcon from "../../../../../public/icon/check.png";
 
 interface LotData {
   status: string;
@@ -48,13 +51,18 @@ const RejectCardList: React.FC<Props> = ({ cardData, onStatusClick }) => {
 
           <div className="flex items-center justify-center gap-2">
             <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
+              <img
+                src={item.status === "Finish" ? CheckIcon : OngoingIcon}
+                alt={item.status}
+                className="w-10 h-10"
+              />
               {item.status}
             </h2>
 
             <div className="">
               <div
                 className={`  items-center justify-between p-2 rounded-xl ${
-                  item.status === "Open"
+                  item.status === "Finish"
                     ? "bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200"
                     : "bg-gradient-to-r from-orange-50 to-amber-50 border-2 border-orange-200"
                 }`}
