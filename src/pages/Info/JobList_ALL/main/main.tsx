@@ -864,7 +864,7 @@ const JobList = () => {
           </div>
           <div className="flex items-end justify-end">
             <button
-              className={`font-semibold py-1 px-4 mb-2 rounded-lg shadow-md transition duration-300 bg-lime-300 hover:bg-lime-700 text-black hover:text-white
+              className={`cursor-pointer font-semibold py-1 px-4 mb-2 rounded-lg shadow-md transition duration-300 bg-lime-300 hover:bg-lime-700 text-black hover:text-white
           `}
               onClick={() => exportToExcel(dataExport, "Exported_Data")}
             >

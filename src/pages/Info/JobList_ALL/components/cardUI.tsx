@@ -37,7 +37,7 @@ const RejectCardList: React.FC<Props> = ({ cardData, onStatusClick }) => {
         >
           {/* Background Gradient Accent */}
           <div
-            className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500 ${
+            className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500 cursor-pointer ${
               item.status === "Finish"
                 ? "bg-gradient-to-br from-blue-500/10 to-cyan-500/10"
                 : "bg-gradient-to-br from-orange-500/10 to-amber-500/10"
@@ -79,7 +79,7 @@ const RejectCardList: React.FC<Props> = ({ cardData, onStatusClick }) => {
           <div
             className={`absolute bottom-0 left-0 right-0 h-1 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ${
               item.status === "Finish"
-                ? "bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600"
+                ? "bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600 "
                 : "bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600"
             }`}
           />
