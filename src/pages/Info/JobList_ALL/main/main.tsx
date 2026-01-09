@@ -4,7 +4,7 @@ import { IconButton, Typography } from "@mui/material";
 import CardStatus from "../components/cardUI.tsx";
 import { UseFeature } from "../hooks/UseFeature.tsx";
 import { GridColDef } from "@mui/x-data-grid";
-
+import { exportToExcel } from "../components/export_excel";
 import AddIcon from "@mui/icons-material/Add";
 import DialogProcRC from "../components/DialogProcRC.tsx";
 import DialogProcEsc from "../components/DialogProcEsc.tsx";
@@ -68,6 +68,7 @@ const JobList = () => {
     cardData,
     handleStatusClick,
     handleClearStatus,
+    dataExport,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -795,11 +796,12 @@ const JobList = () => {
             </button>
           </div>
         </div> */}
-        <button
-          onClick={(row) => {
-            handleClickCreate(row);
-          }}
-          className="
+        <div className="flex items-center justify-between gap-4">
+          <button
+            onClick={(row) => {
+              handleClickCreate(row);
+            }}
+            className="
             flex items-center justify-center gap-2
             px-4 py-2
             bg-green-400 hover:bg-green-600
@@ -810,28 +812,29 @@ const JobList = () => {
             hover:scale-105 hover:shadow-lg hover:text-white
             focus:outline-none focus:ring-2 focus:ring-green-300
           "
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            className="w-5 h-5"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 4.5v15m7.5-7.5h-15"
-            />
-          </svg>
-          Create
-        </button>
-        <div className="flex items-center justify-center gap-2">
-          <CardStatus cardData={cardData} onStatusClick={handleStatusClick} />{" "}
-          <button
-            onClick={handleClearStatus}
-            className="
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+              className="w-5 h-5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+            Create
+          </button>
+
+          <div className="flex items-center justify-center gap-2">
+            <CardStatus cardData={cardData} onStatusClick={handleStatusClick} />{" "}
+            <button
+              onClick={handleClearStatus}
+              className="
             flex items-center justify-center gap-2
             px-4 py-2
             bg-sky-300 hover:bg-sky-600
@@ -842,23 +845,34 @@ const JobList = () => {
             hover:scale-105 hover:shadow-lg hover:text-white
             focus:outline-none focus:ring-2 focus:ring-sky-300
           "
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
             >
-              <path d="M21 12a9 9 0 1 1-3-6.7" />
-              <polyline points="21 3 21 9 15 9" />
-            </svg>
-          </button>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M21 12a9 9 0 1 1-3-6.7" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+            </button>
+          </div>
+          <div className="flex items-end justify-end">
+            <button
+              className={`font-semibold py-1 px-4 mb-2 rounded-lg shadow-md transition duration-300 bg-lime-300 hover:bg-lime-700 text-black hover:text-white
+          `}
+              onClick={() => exportToExcel(dataExport, "Exported_Data")}
+            >
+              Export Excel File
+            </button>
+          </div>
         </div>
+
         <TableMui
           datas={tableData}
           columns={pqeClaimColumns}

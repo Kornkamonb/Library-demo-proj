@@ -141,7 +141,7 @@ export const UseFeature = () => {
       setTableDataLoading(true);
       const response = await GetDataExport();
       if (response && response.data) {
-        setDataExport(response.data.data);
+        setDataExport(response.data);
       }
     } catch (err) {
       console.error("Fetch failed:", err);
