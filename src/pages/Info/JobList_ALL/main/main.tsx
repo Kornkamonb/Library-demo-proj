@@ -1,16 +1,9 @@
 import TableMui from "../components/DynamicDataGrid.tsx";
 import dayjs from "dayjs";
 import { IconButton, Typography } from "@mui/material";
-
+import CardStatus from "../components/cardUI.tsx";
 import { UseFeature } from "../hooks/UseFeature.tsx";
 import { GridColDef } from "@mui/x-data-grid";
-// import DynamicAutocomplete from "../components/DynamicAutocomplete.tsx";
-// import { handleCreate } from "../funcs/HandleCreate.tsx";
-// import { handleUpdateRc } from "../funcs/HandleUpdateRc.tsx";
-// import { handleUpdateEsc } from "../funcs/็HandleUpdateEsc.tsx";
-// import { handleUpdateQAConfirm } from "../funcs/HandleUpdateQAConfirm.tsx";
-// import { handleUpdateQAApprove } from "../funcs/HandleUpdateQAApprv.tsx";
-// import { handleUpdateVerify } from "../funcs/HandleUpdateVerify.tsx";
 
 import AddIcon from "@mui/icons-material/Add";
 import DialogProcRC from "../components/DialogProcRC.tsx";
@@ -72,6 +65,9 @@ const JobList = () => {
     imageUrl,
 
     handleDeleteJob,
+    cardData,
+    handleStatusClick,
+    handleClearStatus,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -134,6 +130,35 @@ const JobList = () => {
             </span>
           );
         }
+      },
+    },
+
+    {
+      field: "status",
+      headerName: "Status",
+      minWidth: 150,
+      headerAlign: "center",
+      align: "center",
+      renderCell: (params: any) => {
+        const status = params.value;
+
+        if (status?.toLowerCase() === "finish") {
+          return (
+            <span className="px-2 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full">
+              Finish
+            </span>
+          );
+        }
+
+        if (status?.toLowerCase() === "ongoing") {
+          return (
+            <span className="px-2 py-1 text-sm font-semibold text-orange-600 bg-orange-100 rounded-full">
+              Ongoing
+            </span>
+          );
+        }
+
+        return <span>-</span>;
       },
     },
 
@@ -742,7 +767,7 @@ const JobList = () => {
 
   return (
     <>
-      <div className="p-6 space-y-4">
+      <div className="p-6 space-y-2">
         {/* <div className="grid md:grid-cols-4 lg:grid-cols-8 gap-2">
           <div className="col-span-1 flex flex-col">
             <label className="text-sm font-medium text-gray-600 mb-1">
@@ -802,6 +827,38 @@ const JobList = () => {
           </svg>
           Create
         </button>
+        <div className="flex items-center justify-center gap-2">
+          <CardStatus cardData={cardData} onStatusClick={handleStatusClick} />{" "}
+          <button
+            onClick={handleClearStatus}
+            className="
+            flex items-center justify-center gap-2
+            px-4 py-2
+            bg-sky-300 hover:bg-sky-600
+            text-black font-semibold
+            cursor-pointer
+            rounded-full shadow-md
+            transition-all duration-300
+            hover:scale-105 hover:shadow-lg hover:text-white
+            focus:outline-none focus:ring-2 focus:ring-sky-300
+          "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 12a9 9 0 1 1-3-6.7" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+        </div>
         <TableMui
           datas={tableData}
           columns={pqeClaimColumns}
@@ -860,7 +917,6 @@ const JobList = () => {
             defaultData={selectedRow}
           />
         )}
-
         {selectedRow && (
           <DialogEdit
             open={openDialogEdit}
@@ -870,7 +926,6 @@ const JobList = () => {
             image={imageUrl}
           />
         )}
-
         <DialogHCAReport
           open={openDialogHRC}
           onClose={handleCloseDialogHCA}

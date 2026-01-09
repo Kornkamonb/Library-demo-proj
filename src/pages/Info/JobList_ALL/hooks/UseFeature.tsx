@@ -12,6 +12,8 @@ import { uploadCreate } from "../funcs/HandleUpload";
 import { uploadConfirm } from "../funcs/HandleUploadFile";
 import { GetPhoto } from "../funcs/GetPhotoAtt";
 import { handleDelete } from "../funcs/HandleDeleteJob";
+import GetDataExport from "../funcs/GetDataExport";
+import GetCardData from "../funcs/GetCardData";
 
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
@@ -27,6 +29,9 @@ export const UseFeature = () => {
   const [openDialogHRC, setOpenDialogHRC] = useState(false);
   const [selectedRow, setSelectedRow] = useState<any>(null);
   const [imageUrl, setImageUrl] = useState<string>("");
+  const [dataExport, setDataExport] = useState<any[]>([]);
+  const [cardData, setCardData] = useState<any[]>([]);
+  const [allTableData, setAllTableData] = useState<[]>([]);
 
   const initialFormState = {
     id: "",
@@ -81,14 +86,62 @@ export const UseFeature = () => {
   };
 
   const [formHCA, setFormHCA] = useState<HCAForm>(initialFormHCA);
-  // const { form, setForm, PostDataHRC } = handleUpdateHCA(formData, selectedRow);
 
   const fetchTableData = async () => {
     try {
       setTableDataLoading(true);
       const response = await GetDataTable();
       if (response && response.data) {
+        setAllTableData(response.data);
         setTableData(response.data);
+      }
+    } catch (err) {
+      console.error("Fetch failed:", err);
+    } finally {
+      setTableDataLoading(false);
+      setFormData(initialFormState);
+    }
+  };
+
+  const handleClearStatus = () => {
+    setTableData(allTableData);
+  };
+
+  const handleStatusClick = async (status: string) => {
+    try {
+      setTableDataLoading(true);
+
+      const response = await GetDataTable();
+      if (response?.data) {
+        const filteredData = response.data.filter(
+          (item: any) => item.status === status
+        );
+
+        setTableData(filteredData);
+      }
+    } catch (err) {
+      console.error("Fetch failed:", err);
+    } finally {
+      setTableDataLoading(false);
+    }
+  };
+
+  const fetchCardData = async () => {
+    try {
+      const response = await GetCardData();
+      if (response && response.data) {
+        setCardData(response.data);
+      }
+    } catch (err) {
+      console.error("Fetch failed:", err);
+    }
+  };
+  const fetchDataExport = async () => {
+    try {
+      setTableDataLoading(true);
+      const response = await GetDataExport();
+      if (response && response.data) {
+        setDataExport(response.data.data);
       }
     } catch (err) {
       console.error("Fetch failed:", err);
@@ -100,6 +153,8 @@ export const UseFeature = () => {
 
   useEffect(() => {
     fetchTableData();
+    fetchCardData();
+    fetchDataExport();
   }, []);
 
   const handleClickCreate = (row: any) => {
@@ -393,5 +448,9 @@ export const UseFeature = () => {
     imageUrl,
 
     handleDeleteJob,
+    dataExport,
+    cardData,
+    handleStatusClick,
+    handleClearStatus,
   };
 };
