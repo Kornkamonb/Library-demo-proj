@@ -18,7 +18,7 @@ interface CarData {
   claim_date: string;
   pln_finish_date: string;
   status: string;
-  photo_att?: string;
+  photo_att?: string | null;
   proc_rc_desc: string;
   proc_esc_desc: string;
 }

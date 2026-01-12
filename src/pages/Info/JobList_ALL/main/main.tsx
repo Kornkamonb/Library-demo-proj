@@ -997,12 +997,13 @@ const JobList = () => {
           formData={formHCA}
           selectedRow={selectedRow}
         />
-
-        <CarDetailDialog
-          open={openViewDialog}
-          onClose={() => setOpenViewDialog(false)}
-          data={viewData} // object จาก API ที่คุณส่งมา
-        />
+        {viewData && (
+          <CarDetailDialog
+            open={openViewDialog}
+            onClose={() => setOpenViewDialog(false)}
+            data={viewData} // object จาก API ที่คุณส่งมา
+          />
+        )}
       </div>
     </>
   );

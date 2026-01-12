@@ -27,6 +27,8 @@ interface CarData {
   pln_finish_date: string;
   status: string;
   photo_att?: string | null;
+  proc_rc_desc: string;
+  proc_esc_desc: string;
 }
 
 export const UseFeature = () => {
