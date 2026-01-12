@@ -15,6 +15,20 @@ import { handleDelete } from "../funcs/HandleDeleteJob";
 import GetDataExport from "../funcs/GetDataExport";
 import GetCardData from "../funcs/GetCardData";
 
+interface CarData {
+  car_no: string;
+  product_name: string;
+  defect_item: string;
+  fac_site: string;
+  apn_no: string;
+  inv_lot_claim: string;
+  customer: string;
+  claim_date: string;
+  pln_finish_date: string;
+  status: string;
+  photo_att?: string | null;
+}
+
 export const UseFeature = () => {
   const [tableData, setTableData] = useState<any[]>([]);
   const [tableDataLoading, setTableDataLoading] = useState<boolean>(false);
@@ -32,6 +46,9 @@ export const UseFeature = () => {
   const [dataExport, setDataExport] = useState<any[]>([]);
   const [cardData, setCardData] = useState<any[]>([]);
   const [allTableData, setAllTableData] = useState<[]>([]);
+  const [openViewDialog, setOpenViewDialog] = useState<boolean>(false);
+
+  const [viewData, setViewData] = useState<CarData | null>(null);
 
   const initialFormState = {
     id: "",
@@ -121,6 +138,24 @@ export const UseFeature = () => {
       }
     } catch (err) {
       console.error("Fetch failed:", err);
+    } finally {
+      setTableDataLoading(false);
+    }
+  };
+
+  const handleViewClick = (id: string) => {
+    try {
+      setTableDataLoading(true);
+
+      const filteredData = allTableData.filter((item: any) => item.id === id);
+
+      console.log("id:", id);
+      console.log("filtered:", filteredData);
+
+      setViewData(filteredData[0]); // ถ้า id unique
+      setOpenViewDialog(true);
+    } catch (err) {
+      console.error("Filter failed:", err);
     } finally {
       setTableDataLoading(false);
     }
@@ -452,5 +487,9 @@ export const UseFeature = () => {
     cardData,
     handleStatusClick,
     handleClearStatus,
+    viewData,
+    handleViewClick,
+    openViewDialog,
+    setOpenViewDialog,
   };
 };

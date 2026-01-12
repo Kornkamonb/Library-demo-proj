@@ -89,7 +89,7 @@ function TableMui({
           },
           "& .MuiButtonBase-root": { color: "var(--color-primary)" },
           "& .MuiDataGrid-cell": {
-            padding: "2px 4px",
+            padding: "3px 4px",
             fontSize: "14px",
             alignContent: "center",
             borderRight: "1px solid var(--color-base-300, #e5e7eb)",

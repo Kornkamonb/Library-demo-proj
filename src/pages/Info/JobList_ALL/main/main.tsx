@@ -14,6 +14,7 @@ import DialogQAVerify from "../components/DialogVerify.tsx";
 import DialogCreate from "../components/DialogCreate.tsx";
 import DialogHCAReport from "../components/DialogHCA.tsx";
 import DialogEdit from "../components/DialogEdit";
+import CarDetailDialog from "../components/dialogView.tsx";
 
 const JobList = () => {
   const {
@@ -69,6 +70,11 @@ const JobList = () => {
     handleStatusClick,
     handleClearStatus,
     dataExport,
+    viewData,
+    handleViewClick,
+
+    openViewDialog,
+    setOpenViewDialog,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -108,6 +114,44 @@ const JobList = () => {
                 strokeLinejoin="round"
                 d="M6 7h12M9 7V4h6v3m-7 4v7m4-7v7m4-7v7M4 7h16"
               />
+            </svg>
+          </button>
+        </div>
+      ),
+    },
+    {
+      field: "view",
+      headerName: "View",
+      width: 80,
+      headerAlign: "center",
+      align: "center",
+      renderCell: (params: any) => (
+        <div className="flex items-center justify-center ">
+          <button
+            onClick={() => handleViewClick(params.row.id)}
+            className="
+            flex items-center justify-center gap-2
+            p-0.5 px-1
+            bg-lime-300 hover:bg-lime-600 
+            text-black font-semibold
+            cursor-pointer
+            rounded-full shadow-md
+            transition-all duration-300
+            hover:scale-105 hover:shadow-lg hover:text-white
+            focus:outline-none focus:ring-2 focus:ring-lime-300
+          "
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="w-6 h-6 text-black hover:text-white"
+            >
+              <path
+                d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <circle cx="12" cy="12" r="3" fill="currentColor" />
             </svg>
           </button>
         </div>
@@ -952,6 +996,12 @@ const JobList = () => {
           onClose={handleCloseDialogHCA}
           formData={formHCA}
           selectedRow={selectedRow}
+        />
+
+        <CarDetailDialog
+          open={openViewDialog}
+          onClose={() => setOpenViewDialog(false)}
+          data={viewData} // object จาก API ที่คุณส่งมา
         />
       </div>
     </>
