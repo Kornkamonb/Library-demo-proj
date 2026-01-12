@@ -159,6 +159,13 @@ const JobList = () => {
           );
         }
 
+        if (status?.toLowerCase() === "delay") {
+          return (
+            <span className="px-2 py-1 text-sm font-semibold text-purple-600 bg-purple-100 rounded-full">
+              Delay
+            </span>
+          );
+        }
         return <span>-</span>;
       },
     },
