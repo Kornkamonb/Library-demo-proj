@@ -128,7 +128,7 @@ const JobList = () => {
       renderCell: (params: any) => (
         <div className="flex items-center justify-center ">
           <button
-            onClick={() => handleViewClick(params.row.id)}
+            onClick={() => handleViewClick(params.row)}
             className="
             flex items-center justify-center gap-2
             p-0.5 px-1
@@ -1002,6 +1002,7 @@ const JobList = () => {
             open={openViewDialog}
             onClose={() => setOpenViewDialog(false)}
             data={viewData} // object จาก API ที่คุณส่งมา
+            image={imageUrl}
           />
         )}
       </div>

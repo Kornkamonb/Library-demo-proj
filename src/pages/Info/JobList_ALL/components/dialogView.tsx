@@ -4,7 +4,9 @@ import {
   DialogTitle,
   IconButton,
   Chip,
+  Box,
 } from "@mui/material";
+import { useState } from "react";
 import CloseIcon from "@mui/icons-material/Close";
 
 interface CarData {
@@ -21,12 +23,19 @@ interface CarData {
   photo_att?: string | null;
   proc_rc_desc: string;
   proc_esc_desc: string;
+  proc_rc_act_ca: string;
+  proc_rc_act_pa: string;
+  proc_rc_act_by: string;
+  proc_rc_act_apprv: string;
+  qa_confirm_by: string;
+  qa_apprv_by: string;
 }
 
 interface Props {
   open: boolean;
   onClose: () => void;
   data: CarData | null;
+  image?: string | null;
 }
 
 const statusColor = (status: string) => {
@@ -40,12 +49,37 @@ const statusColor = (status: string) => {
   }
 };
 
-export default function CarDetailDialog({ open, onClose, data }: Props) {
+export default function CarDetailDialog({ open, onClose, data, image }: Props) {
   if (!data) return null;
+
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [openPreview, setOpenPreview] = useState(false);
+
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="lg" fullWidth>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="xl"
+      fullWidth
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: "36px", // 👈 มุมโค้งใหญ่ชัดเจน
+            overflow: "hidden", // 👈 บังคับให้เนื้อหาข้างในไม่ล้นมุม
+            backgroundColor: "#fff",
+            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+          },
+        },
+        backdrop: {
+          sx: {
+            backgroundColor: "rgba(0, 0, 0, 0.45)",
+            backdropFilter: "blur(3px)",
+          },
+        },
+      }}
+    >
       {/* Header */}
-      <DialogTitle className="flex justify-between items-center bg-slate-800 text-white">
+      <DialogTitle className="flex justify-between items-center bg-slate-300 text-black">
         <div className="font-semibold">
           {data.car_no} - {data.product_name} / {data.defect_item}
         </div>
@@ -55,7 +89,7 @@ export default function CarDetailDialog({ open, onClose, data }: Props) {
             color={statusColor(data.status)}
           />
           <IconButton onClick={onClose}>
-            <CloseIcon className="text-white" />
+            <CloseIcon className="text-black" />
           </IconButton>
         </div>
       </DialogTitle>
@@ -66,15 +100,60 @@ export default function CarDetailDialog({ open, onClose, data }: Props) {
           <div className="col-span-3 bg-white rounded-xl shadow p-4">
             <h3 className="font-semibold mb-2">CLAIM IDENTITY</h3>
             <div className="w-full h-40 bg-gray-100 rounded flex items-center justify-center mb-3">
-              {data.photo_att ? (
-                <img
-                  src={`/upload/${data.photo_att}`}
-                  alt="evidence"
-                  className="object-contain h-full"
-                />
-              ) : (
-                <span className="text-gray-400">NO IMAGE</span>
-              )}
+              <div className="relative w-full h-40 bg-gray-100 rounded mb-3 overflow-hidden group">
+                {image ? (
+                  <Box
+                    component="img"
+                    src={image}
+                    alt="QA Claim"
+                    onClick={() => {
+                      setPreviewImage(image);
+                      setOpenPreview(true);
+                    }}
+                    sx={{
+                      mt: 1,
+                      maxHeight: 200,
+                      maxWidth: "100%",
+                      objectFit: "contain",
+                      borderRadius: 2,
+                      cursor: "pointer",
+                      transition: "0.2s",
+                      "&:hover": {
+                        opacity: 0.85,
+                        transform: "scale(1.05)",
+                      },
+                    }}
+                  />
+                ) : (
+                  <span className="text-sm text-gray-400">
+                    No image available
+                  </span>
+                )}
+                {openPreview && previewImage && (
+                  <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+                    onClick={() => setOpenPreview(false)}
+                  >
+                    <div
+                      className="relative max-w-[90vw] max-h-[90vh]"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        onClick={() => setOpenPreview(false)}
+                        className="absolute -top-4 -right-4 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-200"
+                      >
+                        ✕
+                      </button>
+
+                      <img
+                        src={previewImage}
+                        alt="full preview"
+                        className="max-w-full max-h-[90vh] rounded-lg shadow-lg object-contain"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
             <ul className="text-sm space-y-1">
               <li>
@@ -95,24 +174,27 @@ export default function CarDetailDialog({ open, onClose, data }: Props) {
           {/* Center column */}
           <div className="col-span-6 space-y-4">
             <div className="bg-white rounded-xl shadow p-4">
-              <h3 className="font-semibold text-sky-700 mb-2">
-                OCCURRENCE ANALYSIS
-              </h3>
-              <p className="text-sm text-gray-600">
-                Root cause (manufacturing)
-              </p>
+              <h3 className="font-semibold text-blue-700 mb-2">Root cause</h3>
+              <p className="text-sm text-gray-600">Root cause</p>
               <div className="mt-2 p-3 border rounded text-sm text-gray-500">
                 {data.proc_rc_desc}
+              </div>
+
+              <p className="text-sm text-gray-600 mt-2">Escape root cause </p>
+              <div className="mt-2 p-3 border rounded text-sm text-gray-500">
+                {data.proc_esc_desc}
               </div>
             </div>
 
             <div className="bg-white rounded-xl shadow p-4">
-              <h3 className="font-semibold text-orange-600 mb-2">
-                ESCAPE ANALYSIS
-              </h3>
-              <p className="text-sm text-gray-600">Root cause (detection)</p>
+              <h3 className="font-semibold text-green-600 mb-2">ACTION</h3>
+              <p className="text-sm text-gray-600">Corrective Action</p>
               <div className="mt-2 p-3 border rounded text-sm text-gray-500">
-                {data.proc_esc_desc}
+                {data.proc_rc_act_ca}
+              </div>
+              <p className="text-sm text-gray-600 mt-2 ">Preventive Action</p>
+              <div className="mt-2 p-3 border rounded text-sm text-gray-500">
+                {data.proc_rc_act_pa}
               </div>
             </div>
           </div>
@@ -120,7 +202,7 @@ export default function CarDetailDialog({ open, onClose, data }: Props) {
           {/* Right column */}
           <div className="col-span-3 bg-white rounded-xl shadow p-4">
             <h3 className="font-semibold mb-2">INFO</h3>
-            <ul className="text-sm space-y-2">
+            <ul className="text-sm list-disc list-inside text-gray-600">
               <li>
                 <b>Claim date:</b>{" "}
                 {new Date(data.claim_date).toLocaleDateString()}
@@ -131,13 +213,21 @@ export default function CarDetailDialog({ open, onClose, data }: Props) {
               </li>
             </ul>
 
-            <div className="mt-4">
-              <h4 className="font-semibold mb-1">Follow‑Up Documents</h4>
-              <ul className="text-sm list-disc list-inside text-gray-600">
-                <li>XXX ✔</li>
-                <li>XYZ ✖</li>
-              </ul>
-            </div>
+            <h3 className="font-semibold mb-2 mt-5">Person in Charge (PIC)</h3>
+            <ul className="text-sm list-disc list-inside text-gray-600">
+              <li>
+                <b>Action by:</b> {data.proc_rc_act_by}
+              </li>
+              <li>
+                <b>Confirm action by:</b> {data.proc_rc_act_apprv}
+              </li>
+              <li>
+                <b>QA Confirm by:</b> {data.qa_confirm_by}
+              </li>
+              <li>
+                <b>QA Approve by:</b> {data.qa_apprv_by}
+              </li>
+            </ul>
           </div>
         </div>
       </DialogContent>

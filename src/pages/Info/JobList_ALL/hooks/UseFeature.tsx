@@ -29,6 +29,12 @@ interface CarData {
   photo_att?: string | null;
   proc_rc_desc: string;
   proc_esc_desc: string;
+  proc_rc_act_ca: string;
+  proc_rc_act_pa: string;
+  proc_rc_act_by: string;
+  proc_rc_act_apprv: string;
+  qa_confirm_by: string;
+  qa_apprv_by: string;
 }
 
 export const UseFeature = () => {
@@ -145,19 +151,19 @@ export const UseFeature = () => {
     }
   };
 
-  const handleViewClick = (id: string) => {
+  const handleViewClick = async (row: any) => {
     try {
       setTableDataLoading(true);
 
-      const filteredData = allTableData.filter((item: any) => item.id === id);
+      console.log("row:", row);
 
-      console.log("id:", id);
-      console.log("filtered:", filteredData);
+      // if (!row?.photo_att)  return;
 
-      setViewData(filteredData[0]); // ถ้า id unique
+      await handleGetImage(row.photo_att);
+      setViewData(row);
       setOpenViewDialog(true);
     } catch (err) {
-      console.error("Filter failed:", err);
+      console.error("View failed:", err);
     } finally {
       setTableDataLoading(false);
     }
@@ -218,7 +224,6 @@ export const UseFeature = () => {
       console.error("No selected row");
       return;
     }
-
     const result = await handleUpdateHCA(formData); // เรียกฟังก์ชันธรรมดา
     if (result.success) {
       setOpenDialogHRC(false);
@@ -348,15 +353,34 @@ export const UseFeature = () => {
     console.log("Upload result:", result);
   };
 
-  const handleGetImage = async (file: string) => {
+  const handleGetImage = async (file?: string | null) => {
     try {
-      const blob = await GetPhoto(file); // 👈 ได้ Blob
-      const url = URL.createObjectURL(blob); // 👈 แปลงเป็น URL
+      if (!file) {
+        setImageUrl("");
+        return;
+      }
 
-      console.log("Image URL:", url);
-      setImageUrl(url); // 👈 set ตรงนี้ถูกต้องแล้ว
+      const result = await GetPhoto(file);
+
+      // ❗ กรณี backend ส่ง [] มา
+      if (!result || Array.isArray(result)) {
+        console.warn("No image found:", result);
+        setImageUrl("");
+        return;
+      }
+
+      // ❗ ต้องเป็น Blob เท่านั้น
+      if (!(result instanceof Blob)) {
+        console.error("Invalid image type:", result);
+        setImageUrl("");
+        return;
+      }
+
+      const url = URL.createObjectURL(result);
+      setImageUrl(url);
     } catch (error) {
-      console.error(error);
+      console.error("Get image failed:", error);
+      setImageUrl("");
     }
   };
 
