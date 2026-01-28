@@ -8,27 +8,53 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 import CloseIcon from "@mui/icons-material/Close";
+import dayjs from "dayjs";
 
 interface CarData {
   car_no: string;
+  product_type: string;
   product_name: string;
+  area: string;
+
   defect_item: string;
+  claim_failure: string;
+
   fac_site: string;
   apn_no: string;
   inv_lot_claim: string;
   customer: string;
-  claim_date: string;
-  pln_finish_date: string;
+
+  claim_date: string | null;
+  rtv_date: string | null;
+  pln_finish_date: string | null;
+
   status: string;
+
   photo_att?: string | null;
+
+  /* Sort / Rescreen */
+  sort_yn: string;
+  sort_mark: string;
+
+  /* Process / Occurance */
+  proc_rc: string;
   proc_rc_desc: string;
-  proc_esc_desc: string;
+
+  /* Action */
   proc_rc_act_ca: string;
   proc_rc_act_pa: string;
   proc_rc_act_by: string;
-  proc_rc_act_apprv: string;
+  proc_rc_date: string | null;
+
+  /* QA */
+  qa_issue_by: string;
+  qa_issue_date: string | null;
+
   qa_confirm_by: string;
+  qa_confirm_remark: string;
+
   qa_apprv_by: string;
+  qa_apprv_date: string | null;
 }
 
 interface Props {
@@ -81,7 +107,7 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
       {/* Header */}
       <DialogTitle className="flex justify-between items-center bg-slate-300 text-black">
         <div className="font-semibold">
-          {data.car_no} - {data.product_name} / {data.defect_item}
+          {data.car_no} - {data.product_name} {data.area} , {data.defect_item}
         </div>
         <div className="flex items-center gap-3">
           <Chip
@@ -97,10 +123,10 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
       <DialogContent className="bg-slate-50">
         <div className="grid grid-cols-12 gap-4 mt-2">
           {/* Left column */}
-          <div className="col-span-3 bg-white rounded-xl shadow p-4">
+          <div className="col-span-3 bg-white rounded-2xl-xl shadow p-4">
             <h3 className="font-semibold mb-2">CLAIM IDENTITY</h3>
-            <div className="w-full h-40 bg-gray-100 rounded flex items-center justify-center mb-3">
-              <div className="relative w-full h-40 bg-gray-100 rounded mb-3 overflow-hidden group">
+            <div className="w-full h-40 bg-gray-100 rounded-2xl flex items-center justify-center mb-3">
+              <div className="relative w-full h-40 bg-gray-100 rounded-2xl mb-3 overflow-hidden group">
                 {image ? (
                   <Box
                     component="img"
@@ -140,7 +166,7 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
                     >
                       <button
                         onClick={() => setOpenPreview(false)}
-                        className="absolute -top-4 -right-4 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-200"
+                        className="absolute -top-4 -right-4 bg-white rounded-2xl-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-200"
                       >
                         ✕
                       </button>
@@ -148,7 +174,7 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
                       <img
                         src={previewImage}
                         alt="full preview"
-                        className="max-w-full max-h-[90vh] rounded-lg shadow-lg object-contain"
+                        className="max-w-full max-h-[90vh] rounded-2xl-lg shadow-lg object-contain"
                       />
                     </div>
                   </div>
@@ -157,75 +183,135 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
             </div>
             <ul className="text-sm space-y-1">
               <li>
+                <b>Product type:</b> {data.product_type}
+              </li>
+              <li>
                 <b>Factory:</b> {data.fac_site}
+              </li>
+              <li>
+                <b>Product:</b> {data.product_name}
               </li>
               <li>
                 <b>APN:</b> {data.apn_no}
               </li>
-              <li>
-                <b>Lot No:</b> {data.inv_lot_claim}
-              </li>
+
               <li>
                 <b>Customer:</b> {data.customer}
+              </li>
+            </ul>
+
+            <h3 className="font-semibold text-blue-700 mt-2">Info</h3>
+            <ul className="text-sm space-y-1">
+              <li>
+                <b>Claim failure:</b> {data.claim_failure}
+              </li>
+              <li>
+                <b>Claim date:</b>{" "}
+                {data.claim_date
+                  ? dayjs(data.claim_date).format("DD/MM/YYYY")
+                  : "-"}
+              </li>
+              <li>
+                <b>RTV date:</b>{" "}
+                {data.rtv_date
+                  ? dayjs(data.rtv_date).format("DD/MM/YYYY")
+                  : "-"}
+              </li>
+              <li>
+                <b>Plan finish date:</b>{" "}
+                {data.pln_finish_date
+                  ? dayjs(data.pln_finish_date).format("DD/MM/YYYY")
+                  : "-"}
+              </li>
+            </ul>
+
+            <h3 className="font-semibold text-blue-700 mt-2">Sort/Rescreen</h3>
+            <ul className="text-sm space-y-1">
+              <li>
+                <b>Sort:</b> {data.sort_yn}
+              </li>
+              <li>
+                <b>Sort mark:</b> {data.sort_mark}
               </li>
             </ul>
           </div>
 
           {/* Center column */}
           <div className="col-span-6 space-y-4">
-            <div className="bg-white rounded-xl shadow p-4">
-              <h3 className="font-semibold text-blue-700 mb-2">Root cause</h3>
-              <p className="text-sm text-gray-600">Root cause</p>
-              <div className="mt-2 p-3 border rounded text-sm text-gray-500">
-                {data.proc_rc_desc}
+            <div className="bg-white rounded-2xl-xl shadow p-4">
+              <h3 className="font-semibold text-blue-700 mb-2">Occurance</h3>
+              <p className="text-sm text-gray-600">Process root cause</p>
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                {data.proc_rc}
               </div>
 
-              <p className="text-sm text-gray-600 mt-2">Escape root cause </p>
-              <div className="mt-2 p-3 border rounded text-sm text-gray-500">
-                {data.proc_esc_desc}
+              <p className="text-sm text-gray-600 mt-2">Root cause </p>
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                {data.proc_rc_desc}
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow p-4">
-              <h3 className="font-semibold text-green-600 mb-2">ACTION</h3>
+            <div className="bg-white rounded-2xl-xl shadow p-4">
+              <h3 className="font-semibold text-green-600 mb-2">
+                Occurance Action
+              </h3>
               <p className="text-sm text-gray-600">Corrective Action</p>
-              <div className="mt-2 p-3 border rounded text-sm text-gray-500">
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
                 {data.proc_rc_act_ca}
               </div>
               <p className="text-sm text-gray-600 mt-2 ">Preventive Action</p>
-              <div className="mt-2 p-3 border rounded text-sm text-gray-500">
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
                 {data.proc_rc_act_pa}
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <p className="text-sm text-gray-600 mt-2 ">Action by</p>
+                  <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                    {data.proc_rc_act_by}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 mt-2 ">Action date</p>
+                  <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                    {data.proc_rc_date
+                      ? dayjs(data.proc_rc_date).format("DD/MM/YYYY")
+                      : "-"}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Right column */}
-          <div className="col-span-3 bg-white rounded-xl shadow p-4">
-            <h3 className="font-semibold mb-2">INFO</h3>
+          <div className="col-span-3 bg-white rounded-2xl-xl shadow p-4">
+            <h3 className="font-semibold mb-2">QA PIC</h3>
             <ul className="text-sm list-disc list-inside text-gray-600">
               <li>
-                <b>Claim date:</b>{" "}
-                {new Date(data.claim_date).toLocaleDateString()}
+                <b>QA issue by:</b> {data.qa_issue_by}
               </li>
               <li>
-                <b>Plan finish:</b>{" "}
-                {new Date(data.pln_finish_date).toLocaleDateString()}
+                <b>QA issue date:</b>{" "}
+                {data.qa_issue_date
+                  ? dayjs(data.qa_issue_date).format("DD/MM/YYYY")
+                  : "-"}
               </li>
-            </ul>
-
-            <h3 className="font-semibold mb-2 mt-5">Person in Charge (PIC)</h3>
-            <ul className="text-sm list-disc list-inside text-gray-600">
-              <li>
-                <b>Action by:</b> {data.proc_rc_act_by}
+              <li className="mt-3">
+                <b>QA confirm by:</b> {data.qa_confirm_by}
               </li>
               <li>
-                <b>Confirm action by:</b> {data.proc_rc_act_apprv}
+                <b>QA confirm remark:</b> {data.qa_confirm_remark}
               </li>
               <li>
-                <b>QA Confirm by:</b> {data.qa_confirm_by}
+                <b>QA confirm by:</b> {data.qa_confirm_by}
               </li>
-              <li>
+              <li className="mt-3">
                 <b>QA Approve by:</b> {data.qa_apprv_by}
+              </li>
+              <li>
+                <b>QA approve date:</b>{" "}
+                {data.qa_apprv_date
+                  ? dayjs(data.qa_apprv_date).format("DD/MM/YYYY")
+                  : "-"}
               </li>
             </ul>
           </div>
