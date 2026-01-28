@@ -16,6 +16,7 @@ import GetDataExport from "../funcs/GetDataExport";
 import GetCardData from "../funcs/GetCardData";
 
 interface CarData {
+  /* Identity */
   car_no: string;
   product_type: string;
   product_name: string;
@@ -29,38 +30,50 @@ interface CarData {
   inv_lot_claim: string;
   customer: string;
 
+  /* Dates */
   claim_date: string | null;
   rtv_date: string | null;
   pln_finish_date: string | null;
 
   status: string;
-
   photo_att?: string | null;
 
   /* Sort / Rescreen */
   sort_yn: string;
   sort_mark: string;
 
-  /* Process / Occurance */
+  /* Occurance */
   proc_rc: string;
   proc_rc_desc: string;
 
-  /* Action */
   proc_rc_act_ca: string;
   proc_rc_act_pa: string;
   proc_rc_act_by: string;
   proc_rc_date: string | null;
-  qa_confirm_date: string | null;
+  proc_rc_act_apprv: string;
+
+  /* Escape */
+  proc_esc: string;
+  proc_esc_desc: string;
+
+  proc_esc_act_ca: string;
+  proc_esc_act_pa: string;
+  proc_esc_act_by: string;
+  proc_esc_date: string | null;
+  proc_esc_act_apprv: string;
+
   /* QA */
   qa_issue_by: string;
   qa_issue_date: string | null;
 
   qa_confirm_by: string;
   qa_confirm_remark: string;
+  qa_confirm_date: string | null;
 
   qa_apprv_by: string;
   qa_apprv_date: string | null;
 
+  /* Verification */
   hca_require: string;
   verify_ref_doc: string | null;
   verify_ref_date: string | null;

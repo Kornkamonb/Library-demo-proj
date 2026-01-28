@@ -11,6 +11,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import dayjs from "dayjs";
 
 interface CarData {
+  /* Identity */
   car_no: string;
   product_type: string;
   product_name: string;
@@ -24,27 +25,37 @@ interface CarData {
   inv_lot_claim: string;
   customer: string;
 
+  /* Dates */
   claim_date: string | null;
   rtv_date: string | null;
   pln_finish_date: string | null;
 
   status: string;
-
   photo_att?: string | null;
 
   /* Sort / Rescreen */
   sort_yn: string;
   sort_mark: string;
 
-  /* Process / Occurance */
+  /* Occurance */
   proc_rc: string;
   proc_rc_desc: string;
 
-  /* Action */
   proc_rc_act_ca: string;
   proc_rc_act_pa: string;
   proc_rc_act_by: string;
   proc_rc_date: string | null;
+  proc_rc_act_apprv: string;
+
+  /* Escape */
+  proc_esc: string;
+  proc_esc_desc: string;
+
+  proc_esc_act_ca: string;
+  proc_esc_act_pa: string;
+  proc_esc_act_by: string;
+  proc_esc_date: string | null;
+  proc_esc_act_apprv: string;
 
   /* QA */
   qa_issue_by: string;
@@ -57,6 +68,7 @@ interface CarData {
   qa_apprv_by: string;
   qa_apprv_date: string | null;
 
+  /* Verification */
   hca_require: string;
   verify_ref_doc: string | null;
   verify_ref_date: string | null;
@@ -283,6 +295,61 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
                       : "-"}
                   </div>
                 </div>
+              </div>
+              <p className="text-sm text-gray-600 mt-2 ">
+                Occurance Action Approve
+              </p>
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                {data.proc_rc_act_apprv}
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl-xl shadow p-4">
+              <h3 className="font-semibold text-blue-700 mb-2">Escape</h3>
+              <p className="text-sm text-gray-600">Process escape root cause</p>
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                {data.proc_esc}
+              </div>
+
+              <p className="text-sm text-gray-600 mt-2">Escape Root cause </p>
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                {data.proc_esc_desc}
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl-xl shadow p-4">
+              <h3 className="font-semibold text-green-600 mb-2">
+                Escape Action
+              </h3>
+              <p className="text-sm text-gray-600">Corrective Action</p>
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                {data.proc_esc_act_ca}
+              </div>
+              <p className="text-sm text-gray-600 mt-2 ">Preventive Action</p>
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                {data.proc_esc_act_pa}
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <p className="text-sm text-gray-600 mt-2 ">Action by</p>
+                  <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                    {data.proc_esc_act_by}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 mt-2 ">Action date</p>
+                  <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                    {data.proc_rc_date
+                      ? dayjs(data.proc_esc_date).format("DD/MM/YYYY")
+                      : "-"}
+                  </div>
+                </div>
+              </div>
+              <p className="text-sm text-gray-600 mt-2 ">
+                Escape Action Approve
+              </p>
+              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                {data.proc_esc_act_apprv}
               </div>
             </div>
           </div>
