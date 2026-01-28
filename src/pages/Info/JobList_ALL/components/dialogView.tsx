@@ -108,10 +108,11 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
       slotProps={{
         paper: {
           sx: {
-            borderRadius: "36px", // 👈 มุมโค้งใหญ่ชัดเจน
-            overflow: "hidden", // 👈 บังคับให้เนื้อหาข้างในไม่ล้นมุม
+            borderRadius: "36px",
+            overflow: "hidden",
             backgroundColor: "#fff",
             boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
+            maxWidth: "2000px",
           },
         },
         backdrop: {
@@ -127,7 +128,7 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
         <div className="font-semibold">
           {data.car_no} - {data.product_name} {data.area} , {data.defect_item}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Chip
             label={`STATUS: ${data.status}`}
             color={statusColor(data.status)}
@@ -254,102 +255,105 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
           </div>
 
           {/* Center column */}
-          <div className="col-span-6 space-y-4">
+          <div className="col-span-6 space-y-2">
             <div className="bg-white rounded-2xl-xl shadow p-4">
-              <h3 className="font-semibold text-blue-700 mb-2">Occurance</h3>
-              <p className="text-sm text-gray-600">Process root cause</p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
-                {data.proc_rc}
+              <h3 className="font-semibold text-blue-700 ">Occurance</h3>
+              <div className="flex  items-center  gap-2">
+                <p className="text-sm text-gray-600">Process root cause :</p>
+                <div className="p-1 px-3 border rounded-2xl text-sm text-gray-500">
+                  {data.proc_rc}
+                </div>{" "}
               </div>
 
               <p className="text-sm text-gray-600 mt-2">Root cause </p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+              <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
                 {data.proc_rc_desc}
               </div>
-            </div>
 
-            <div className="bg-white rounded-2xl-xl shadow p-4">
-              <h3 className="font-semibold text-green-600 mb-2">
+              <h3 className="font-semibold text-green-600 mt-2 ">
                 Occurance Action
               </h3>
               <p className="text-sm text-gray-600">Corrective Action</p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+              <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
                 {data.proc_rc_act_ca}
               </div>
               <p className="text-sm text-gray-600 mt-2 ">Preventive Action</p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+              <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
                 {data.proc_rc_act_pa}
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <p className="text-sm text-gray-600 mt-2 ">Action by</p>
-                  <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+              <div className="grid grid-cols-3 gap-2">
+                <div className="flex  items-center gap-2">
+                  <p className="text-sm text-gray-600 mt-2 ">Action by :</p>
+                  <div className="mt-2 p-1 px-3  text-sm text-gray-500">
                     {data.proc_rc_act_by}
                   </div>
                 </div>
-                <div>
-                  <p className="text-sm text-gray-600 mt-2 ">Action date</p>
-                  <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                <div className="flex  items-center gap-2">
+                  <p className="text-sm text-gray-600 mt-2 ">Approve by :</p>
+                  <div className="mt-2 p-1 px-3  text-sm text-gray-500">
+                    {data.proc_rc_act_apprv}
+                  </div>
+                </div>
+                <div className="flex  items-center gap-2">
+                  <p className="text-sm text-gray-600 mt-2 ">Action date :</p>
+                  <div className="mt-2 p-1 px-3 text-sm text-gray-500">
                     {data.proc_rc_date
                       ? dayjs(data.proc_rc_date).format("DD/MM/YYYY")
                       : "-"}
                   </div>
                 </div>
               </div>
-              <p className="text-sm text-gray-600 mt-2 ">
-                Occurance Action Approve
-              </p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
-                {data.proc_rc_act_apprv}
-              </div>
             </div>
 
             <div className="bg-white rounded-2xl-xl shadow p-4">
-              <h3 className="font-semibold text-blue-700 mb-2">Escape</h3>
-              <p className="text-sm text-gray-600">Process escape root cause</p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
-                {data.proc_esc}
+              <h3 className="font-semibold text-blue-700 ">Escape</h3>
+              <div className="flex  items-center  gap-2">
+                <p className="text-sm text-gray-600">
+                  Process escape root cause :
+                </p>
+                <div className=" p-1 border rounded-2xl px-3 text-sm text-gray-500">
+                  {data.proc_esc}
+                </div>
               </div>
 
               <p className="text-sm text-gray-600 mt-2">Escape Root cause </p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+              <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
                 {data.proc_esc_desc}
               </div>
-            </div>
 
-            <div className="bg-white rounded-2xl-xl shadow p-4">
-              <h3 className="font-semibold text-green-600 mb-2">
+              <h3 className="font-semibold text-green-600 mt-2 ">
                 Escape Action
               </h3>
               <p className="text-sm text-gray-600">Corrective Action</p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+              <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
                 {data.proc_esc_act_ca}
               </div>
               <p className="text-sm text-gray-600 mt-2 ">Preventive Action</p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+              <div className="mt-2 p-2  border rounded-2xl text-sm text-gray-500">
                 {data.proc_esc_act_pa}
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <p className="text-sm text-gray-600 mt-2 ">Action by</p>
-                  <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+              <div className="grid grid-cols-3 gap-2 mt-2">
+                <div className="flex  items-center gap-2">
+                  <p className="text-sm text-gray-600  ">Action by : </p>
+                  <div className="  text-sm text-gray-500">
                     {data.proc_esc_act_by}
                   </div>
                 </div>
-                <div>
-                  <p className="text-sm text-gray-600 mt-2 ">Action date</p>
-                  <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
+                <div className="flex  items-center gap-2">
+                  <p className="text-sm text-gray-600  ">Approve by :</p>
+                  <div className=" text-sm text-gray-500">
+                    {data.proc_esc_act_apprv}
+                  </div>
+                </div>
+
+                <div className="flex  items-center gap-2">
+                  <p className="text-sm text-gray-600 ">Action date :</p>
+                  <div className="  text-sm text-gray-500">
                     {data.proc_rc_date
                       ? dayjs(data.proc_esc_date).format("DD/MM/YYYY")
                       : "-"}
                   </div>
                 </div>
-              </div>
-              <p className="text-sm text-gray-600 mt-2 ">
-                Escape Action Approve
-              </p>
-              <div className="mt-2 p-3 border rounded-2xl text-sm text-gray-500">
-                {data.proc_esc_act_apprv}
               </div>
             </div>
           </div>
