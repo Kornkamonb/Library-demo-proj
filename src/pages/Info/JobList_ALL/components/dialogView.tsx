@@ -314,6 +314,24 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
                   : "-"}
               </li>
             </ul>
+            <h3 className="font-semibold mb-2 mt-4">Verification</h3>
+            <ul className="text-sm list-disc list-inside text-gray-600">
+              <li>
+                <b>HCA require:</b> {data.hca_require}
+              </li>
+              <li>
+                <b>Verify ref doc:</b> {data.verify_ref_doc}
+              </li>
+              <li className="mt-3">
+                <b>Verify ref date:</b>{" "}
+                {data.verify_ref_date
+                  ? dayjs(data.verify_ref_date).format("DD/MM/YYYY")
+                  : "-"}
+              </li>
+              <li>
+                <b>Verify remark:</b> {data.verify_remark}
+              </li>
+            </ul>
           </div>
         </div>
       </DialogContent>
