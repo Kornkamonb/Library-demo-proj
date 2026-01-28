@@ -129,7 +129,6 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
         <div className="grid grid-cols-12 gap-4 mt-2">
           {/* Left column */}
           <div className="col-span-3 bg-white rounded-2xl-xl shadow p-4">
-            <h3 className="font-semibold mb-2">CLAIM IDENTITY</h3>
             <div className="w-full h-40 bg-gray-100 rounded-2xl flex items-center justify-center mb-3">
               <div className="relative w-full h-40 bg-gray-100 rounded-2xl mb-3 overflow-hidden group">
                 {image ? (
@@ -289,7 +288,7 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
 
           {/* Right column */}
           <div className="col-span-3 bg-white rounded-2xl-xl shadow p-4">
-            <h3 className="font-semibold mb-2">QA PIC</h3>
+            <h3 className="font-semibold mb-2 text-blue-700">QA PIC</h3>
             <ul className="text-sm list-disc list-inside text-gray-600">
               <li>
                 <b>QA issue by:</b> {data.qa_issue_by}
@@ -319,7 +318,9 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
                   : "-"}
               </li>
             </ul>
-            <h3 className="font-semibold mb-2 mt-4">Verification</h3>
+            <h3 className="font-semibold mb-2 mt-4 text-blue-700">
+              Verification
+            </h3>
             <ul className="text-sm list-disc list-inside text-gray-600">
               <li>
                 <b>HCA require:</b> {data.hca_require}
