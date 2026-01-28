@@ -17,24 +17,54 @@ import GetCardData from "../funcs/GetCardData";
 
 interface CarData {
   car_no: string;
+  product_type: string;
   product_name: string;
+  area: string;
+
   defect_item: string;
+  claim_failure: string;
+
   fac_site: string;
   apn_no: string;
   inv_lot_claim: string;
   customer: string;
-  claim_date: string;
-  pln_finish_date: string;
+
+  claim_date: string | null;
+  rtv_date: string | null;
+  pln_finish_date: string | null;
+
   status: string;
+
   photo_att?: string | null;
+
+  /* Sort / Rescreen */
+  sort_yn: string;
+  sort_mark: string;
+
+  /* Process / Occurance */
+  proc_rc: string;
   proc_rc_desc: string;
-  proc_esc_desc: string;
+
+  /* Action */
   proc_rc_act_ca: string;
   proc_rc_act_pa: string;
   proc_rc_act_by: string;
-  proc_rc_act_apprv: string;
+  proc_rc_date: string | null;
+
+  /* QA */
+  qa_issue_by: string;
+  qa_issue_date: string | null;
+
   qa_confirm_by: string;
+  qa_confirm_remark: string;
+
   qa_apprv_by: string;
+  qa_apprv_date: string | null;
+
+  hca_require: string;
+  verify_ref_doc: string | null;
+  verify_ref_date: string | null;
+  verify_remark: string | null;
 }
 
 export const UseFeature = () => {

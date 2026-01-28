@@ -55,6 +55,11 @@ interface CarData {
 
   qa_apprv_by: string;
   qa_apprv_date: string | null;
+
+  hca_require: string;
+  verify_ref_doc: string | null;
+  verify_ref_date: string | null;
+  verify_remark: string | null;
 }
 
 interface Props {
