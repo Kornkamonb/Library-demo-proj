@@ -50,7 +50,7 @@ interface CarData {
   proc_rc_act_pa: string;
   proc_rc_act_by: string;
   proc_rc_date: string | null;
-
+  qa_confirm_date: string | null;
   /* QA */
   qa_issue_by: string;
   qa_issue_date: string | null;

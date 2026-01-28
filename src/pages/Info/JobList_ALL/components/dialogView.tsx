@@ -52,6 +52,7 @@ interface CarData {
 
   qa_confirm_by: string;
   qa_confirm_remark: string;
+  qa_confirm_date: string | null;
 
   qa_apprv_by: string;
   qa_apprv_date: string | null;
@@ -306,7 +307,10 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
                 <b>QA confirm remark:</b> {data.qa_confirm_remark}
               </li>
               <li>
-                <b>QA confirm by:</b> {data.qa_confirm_by}
+                <b>QA confirm date:</b>{" "}
+                {data.qa_confirm_date
+                  ? dayjs(data.qa_confirm_date).format("DD/MM/YYYY")
+                  : "-"}
               </li>
               <li className="mt-3">
                 <b>QA Approve by:</b> {data.qa_apprv_by}
