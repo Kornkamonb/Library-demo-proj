@@ -144,7 +144,7 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
           {/* Left column */}
           <div className="col-span-3 bg-white rounded-2xl-xl shadow p-4">
             <div className="w-full h-40 bg-gray-100 rounded-2xl flex items-center justify-center mb-3">
-              <div className="relative w-full h-40 bg-gray-100 rounded-2xl mb-3 overflow-hidden group">
+              <div className="flex items-center justify-center relative w-full h-35 bg-gray-100 rounded-2xl overflow-hidden group">
                 {image ? (
                   <Box
                     component="img"
