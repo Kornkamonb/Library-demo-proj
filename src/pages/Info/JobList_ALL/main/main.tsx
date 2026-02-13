@@ -168,9 +168,14 @@ const JobList = () => {
       align: "center",
       renderCell: (params) => {
         const value = params.value;
+        const Fac = params.row.fac_site;
 
         if (value) {
-          const formattedValue = <p>A1_QA_Claim_{value}</p>;
+          const formattedValue = (
+            <p>
+              {Fac}_QA_Claim_{value}
+            </p>
+          );
           return (
             <span style={{ fontWeight: 500, color: "#0734FF" }}>
               {formattedValue}
