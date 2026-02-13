@@ -75,6 +75,8 @@ const JobList = () => {
 
     openViewDialog,
     setOpenViewDialog,
+
+    handleGetFile,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -1003,6 +1005,7 @@ const JobList = () => {
             onClose={() => setOpenViewDialog(false)}
             data={viewData} // object จาก API ที่คุณส่งมา
             image={imageUrl}
+            handleGetFile={handleGetFile}
           />
         )}
       </div>

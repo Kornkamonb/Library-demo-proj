@@ -73,6 +73,8 @@ interface CarData {
   verify_ref_doc: string | null;
   verify_ref_date: string | null;
   verify_remark: string | null;
+
+  qa_8d_report_att: string | null;
 }
 
 interface Props {
@@ -80,6 +82,7 @@ interface Props {
   onClose: () => void;
   data: CarData | null;
   image?: string | null;
+  handleGetFile: (fileName: string | null) => void;
 }
 
 const statusColor = (status: string) => {
@@ -93,7 +96,13 @@ const statusColor = (status: string) => {
   }
 };
 
-export default function CarDetailDialog({ open, onClose, data, image }: Props) {
+export default function CarDetailDialog({
+  open,
+  onClose,
+  data,
+  image,
+  handleGetFile,
+}: Props) {
   if (!data) return null;
 
   const [previewImage, setPreviewImage] = useState<string | null>(null);
@@ -250,6 +259,22 @@ export default function CarDetailDialog({ open, onClose, data, image }: Props) {
               </li>
               <li>
                 <b>Sort mark:</b> {data.sort_mark}
+              </li>
+            </ul>
+            <h3 className="font-semibold text-blue-700 mt-2">8D report</h3>
+            <ul className="text-sm space-y-1">
+              <li>
+                <b>File:</b>{" "}
+                <span
+                  onClick={() => handleGetFile(data.qa_8d_report_att)}
+                  style={{
+                    color: "#1976d2",
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                  }}
+                >
+                  {data.qa_8d_report_att}
+                </span>
               </li>
             </ul>
           </div>

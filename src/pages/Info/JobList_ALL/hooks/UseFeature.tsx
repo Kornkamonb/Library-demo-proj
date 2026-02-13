@@ -11,6 +11,7 @@ import { handleEditJob } from "../funcs/HandleEditJob";
 import { uploadCreate } from "../funcs/HandleUpload";
 import { uploadConfirm } from "../funcs/HandleUploadFile";
 import { GetPhoto } from "../funcs/GetPhotoAtt";
+import { GetFile } from "../funcs/GetFileReport";
 import { handleDelete } from "../funcs/HandleDeleteJob";
 import GetDataExport from "../funcs/GetDataExport";
 import GetCardData from "../funcs/GetCardData";
@@ -78,6 +79,8 @@ interface CarData {
   verify_ref_doc: string | null;
   verify_ref_date: string | null;
   verify_remark: string | null;
+
+  qa_8d_report_att: string | null;
 }
 
 export const UseFeature = () => {
@@ -427,6 +430,33 @@ export const UseFeature = () => {
     }
   };
 
+  const handleGetFile = async (file?: string | null) => {
+    try {
+      if (!file) return;
+
+      const result = await GetFile(file);
+
+      if (!result || !(result instanceof Blob)) {
+        console.error("Invalid file:", result);
+        return;
+      }
+
+      const url = URL.createObjectURL(result);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file; // ชื่อไฟล์ตอนเซฟ
+      document.body.appendChild(link);
+
+      link.click();
+
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Download failed:", error);
+    }
+  };
+
   const handleUploadConfirm = async (id: string, file: File) => {
     const result = await uploadConfirm(id, file);
     console.log("Upload result:", result);
@@ -560,5 +590,7 @@ export const UseFeature = () => {
     handleViewClick,
     openViewDialog,
     setOpenViewDialog,
+
+    handleGetFile,
   };
 };
