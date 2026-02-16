@@ -960,6 +960,7 @@ const JobList = () => {
             open={openDialogConfirm}
             onClose={handleCloseConfirmDialog}
             onSubmit={handleSubmitQAConfirmAndUpload}
+            handleGetFile={handleGetFile}
             defaultData={selectedRow}
           />
         )}

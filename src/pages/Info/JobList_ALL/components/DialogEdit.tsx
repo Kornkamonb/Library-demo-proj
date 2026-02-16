@@ -607,46 +607,66 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                       //  hover:scale-105 hover:shadow-lg hover:text-black
                       //  focus:outline-none focus:ring-2 focus:ring-sky-900 "
                       ></label>
-                      {image && !selectedFile && (
-                        <Box
-                          sx={{
-                            mt: 1,
-                            p: 1,
-                            border: "1px dashed #80d8ff",
-                            borderRadius: 2,
-                            textAlign: "center",
-                          }}
-                        >
-                          <Typography
-                            variant="caption"
-                            sx={{ color: "#03a9f4" }}
-                          >
-                            Current Image (Click to preview)
-                          </Typography>
-
+                      {formData.photo_att ? (
+                        image &&
+                        !selectedFile && (
                           <Box
-                            component="img"
-                            src={image}
-                            alt="QA Claim"
-                            onClick={() => {
-                              setPreviewImage(image);
-                              setOpenPreviewNew(true);
-                            }}
                             sx={{
                               mt: 1,
-                              maxHeight: 200,
-                              maxWidth: "100%",
-                              objectFit: "contain",
+                              p: 1,
+                              border: "1px dashed #80d8ff",
                               borderRadius: 2,
-                              cursor: "pointer",
-                              transition: "0.2s",
-                              "&:hover": {
-                                opacity: 0.85,
-                                transform: "scale(1.2)",
-                              },
+                              textAlign: "center",
                             }}
-                          />
-                        </Box>
+                          >
+                            <Typography
+                              variant="caption"
+                              sx={{ color: "#03a9f4" }}
+                            >
+                              Current Image (Click to preview)
+                            </Typography>
+
+                            <Box
+                              component="img"
+                              src={image}
+                              alt="QA Claim"
+                              onClick={() => {
+                                setPreviewImage(image);
+                                setOpenPreviewNew(true);
+                              }}
+                              sx={{
+                                mt: 1,
+                                maxHeight: 200,
+                                maxWidth: "100%",
+                                objectFit: "contain",
+                                borderRadius: 2,
+                                cursor: "pointer",
+                                transition: "0.2s",
+                                "&:hover": {
+                                  opacity: 0.85,
+                                  transform: "scale(1.2)",
+                                },
+                              }}
+                            />
+                          </Box>
+                        )
+                      ) : (
+                        <label
+                          htmlFor="fileUpload"
+                          className="flex items-center justify-center gap-2
+                            px-3 py-1
+                            bg-gradient-to-r
+                            from-sky-600 to-sky-600
+                            hover:from-sky-300 hover:to-sky-300
+                            text-white font-semibold
+                            cursor-pointer
+                            rounded-lg shadow-md
+                            transition-all duration-300
+                            hover:scale-105 hover:shadow-lg hover:text-black
+                            focus:outline-none focus:ring-2 focus:ring-sky-900 "
+                        >
+                          Choose Image
+                        </label>
                       )}
                     </div>
 

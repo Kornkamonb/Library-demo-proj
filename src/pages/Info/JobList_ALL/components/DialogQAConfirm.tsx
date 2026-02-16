@@ -23,7 +23,7 @@ interface QAConfirmDialogProps {
   open: boolean;
   onClose: () => void;
   onSubmit: (data: QAConfirmData, file: File | null) => void;
-
+  handleGetFile: (fileName: string | null) => void;
   defaultData?: Partial<QAConfirmData>;
 }
 
@@ -31,6 +31,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
   open,
   onClose,
   onSubmit,
+  handleGetFile,
   defaultData = {},
 }) => {
   const [formData, setFormData] = useState<QAConfirmData>({
@@ -232,19 +233,20 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
             <div className="grid grid-cols-1  gap-2">
               <div className="col-span-1 ">
                 <div className=" gap-2">
-                  <div className="flex justify-start gap-2 ">
-                    <input
-                      id="fileUpload"
-                      type="file"
-                      className="hidden"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0] ?? null;
-                        setSelectedFile(file);
-                      }}
-                    />
-                    <label
-                      htmlFor="fileUpload"
-                      className="flex items-center justify-center gap-2
+                  {!formData.qa_8d_report_att ? (
+                    <div className="flex justify-start gap-2 ">
+                      <input
+                        id="fileUpload"
+                        type="file"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0] ?? null;
+                          setSelectedFile(file);
+                        }}
+                      />
+                      <label
+                        htmlFor="fileUpload"
+                        className="flex items-center justify-center gap-2
                               px-3 py-1
                               bg-gradient-to-r
                               from-red-600 to-red-600
@@ -255,11 +257,24 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                               transition-all duration-300
                               hover:scale-105 hover:shadow-lg hover:text-black
                               focus:outline-none focus:ring-2 focus:ring-red-900 mb-2 "
-                    >
-                      Choose File
-                    </label>
-                  </div>
-
+                      >
+                        Choose File
+                      </label>
+                    </div>
+                  ) : (
+                    <div className="text-sm text-gray-700 mb-2">
+                      <span
+                        onClick={() => handleGetFile(formData.qa_8d_report_att)}
+                        style={{
+                          color: "#1976d2",
+                          textDecoration: "underline",
+                          cursor: "pointer",
+                        }}
+                      >
+                        {formData.qa_8d_report_att}
+                      </span>
+                    </div>
+                  )}
                   {/* File Preview */}
                   <div className="md:col-span-3 lg:col-span-2">
                     {selectedFile && (

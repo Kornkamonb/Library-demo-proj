@@ -379,7 +379,7 @@ export const UseFeature = () => {
     setOpenDialogEdit(false);
   };
 
-  const handleSubmitEdit = async (formData: any) => {
+  const handleSubmitEdit = async (formData: any, file: File | null) => {
     if (!selectedRow) {
       console.error("No selected row");
       return;
@@ -391,6 +391,9 @@ export const UseFeature = () => {
       setSelectedRow(null);
       await fetchTableData();
       setFormData(initialFormState);
+    }
+    if (file) {
+      await handleUploadCreate(initialFormState.id, file);
     }
   };
 
