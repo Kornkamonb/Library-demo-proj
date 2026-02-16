@@ -279,6 +279,13 @@ const JobList = () => {
       align: "center",
     },
     {
+      field: "qa_issue_by",
+      headerName: "QA DRI",
+      minWidth: 120,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
       field: "qa_issue_date",
       headerName: "QA Issue Date",
       minWidth: 160,
