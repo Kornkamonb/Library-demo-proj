@@ -393,8 +393,9 @@ export const UseFeature = () => {
       setFormData(initialFormState);
     }
     if (file) {
-      await handleUploadCreate(initialFormState.id, file);
+      await handleUploadCreate(formData.id, file);
     }
+    await fetchTableData();
   };
 
   const handleUploadCreate = async (id: string, file: File) => {

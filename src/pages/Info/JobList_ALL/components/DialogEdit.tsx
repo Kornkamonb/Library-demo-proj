@@ -58,7 +58,7 @@ interface QAUpdateData {
 interface QAUpdateDialogProps {
   open: boolean;
   onClose: () => void;
-  onSubmit: (data: QAUpdateData) => void;
+  onSubmit: (data: QAUpdateData, file: File | null) => void;
   defaultData?: Partial<QAUpdateData>;
   image?: string;
 }
@@ -145,7 +145,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
     (field: keyof QAUpdateData) => (e: React.ChangeEvent<HTMLInputElement>) =>
       setFormData((prev) => ({ ...prev, [field]: e.target.value }));
 
-  const handleSubmit = () => onSubmit(formData);
+  const handleSubmit = () => onSubmit(formData, selectedFile);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   // const handleSubmit = () => onSubmit(formData, selectedFile);
 

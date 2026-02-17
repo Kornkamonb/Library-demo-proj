@@ -943,7 +943,7 @@ const JobList = () => {
           columns={pqeClaimColumns}
           not_show_Count={false}
           loading={tableDataLoading}
-          heightProps={750}
+          heightProps={700}
           widthProps="100%"
         />
         {selectedRow && (
