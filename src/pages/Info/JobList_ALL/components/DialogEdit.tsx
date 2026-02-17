@@ -1,4 +1,5 @@
 import React, { useState, useEffect, forwardRef } from "react";
+import Swal from "sweetalert2";
 import dayjs from "dayjs";
 import {
   Dialog,
@@ -60,7 +61,9 @@ interface QAUpdateDialogProps {
   onClose: () => void;
   onSubmit: (data: QAUpdateData, file: File | null) => void;
   defaultData?: Partial<QAUpdateData>;
+  handleDeleteImage: (id: string) => void;
   image?: string;
+  setImageUrl?: (url: string) => void;
 }
 
 const DialogEdit: React.FC<QAUpdateDialogProps> = ({
@@ -68,7 +71,9 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
   onClose,
   onSubmit,
   defaultData = {},
+  handleDeleteImage,
   image,
+  setImageUrl,
 }) => {
   const [formData, setFormData] = useState<QAUpdateData>({
     id: defaultData.id ?? "",
@@ -104,10 +109,6 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
       hide_yn: event.target.checked ? "Y" : "N",
     }));
   };
-
-  useEffect(() => {
-    console.log("DialogEdit image:", image);
-  }, [image]);
 
   useEffect(() => {
     if (open) {
@@ -574,7 +575,7 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                   />
                 </div>
                 <div className="col-span-1 md:col-span-4">
-                  <div className="grid md:grid-cols-4 lg:grid-cols-3 gap-2 mt-2">
+                  <div className="grid md:grid-cols-4 lg:grid-cols-2 gap-2 mt-2">
                     <div className="flex justify-end gap-2">
                       <input
                         id="fileUpload"
@@ -610,45 +611,96 @@ const DialogEdit: React.FC<QAUpdateDialogProps> = ({
                       {formData.photo_att ? (
                         image &&
                         !selectedFile && (
-                          <Box
-                            sx={{
-                              mt: 1,
-                              p: 1,
-                              border: "1px dashed #80d8ff",
-                              borderRadius: 2,
-                              textAlign: "center",
-                            }}
-                          >
-                            <Typography
-                              variant="caption"
-                              sx={{ color: "#03a9f4" }}
-                            >
-                              Current Image (Click to preview)
-                            </Typography>
-
+                          <div className="flex items-center gap-2">
                             <Box
-                              component="img"
-                              src={image}
-                              alt="QA Claim"
-                              onClick={() => {
-                                setPreviewImage(image);
-                                setOpenPreviewNew(true);
-                              }}
                               sx={{
                                 mt: 1,
-                                maxHeight: 200,
-                                maxWidth: "100%",
-                                objectFit: "contain",
+                                p: 1,
+                                border: "1px dashed #80d8ff",
                                 borderRadius: 2,
-                                cursor: "pointer",
-                                transition: "0.2s",
-                                "&:hover": {
-                                  opacity: 0.85,
-                                  transform: "scale(1.2)",
-                                },
+                                textAlign: "center",
                               }}
-                            />
-                          </Box>
+                            >
+                              <Typography
+                                variant="caption"
+                                sx={{ color: "#03a9f4" }}
+                              >
+                                Current Image (Click to preview)
+                              </Typography>
+
+                              <Box
+                                component="img"
+                                src={image}
+                                alt="QA Claim"
+                                onClick={() => {
+                                  setPreviewImage(image);
+                                  setOpenPreviewNew(true);
+                                }}
+                                sx={{
+                                  mt: 1,
+                                  maxHeight: 200,
+                                  maxWidth: "100%",
+                                  objectFit: "contain",
+                                  borderRadius: 2,
+                                  cursor: "pointer",
+                                  transition: "0.2s",
+                                  "&:hover": {
+                                    opacity: 0.85,
+                                    transform: "scale(1.05)",
+                                  },
+                                }}
+                              />
+                            </Box>
+
+                            <button
+                              onClick={async () => {
+                                const confirm = await Swal.fire({
+                                  icon: "warning",
+                                  title: "ยืนยันการลบ",
+                                  text: "คุณต้องการลบไฟล์นี้ใช่หรือไม่?",
+                                  showCancelButton: true,
+                                  confirmButtonText: "ตกลง",
+                                  cancelButtonText: "ยกเลิก",
+                                  confirmButtonColor: "#ef4444",
+                                  cancelButtonColor: "#9ca3af",
+                                });
+
+                                if (!confirm.isConfirmed) return null;
+                                handleDeleteImage(formData.id);
+                                setImageUrl && setImageUrl("");
+                                setFormData((prev) => ({
+                                  ...prev,
+                                  photo_att: "",
+                                }));
+                              }}
+                              className="
+                flex items-center justify-center gap-2
+                px-3 py-1.5
+                bg-red-400 hover:bg-red-600 
+                text-black font-semibold
+                cursor-pointer
+                rounded-full shadow-md
+                transition-all duration-300
+                hover:scale-105 hover:shadow-lg hover:text-white
+                focus:outline-none focus:ring-2 focus:ring-red-300
+              "
+                            >
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={2}
+                                stroke="currentColor"
+                                className="w-5 h-5"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  d="M6 7h12M9 7V4h6v3m-7 4v7m4-7v7m4-7v7M4 7h16"
+                                />
+                              </svg>
+                            </button>
+                          </div>
                         )
                       ) : (
                         <label

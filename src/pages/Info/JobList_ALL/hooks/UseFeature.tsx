@@ -13,6 +13,8 @@ import { uploadConfirm } from "../funcs/HandleUploadFile";
 import { GetPhoto } from "../funcs/GetPhotoAtt";
 import { GetFile } from "../funcs/GetFileReport";
 import { handleDelete } from "../funcs/HandleDeleteJob";
+import { DeleteFile } from "../funcs/DeleteFile";
+import { DeleteImage } from "../funcs/DeleteImage";
 import GetDataExport from "../funcs/GetDataExport";
 import GetCardData from "../funcs/GetCardData";
 
@@ -322,7 +324,6 @@ export const UseFeature = () => {
 
   const handleOpenConfirmDialog = async (row: any) => {
     setSelectedRow(row);
-    await handleGetImage(row.qa_8d_report_att);
     setOpenDialogConfirm(true);
   };
   const handleCloseConfirmDialog = () => {
@@ -395,7 +396,9 @@ export const UseFeature = () => {
     if (file) {
       await handleUploadCreate(formData.id, file);
     }
+    await fetchCardData();
     await fetchTableData();
+    await fetchDataExport();
   };
 
   const handleUploadCreate = async (id: string, file: File) => {
@@ -488,6 +491,9 @@ export const UseFeature = () => {
     if (file) {
       await handleUploadCreate(newId, file);
     }
+    await fetchCardData();
+    await fetchTableData();
+    await fetchDataExport();
   };
 
   const handleSubmitQAConfirm = async (formData: any) => {
@@ -524,6 +530,40 @@ export const UseFeature = () => {
     const response = await handleDelete(id);
     if (response.success) {
       await fetchTableData();
+      await fetchCardData();
+      await fetchDataExport();
+      return response;
+    }
+    return null;
+  };
+
+  const handleDeleteImage = async (id: string) => {
+    // const confirm = await Swal.fire({
+    //   icon: "warning",
+    //   title: "ยืนยันการลบ",
+    //   text: "คุณต้องการลบรูปภาพนี้ใช่หรือไม่?",
+    //   showCancelButton: true,
+    //   confirmButtonText: "ตกลง",
+    //   cancelButtonText: "ยกเลิก",
+    //   confirmButtonColor: "#ef4444",
+    //   cancelButtonColor: "#9ca3af",
+    // });
+
+    // if (!confirm.isConfirmed) return null;
+    const response = await DeleteImage(id);
+    if (response.success) {
+      // setImageUrl("");
+      await fetchTableData();
+      setSelectedRow(selectedRow);
+      return response;
+    }
+    return null;
+  };
+  const handleDeleteFile = async (id: string) => {
+    const response = await DeleteFile(id);
+    if (response.success) {
+      await fetchTableData();
+      setSelectedRow(selectedRow);
       return response;
     }
     return null;
@@ -584,7 +624,7 @@ export const UseFeature = () => {
     handleCreateAndUpload,
     handleSubmitQAConfirmAndUpload,
     imageUrl,
-
+    setImageUrl,
     handleDeleteJob,
     dataExport,
     cardData,
@@ -596,5 +636,7 @@ export const UseFeature = () => {
     setOpenViewDialog,
 
     handleGetFile,
+    handleDeleteImage,
+    handleDeleteFile,
   };
 };

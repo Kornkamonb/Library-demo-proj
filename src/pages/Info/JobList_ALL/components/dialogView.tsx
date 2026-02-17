@@ -262,16 +262,17 @@ export default function CarDetailDialog({
               </li>
             </ul>
             <h3 className="font-semibold text-blue-700 mt-2">8D report</h3>
-            <ul className="text-sm space-y-1">
+            <ul className="text-sm font-bold space-y-1">
               <li>
                 <b>File:</b>{" "}
                 <span
                   onClick={() => handleGetFile(data.qa_8d_report_att)}
-                  style={{
-                    color: "#1976d2",
-                    textDecoration: "underline",
-                    cursor: "pointer",
-                  }}
+                  className="
+                  text-blue-400 underline cursor-pointer
+                  hover:text-blue-600
+                  active:text-blue-800
+                  transition-colors duration-150  ml-2
+                "
                 >
                   {data.qa_8d_report_att}
                 </span>

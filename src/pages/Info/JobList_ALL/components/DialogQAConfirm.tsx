@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import Swal from "sweetalert2";
 import {
   Dialog,
   DialogTitle,
@@ -24,6 +25,7 @@ interface QAConfirmDialogProps {
   onClose: () => void;
   onSubmit: (data: QAConfirmData, file: File | null) => void;
   handleGetFile: (fileName: string | null) => void;
+  handleDeleteFile: (id: string) => void;
   defaultData?: Partial<QAConfirmData>;
 }
 
@@ -32,6 +34,7 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
   onClose,
   onSubmit,
   handleGetFile,
+  handleDeleteFile,
   defaultData = {},
 }) => {
   const [formData, setFormData] = useState<QAConfirmData>({
@@ -262,17 +265,72 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
                       </label>
                     </div>
                   ) : (
-                    <div className="text-sm text-gray-700 mb-2">
-                      <span
-                        onClick={() => handleGetFile(formData.qa_8d_report_att)}
-                        style={{
-                          color: "#1976d2",
-                          textDecoration: "underline",
-                          cursor: "pointer",
+                    <div className="flex items-center justify-between  gap-2">
+                      <div className="p-2 px-3 border border-gray-300 rounded-xl text-sm bg-gray-100  text-gray-500 w-fit">
+                        <div className="text-sm font-bold text-gray-700   flex items-center justify-center">
+                          <span
+                            onClick={() =>
+                              handleGetFile(formData.qa_8d_report_att)
+                            }
+                            className="
+      text-blue-400 underline cursor-pointer
+      hover:text-blue-600
+      active:text-blue-800
+      transition-colors duration-150
+    "
+                          >
+                            {formData.qa_8d_report_att}
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        onClick={async () => {
+                          const confirm = await Swal.fire({
+                            icon: "warning",
+                            title: "ยืนยันการลบ",
+                            text: "คุณต้องการลบไฟล์นี้ใช่หรือไม่?",
+                            showCancelButton: true,
+                            confirmButtonText: "ตกลง",
+                            cancelButtonText: "ยกเลิก",
+                            confirmButtonColor: "#ef4444",
+                            cancelButtonColor: "#9ca3af",
+                          });
+
+                          if (!confirm.isConfirmed) return null;
+                          handleDeleteFile(formData.id);
+                          setFormData((prev) => ({
+                            ...prev,
+                            qa_8d_report_att: "",
+                          }));
                         }}
+                        className="
+            flex items-center justify-center gap-2
+            px-3 py-1.5 
+            bg-red-400 hover:bg-red-600 
+            text-black font-semibold
+            cursor-pointer
+            rounded-full shadow-md
+            transition-all duration-300
+            hover:scale-105 hover:shadow-lg hover:text-white
+            focus:outline-none focus:ring-2 focus:ring-red-300
+          "
                       >
-                        {formData.qa_8d_report_att}
-                      </span>
+                        {/* ถังขยะ icon (Heroicons) */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth={2}
+                          stroke="currentColor"
+                          className="w-5 h-5"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M6 7h12M9 7V4h6v3m-7 4v7m4-7v7m4-7v7M4 7h16"
+                          />
+                        </svg>
+                      </button>
                     </div>
                   )}
                   {/* File Preview */}
@@ -385,7 +443,10 @@ const DialogQAConfirm: React.FC<QAConfirmDialogProps> = ({
           Cancel
         </Button>
         <Button
-          onClick={handleSubmit}
+          onClick={() => {
+            handleSubmit();
+            setSelectedFile(null);
+          }}
           variant="contained"
           sx={{
             display: "flex",

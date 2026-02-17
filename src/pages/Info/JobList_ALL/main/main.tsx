@@ -77,6 +77,8 @@ const JobList = () => {
     setOpenViewDialog,
 
     handleGetFile,
+    handleDeleteImage,
+    handleDeleteFile,
   } = UseFeature();
 
   const pqeClaimColumns: GridColDef[] = [
@@ -968,6 +970,7 @@ const JobList = () => {
             onClose={handleCloseConfirmDialog}
             onSubmit={handleSubmitQAConfirmAndUpload}
             handleGetFile={handleGetFile}
+            handleDeleteFile={handleDeleteFile}
             defaultData={selectedRow}
           />
         )}
@@ -1003,6 +1006,7 @@ const JobList = () => {
             onClose={handleCloseEditDialog}
             onSubmit={handleSubmitEdit}
             defaultData={selectedRow}
+            handleDeleteImage={handleDeleteImage}
             image={imageUrl}
           />
         )}
@@ -1019,6 +1023,7 @@ const JobList = () => {
             data={viewData} // object จาก API ที่คุณส่งมา
             image={imageUrl}
             handleGetFile={handleGetFile}
+            // setImageUrl={setImageUrl}
           />
         )}
       </div>
