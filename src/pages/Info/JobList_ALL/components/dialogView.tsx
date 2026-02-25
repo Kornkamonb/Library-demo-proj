@@ -265,17 +265,23 @@ export default function CarDetailDialog({
             <ul className="text-sm font-bold space-y-1">
               <li>
                 <b>File:</b>{" "}
-                <span
-                  onClick={() => handleGetFile(data.qa_8d_report_att)}
-                  className="
-                  text-blue-400 underline cursor-pointer
-                  hover:text-blue-600
-                  active:text-blue-800
-                  transition-colors duration-150  ml-2
-                "
-                >
-                  {data.qa_8d_report_att}
-                </span>
+                {data.qa_8d_report_att ? (
+                  <span
+                    onClick={() => handleGetFile(data.qa_8d_report_att)}
+                    className="
+                 text-blue-400 underline cursor-pointer
+                 hover:text-blue-600
+                 active:text-blue-800
+                 transition-colors duration-150  ml-2
+               "
+                  >
+                    {data.qa_8d_report_att}
+                  </span>
+                ) : (
+                  <span className="text-gray-400 italic font-semibold">
+                    No attached file
+                  </span>
+                )}
               </li>
             </ul>
           </div>
@@ -287,13 +293,25 @@ export default function CarDetailDialog({
               <div className="flex  items-center  gap-2">
                 <p className="text-sm text-gray-600">Process root cause :</p>
                 <div className="p-1 px-3 border rounded-2xl text-sm text-gray-500">
-                  {data.proc_rc}
+                  {data.proc_rc ? (
+                    data.proc_rc
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
                 </div>{" "}
               </div>
 
               <p className="text-sm text-gray-600 mt-2">Root cause </p>
               <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
-                {data.proc_rc_desc}
+                {data.proc_rc_desc ? (
+                  data.proc_rc_desc
+                ) : (
+                  <span className="text-gray-400 italic">
+                    Wait for updating
+                  </span>
+                )}
               </div>
 
               <h3 className="font-semibold text-green-600 mt-2 ">
@@ -301,31 +319,59 @@ export default function CarDetailDialog({
               </h3>
               <p className="text-sm text-gray-600">Corrective Action</p>
               <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
-                {data.proc_rc_act_ca}
+                {data.proc_rc_act_ca ? (
+                  data.proc_rc_act_ca
+                ) : (
+                  <span className="text-gray-400 italic ">
+                    Wait for updating
+                  </span>
+                )}
               </div>
               <p className="text-sm text-gray-600 mt-2 ">Preventive Action</p>
               <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
-                {data.proc_rc_act_pa}
+                {data.proc_rc_act_pa ? (
+                  data.proc_rc_act_pa
+                ) : (
+                  <span className="text-gray-400 italic">
+                    Wait for updating
+                  </span>
+                )}
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div className="flex  items-center gap-2">
                   <p className="text-sm text-gray-600 mt-2 ">Action by :</p>
                   <div className="mt-2 p-1 px-3  text-sm text-gray-500">
-                    {data.proc_rc_act_by}
+                    {data.proc_rc_act_by ? (
+                      data.proc_rc_act_by
+                    ) : (
+                      <span className="text-gray-400 italic">
+                        Wait for updating
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="flex  items-center gap-2">
                   <p className="text-sm text-gray-600 mt-2 ">Approve by :</p>
                   <div className="mt-2 p-1 px-3  text-sm text-gray-500">
-                    {data.proc_rc_act_apprv}
+                    {data.proc_rc_act_apprv ? (
+                      data.proc_rc_act_apprv
+                    ) : (
+                      <span className="text-gray-400 italic">
+                        Wait for updating
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="flex  items-center gap-2">
                   <p className="text-sm text-gray-600 mt-2 ">Action date :</p>
                   <div className="mt-2 p-1 px-3 text-sm text-gray-500">
-                    {data.proc_rc_date
-                      ? dayjs(data.proc_rc_date).format("DD/MM/YYYY")
-                      : "-"}
+                    {data.proc_rc_date ? (
+                      data.proc_rc_date
+                    ) : (
+                      <span className="text-gray-400 italic">
+                        Wait for updating
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -338,13 +384,25 @@ export default function CarDetailDialog({
                   Process escape root cause :
                 </p>
                 <div className=" p-1 border rounded-2xl px-3 text-sm text-gray-500">
-                  {data.proc_esc}
+                  {data.proc_esc ? (
+                    data.proc_esc
+                  ) : (
+                    <span className="text-gray-400 italic ">
+                      Wait for updating
+                    </span>
+                  )}
                 </div>
               </div>
 
               <p className="text-sm text-gray-600 mt-2">Escape Root cause </p>
               <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
-                {data.proc_esc_desc}
+                {data.proc_esc_desc ? (
+                  data.proc_esc_desc
+                ) : (
+                  <span className="text-gray-400 italic ">
+                    Wait for updating
+                  </span>
+                )}
               </div>
 
               <h3 className="font-semibold text-green-600 mt-2 ">
@@ -352,32 +410,60 @@ export default function CarDetailDialog({
               </h3>
               <p className="text-sm text-gray-600">Corrective Action</p>
               <div className="mt-2 p-2 border rounded-2xl text-sm text-gray-500">
-                {data.proc_esc_act_ca}
+                {data.proc_esc_act_ca ? (
+                  data.proc_esc_act_ca
+                ) : (
+                  <span className="text-gray-400 italic ">
+                    Wait for updating
+                  </span>
+                )}
               </div>
               <p className="text-sm text-gray-600 mt-2 ">Preventive Action</p>
               <div className="mt-2 p-2  border rounded-2xl text-sm text-gray-500">
-                {data.proc_esc_act_pa}
+                {data.proc_esc_act_pa ? (
+                  data.proc_esc_act_pa
+                ) : (
+                  <span className="text-gray-400 italic ">
+                    Wait for updating
+                  </span>
+                )}
               </div>
               <div className="grid grid-cols-3 gap-2 mt-2">
                 <div className="flex  items-center gap-2">
                   <p className="text-sm text-gray-600  ">Action by : </p>
                   <div className="  text-sm text-gray-500">
-                    {data.proc_esc_act_by}
+                    {data.proc_esc_act_by ? (
+                      data.proc_esc_act_by
+                    ) : (
+                      <span className="text-gray-400 italic ">
+                        Wait for updating
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="flex  items-center gap-2">
                   <p className="text-sm text-gray-600  ">Approve by :</p>
                   <div className=" text-sm text-gray-500">
-                    {data.proc_esc_act_apprv}
+                    {data.proc_esc_act_apprv ? (
+                      data.proc_esc_act_apprv
+                    ) : (
+                      <span className="text-gray-400 italic ">
+                        Wait for updating
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 <div className="flex  items-center gap-2">
                   <p className="text-sm text-gray-600 ">Action date :</p>
                   <div className="  text-sm text-gray-500">
-                    {data.proc_rc_date
-                      ? dayjs(data.proc_esc_date).format("DD/MM/YYYY")
-                      : "-"}
+                    {data.proc_rc_date ? (
+                      data.proc_rc_date
+                    ) : (
+                      <span className="text-gray-400 italic ">
+                        Wait for updating
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -389,55 +475,119 @@ export default function CarDetailDialog({
             <h3 className="font-semibold mb-2 text-blue-700">QA PIC</h3>
             <ul className="text-sm list-disc list-inside text-gray-600">
               <li>
-                <b>QA issue by:</b> {data.qa_issue_by}
+                <b>QA issue by:</b>{" "}
+                {data.qa_issue_by ? (
+                  data.qa_issue_by
+                ) : (
+                  <span className="text-gray-400 italic ">
+                    Wait for updating
+                  </span>
+                )}
               </li>
-              <li>
-                <b>QA issue date:</b>{" "}
-                {data.qa_issue_date
-                  ? dayjs(data.qa_issue_date).format("DD/MM/YYYY")
-                  : "-"}
-              </li>
-              <li className="mt-3">
-                <b>QA confirm by:</b> {data.qa_confirm_by}
-              </li>
-              <li>
-                <b>QA confirm remark:</b> {data.qa_confirm_remark}
-              </li>
-              <li>
-                <b>QA confirm date:</b>{" "}
-                {data.qa_confirm_date
-                  ? dayjs(data.qa_confirm_date).format("DD/MM/YYYY")
-                  : "-"}
-              </li>
-              <li className="mt-3">
-                <b>QA Approve by:</b> {data.qa_apprv_by}
-              </li>
-              <li>
-                <b>QA approve date:</b>{" "}
-                {data.qa_apprv_date
-                  ? dayjs(data.qa_apprv_date).format("DD/MM/YYYY")
-                  : "-"}
-              </li>
-            </ul>
-            <h3 className="font-semibold mb-2 mt-4 text-blue-700">
-              Verification
-            </h3>
-            <ul className="text-sm list-disc list-inside text-gray-600">
-              <li>
-                <b>HCA require:</b> {data.hca_require}
-              </li>
-              <li>
-                <b>Verify ref doc:</b> {data.verify_ref_doc}
-              </li>
-              <li className="mt-3">
-                <b>Verify ref date:</b>{" "}
-                {data.verify_ref_date
-                  ? dayjs(data.verify_ref_date).format("DD/MM/YYYY")
-                  : "-"}
-              </li>
-              <li>
-                <b>Verify remark:</b> {data.verify_remark}
-              </li>
+              <ul className="text-sm list-disc list-inside text-gray-600">
+                <li>
+                  <b>QA issue date:</b>{" "}
+                  {data.qa_issue_date ? (
+                    dayjs(data.qa_issue_date).format("DD/MM/YYYY")
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
+                </li>
+                <li className="mt-3">
+                  <b>QA confirm by:</b>{" "}
+                  {data.qa_confirm_by ? (
+                    data.qa_confirm_by
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
+                </li>
+                <li>
+                  <b>QA confirm remark:</b>{" "}
+                  {data.qa_confirm_remark ? (
+                    data.qa_confirm_remark
+                  ) : (
+                    <span className="text-gray-400 italic">-</span>
+                  )}
+                </li>
+                <li>
+                  <b>QA confirm date:</b>{" "}
+                  {data.qa_confirm_date ? (
+                    dayjs(data.qa_confirm_date).format("DD/MM/YYYY")
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
+                </li>
+                <li className="mt-3">
+                  <b>QA Approve by:</b>{" "}
+                  {data.qa_apprv_by ? (
+                    data.qa_apprv_by
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
+                </li>
+                <li>
+                  <b>QA approve date:</b>{" "}
+                  {data.qa_apprv_date ? (
+                    dayjs(data.qa_apprv_date).format("DD/MM/YYYY")
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
+                </li>
+              </ul>
+
+              <h3 className="font-semibold mb-2 mt-4 text-blue-700">
+                Verification
+              </h3>
+              <ul className="text-sm list-disc list-inside text-gray-600">
+                <li>
+                  <b>HCA require:</b>{" "}
+                  {data.hca_require ? (
+                    data.hca_require
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
+                </li>
+                <li>
+                  <b>Verify ref doc:</b>{" "}
+                  {data.verify_ref_doc ? (
+                    data.verify_ref_doc
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
+                </li>
+                <li className="mt-3">
+                  <b>Verify ref date:</b>{" "}
+                  {data.verify_ref_date ? (
+                    dayjs(data.verify_ref_date).format("DD/MM/YYYY")
+                  ) : (
+                    <span className="text-gray-400 italic">
+                      Wait for updating
+                    </span>
+                  )}
+                </li>
+                <li>
+                  <b>Verify remark:</b>{" "}
+                  {data.verify_remark ? (
+                    data.verify_remark
+                  ) : (
+                    <span className="text-gray-400 italic">-</span>
+                  )}
+                </li>
+              </ul>
             </ul>
           </div>
         </div>
