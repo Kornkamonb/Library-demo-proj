@@ -366,7 +366,7 @@ export default function CarDetailDialog({
                   <p className="text-sm text-gray-600 mt-2 ">Action date :</p>
                   <div className="mt-2 p-1 px-3 text-sm text-gray-500">
                     {data.proc_rc_date ? (
-                      data.proc_rc_date
+                      dayjs(data.proc_rc_date).format("DD/MM/YYYY")
                     ) : (
                       <span className="text-gray-400 italic">
                         Wait for updating
@@ -457,8 +457,8 @@ export default function CarDetailDialog({
                 <div className="flex  items-center gap-2">
                   <p className="text-sm text-gray-600 ">Action date :</p>
                   <div className="  text-sm text-gray-500">
-                    {data.proc_rc_date ? (
-                      data.proc_rc_date
+                    {data.proc_esc_date ? (
+                      dayjs(data.proc_esc_date).format("DD/MM/YYYY")
                     ) : (
                       <span className="text-gray-400 italic ">
                         Wait for updating
